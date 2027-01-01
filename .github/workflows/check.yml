@@ -40,7 +40,7 @@ jobs:
       - run: scripts/dev.sh config
       - run: PANEL_ROOT="$PWD/host" scripts/test.sh
       - run: php scripts/check-panel.php host157 tests/host/vendor/autoload.php releases/loglens-0.1.1.fpa
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: loglens
           path: releases/
