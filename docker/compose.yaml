@@ -1,6 +1,6 @@
 services:
   mysql:
-    image: mariadb:11.4
+    image: mariadb:13.1
     environment:
       MARIADB_DATABASE: feathersuite
       MARIADB_USER: feathersuite
