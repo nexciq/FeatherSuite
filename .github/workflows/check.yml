@@ -10,16 +10,16 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: MythicalLTD/FeatherPanel
           ref: a9093fbdd5e1fbdf3848eec14bbe2d55c18c25a7
           path: host
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: MythicalLTD/FeatherPanel
           ref: a29457b1c58ea4eb99912090e24153c99f382345
