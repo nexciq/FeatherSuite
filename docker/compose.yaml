@@ -1,6 +1,6 @@
 services:
   mysql:
-    image: mariadb:11.4
+    image: mariadb:13.1
     environment:
       MARIADB_DATABASE: feathersuite
       MARIADB_USER: feathersuite
@@ -14,7 +14,7 @@ services:
     volumes:
       - db:/var/lib/mysql
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     environment:
       REDISCLI_AUTH: ${FS_CACHE_PASS:?use scripts/dev.sh}
     command: ["redis-server", "--requirepass", "${FS_CACHE_PASS:?use scripts/dev.sh}"]
