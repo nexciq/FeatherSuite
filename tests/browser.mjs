@@ -92,6 +92,9 @@ try {
   const url =
     "https://lab.invalid/components/loglens/loglens/dist/index.html?serverUuid=abc12345";
   await page.goto(url + "&__theme=dark");
+  const version = /^  version: '([^']+)'$/m.exec(await readFile("addons/loglens/conf.yml", "utf8"))[1];
+  for (const asset of ["app.js", "style.css"])
+    assert(requests.some((r) => r.endsWith(`/${asset}?v=${version}`)));
   await page.waitForSelector("details");
   assert.equal(await page.locator("#source option").count(), 2);
   assert.match(await page.innerText("#list"), /× 2/);
