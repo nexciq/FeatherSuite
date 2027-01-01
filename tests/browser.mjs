@@ -196,6 +196,11 @@ try {
   await page.goto(url + "&__theme=light");
   await page.getByText(/Cannot read source/).waitFor();
   assert(await page.isDisabled("#read"));
+  await page.evaluate(() => localStorage.setItem("locale", "pl-PL"));
+  await page.reload();
+  assert.equal(await page.inputValue("#lang"), "pl");
+  await page.selectOption("#lang", "de");
+  assert.equal(await page.evaluate(() => localStorage.getItem("locale")), "pl-PL");
   assert(
     requests.every(
       (x) => x.startsWith("https://lab.invalid/") && !x.includes("secret123"),

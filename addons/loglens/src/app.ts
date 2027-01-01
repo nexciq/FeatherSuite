@@ -490,6 +490,12 @@ function output(format: string) {
 select("lang").replaceChildren(
   ...dict.lang.map((name, i) => new Option(name, languages[i])),
 );
+try {
+  const locale = localStorage.getItem("locale")?.toLowerCase().split(/[-_]/)[0];
+  if (locale && languages.includes(locale)) select("lang").value = locale;
+} catch {
+  // Storage may be unavailable in a sandboxed demo.
+}
 select("days").replaceChildren(
   ...[0, 1, 7, 30].map((day) => new Option(String(day), String(day))),
 );

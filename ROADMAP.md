@@ -1,5 +1,7 @@
 # Roadmap
 
+0.3.0 adds native language navigation. Expand the optional Polish translation beyond the initial 153 strings, and verify changes against both supported host dictionaries.
+
 Add upgraded-panel checks with warmed CDN and PHP caches to release acceptance.
 
 0.2.0 preview includes Smart Diagnostics, tab-based Live Monitoring, Network Diagnostics, SDK, CLI and community rule downloads. Evaluate central, permission-scoped history and continuous monitoring separately. The current version keeps analysis local and requires an open tab.

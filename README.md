@@ -2,15 +2,19 @@
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Target](https://img.shields.io/badge/FeatherPanel-1.5.7%20%2F%201.6.0-1765ce)
-![Stage](https://img.shields.io/badge/stage-preview-orange)
+![Version](https://img.shields.io/badge/LogLens-0.3.0-blue)
 
-Independent, free FeatherPanel extensions by **nexciq**. LogLens is the first working preview. Diagnose Minecraft failures in your browser without uploading logs to an analysis service. No paid API or companion plugin.
+Independent, free FeatherPanel extensions by **nexciq**. Diagnose Minecraft failures in your browser without uploading logs to an analysis service. No paid API or companion plugin.
 
 ![LogLens showing repeated memory failures and a tick delay](docs/loglens.png)
 
 Actual Chromium capture of the built component with synthetic input and a simulated panel. See [verification status](PROGRESS.md) before installation.
 
-## 0.2.0 preview
+## 0.3.0
+
+Account → Language opens FeatherPanel's native language preferences. LogLens starts in the panel's saved language when supported (EN, PL, DE, ES, FR). Its own selector only changes the current view.
+
+Optional panel translations: upload `locales/en.json` only if no English file is installed, then `locales/pl.json` in Admin → Translations. Back up and merge any existing translations first. Enable both locales and allow user selection. The English file keeps the built-in fallback selectable. Polish covers 153 navigation, dashboard, appearance and common interface strings. Other text falls back to English. Installing the plugin alone does not change global settings.
 
 Explore the [rule catalog and community packs](docs/RULES.md), [CLI, SDK and sandbox demo](packages/README.md). Compare changes in score and match counts with saved summaries. Inspect likely causes, version clues, plugin conflicts, exception chains and a timeline. Scores describe the matched signatures only. The network overview compares up to eight authorized servers and groups shared signatures and clock minutes. Verify dates and time zones independently.
 

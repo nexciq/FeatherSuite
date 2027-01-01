@@ -1502,7 +1502,7 @@
       "Velocity"
     ],
     "example": "[12:34:56] [main/WARNING]: Player info forwarding is disabled!",
-    "negative": "[main/INFO] Loaded 3 plugins",
+    "negative": "[12:34:56] [main/INFO]: Player info forwarding is enabled!",
     "source": "https://github.com/PaperMC/Velocity/blob/e1dd10a395fbdc6b5f0b9335472167bff90383ff/proxy/src/main/java/com/velocitypowered/proxy/config/VelocityConfiguration.java#L166"
   },
   {

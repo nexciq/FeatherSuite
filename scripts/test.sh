@@ -12,7 +12,7 @@ node tests/cli.mjs
 node tests/browser.mjs
 scripts/package.sh
 if [[ -n "${PANEL_ROOT:-}" ]]; then
- php scripts/check-panel.php "$PANEL_ROOT" tests/host/vendor/autoload.php releases/loglens-0.2.1.fpa
+ php scripts/check-panel.php "$PANEL_ROOT" tests/host/vendor/autoload.php releases/loglens-0.3.0.fpa
 else
  echo 'SKIP host contracts. Set PANEL_ROOT to a clean v1.6.0 checkout.'
 fi

@@ -3,7 +3,7 @@ plugin:
   identifier: loglens
   description: 'Local Minecraft log and crash report diagnostics'
   flags: [hasInstallScript, hasRemovalScript, hasUpdateScript]
-  version: '0.2.1'
+  version: '0.3.0'
   target: v2
   minimum_panel_version: '1.5.7'
   author: [nexciq]

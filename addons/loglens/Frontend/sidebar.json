@@ -1,4 +1,13 @@
 {
+  "client": {
+    "/language": {
+      "name": "Language",
+      "lucideIcon": "languages",
+      "redirect": "/preferences?section=language",
+      "category": "client",
+      "group": "account"
+    }
+  },
   "server": {
     "/loglens": {
       "name": "LogLens",

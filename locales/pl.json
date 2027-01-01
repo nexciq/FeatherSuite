@@ -1,0 +1,62 @@
+{
+  "navigation": {
+    "groups": {
+      "overview": "Przegląd", "management": "Zarządzanie", "files": "Pliki", "networking": "Sieć",
+      "automation": "Automatyzacja", "configuration": "Konfiguracja", "account": "Konto",
+      "users": "Użytkownicy i dostęp", "servers": "Serwery", "infrastructure": "Infrastruktura",
+      "templates": "Szablony", "support": "Pomoc", "security": "Bezpieczeństwo", "settings": "Ustawienia",
+      "system": "System", "developer": "Dla programistów", "tickets": "Zgłoszenia", "content": "Treści", "plugins": "Wtyczki"
+    },
+    "items": {
+      "dashboard": "Pulpit", "adminHome": "Panel administratora", "userDashboard": "Pulpit użytkownika",
+      "analytics": "Statystyki i wskaźniki", "users": "Użytkownicy", "roles": "Role", "notifications": "Powiadomienia",
+      "announcements": "Ogłoszenia", "servers": "Serwery", "virtualServersVds": "Serwery wirtualne (VDS)",
+      "locations_and_nodes": "Lokalizacje i węzły", "locations": "Lokalizacje", "nodes": "Węzły", "vdsNodes": "Węzły VDS",
+      "vmPlans": "Plany maszyn wirtualnych", "vmInstances": "Maszyny wirtualne", "nodeDatabases": "Bazy danych węzłów",
+      "nodeStatus": "Stan węzłów", "mounts": "Punkty montowania", "subdomains": "Subdomeny", "refresh": "Odśwież",
+      "console": "Konsola", "network": "Sieć", "overview": "Przegląd", "activities": "Aktywność", "settings": "Ustawienia",
+      "support": "Pomoc", "images": "Obrazy", "mailTemplates": "Szablony wiadomości", "translations": "Tłumaczenia",
+      "rateLimits": "Limity żądań", "blockedEmailDomains": "Zablokowane domeny e-mail", "blockedIps": "Zablokowane adresy IP",
+      "databaseManagement": "Zarządzanie bazami danych", "apiKeys": "Klucze API", "plugins": "Wtyczki", "logViewer": "Dzienniki",
+      "marketplace": "Katalog dodatków", "reportIssue": "Zgłoś problem", "suggestFeature": "Zaproponuj funkcję",
+      "knowledgebase": "Baza wiedzy", "knowledgebase_categories": "Kategorie", "knowledgebase_articles": "Artykuły",
+      "language_analytics": "Statystyki języków", "tickets": "Zgłoszenia pomocy", "ticketCategories": "Kategorie zgłoszeń",
+      "ticketPriorities": "Priorytety zgłoszeń", "ticketStatuses": "Statusy zgłoszeń", "files": "Pliki", "trash": "Kosz",
+      "databases": "Bazy danych", "schedules": "Harmonogramy", "backups": "Kopie zapasowe", "allocations": "Przydziały portów",
+      "firewall": "Zapora sieciowa", "startup": "Uruchamianie", "account": "Konto", "preferences": "Wygląd", "status": "Stan usług",
+      "admin": "Administracja", "updates": "Aktualizacje", "webSpaces": "Hosting WWW", "backupSchedules": "Harmonogramy kopii",
+      "auditLog": "Dziennik audytu", "securityCenter": "Centrum bezpieczeństwa", "snapshots": "Migawki", "inactiveServers": "Nieaktywne serwery"
+    }
+  },
+  "appearance": {
+    "settingsMenuTitle": "Wygląd", "settingsMenuSubtitle": "Dostosuj motyw, tło, czcionki i układ panelu.",
+    "closeSettings": "Zamknij ustawienia", "currentlySelected": "Wybrano", "language": "Język",
+    "languageSectionHint": "Wybierz język interfejsu panelu.", "languageLocked": "Zablokowano",
+    "languageLockedByAdmin": "Administrator zablokował zmianę języka.",
+    "sections": {
+      "theme": "Motyw i kolory", "themeDesc": "Tryb jasny lub ciemny i kolor akcentu",
+      "background": "Tło", "backgroundDesc": "Animacje, gradienty i własne tapety",
+      "typography": "Typografia", "typographyDesc": "Czcionka i styl tekstu", "layout": "Układ i górny pasek",
+      "layoutDesc": "Wygląd panelu i działanie górnego paska", "sidebar": "Pasek boczny i dok",
+      "sidebarDesc": "Położenie, rozmiar i styl nawigacji", "motion": "Animacje", "motionDesc": "Animacje i przejścia interfejsu",
+      "language": "Język", "languageDesc": "Język interfejsu panelu"
+    }
+  },
+  "dashboard": {
+    "title": "Pulpit", "welcome": "Witaj ponownie!", "subtitle": "Monitoruj infrastrukturę i zarządzaj usługami.",
+    "status": { "title": "Stan infrastruktury", "refresh": "Odśwież", "refreshing": "Odświeżanie…", "loading": "Pobieranie informacji o stanie usług…" }
+  },
+  "sidebar": {
+    "close": "Zamknij pasek boczny",
+    "server_switcher": { "title": "Zmień serwer", "switch": "Zmień serwer", "current": "Bieżący serwer", "loading": "Ładowanie serwerów…", "view_all": "Wszystkie serwery" },
+    "server_power": { "title": "Zasilanie" }
+  },
+  "common": {
+    "loading": "Ładowanie…", "refresh": "Odśwież", "disable": "Wyłącz", "no_results": "Brak wyników", "total": "Łącznie",
+    "status": "Stan", "deleting": "Usuwanie…", "current": "Bieżący", "enable": "Włącz", "copiedToClipboard": "Skopiowano do schowka",
+    "copied_to_clipboard": "Skopiowano do schowka", "copy_to_clipboard": "Kopiuj do schowka", "reload": "Przeładuj", "retry": "Spróbuj ponownie",
+    "actionsCannotBeUndone": "Tych działań nie można cofnąć", "clear": "Wyczyść", "error": "Wystąpił błąd", "hide": "Ukryj",
+    "warning": "Ostrzeżenie", "saving": "Zapisywanie…", "show": "Pokaż", "back": "Wstecz", "optional": "Opcjonalnie",
+    "goBack": "Wróć", "close": "Zamknij", "success": "Gotowe", "cancel": "Anuluj", "save": "Zapisz", "create": "Utwórz", "view": "Zobacz", "delete": "Usuń"
+  }
+}
