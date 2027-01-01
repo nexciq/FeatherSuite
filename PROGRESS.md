@@ -1,5 +1,9 @@
 # Handoff
 
+## 0.2.1 cache correction
+
+Native 0.2.0 upgrade preserved custom rules on 1.5.7. The new HTML referenced an older cached app.js. A versioned request returned the expected bundle. Check the loaded asset URLs and API response after deploying an update. Discord remains unavailable when the running rules endpoint omits the alerts field.
+
 ## 0.2.0 preview
 
 Local checks passed: PHP lint, scoped static analysis, TypeScript, ESLint, 14 PHPUnit tests (26 assertions), four catalog tests, 168 positive and negative pairs, monitor, CLI, SDK and mocked Chromium flows including two readable servers, one denied server, local comparisons and reconnect. Engine-only Node coverage: lines 100%, branches 92.67%, functions 90.48%. The FPA passed 14 host checks each on 1.5.7 and 1.6.0. Native upgrade, live permissions, Discord delivery, rollback and marketplace review remain separate gates. Earlier notes below describe prior releases.

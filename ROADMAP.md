@@ -1,5 +1,7 @@
 # Roadmap
 
+Add upgraded-panel checks with warmed CDN and PHP caches to release acceptance.
+
 0.2.0 preview includes Smart Diagnostics, tab-based Live Monitoring, Network Diagnostics, SDK, CLI and community rule downloads. Evaluate central, permission-scoped history and continuous monitoring separately. The current version keeps analysis local and requires an open tab.
 
 1. Validate LogLens on a disposable v1.6.0 panel before adding siblings.

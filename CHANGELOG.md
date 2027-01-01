@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — preview
+
+- Version JavaScript and CSS URLs from the plugin manifest to avoid stale assets after an upgrade. Check both requests in Chromium.
+
 ## 0.2.0 — preview
 
 - Expand to 168 signatures. Rank likely causes and show score deductions, plugin conflicts, versions, traces and event chronology.
