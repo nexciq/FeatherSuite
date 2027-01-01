@@ -13,7 +13,7 @@ if not version:
 dist = root / "Frontend/Components/loglens/dist"
 if not (dist / "index.html").is_file():
     raise SystemExit("Run scripts/build.sh before packaging")
-files = {p: root / p for p in ["conf.yml", "LogLens.php", "Support/CustomRules.php",
+files = {p: root / p for p in ["conf.yml", "LogLens.php", "Support/CustomRules.php", "Support/Discord.php",
     "Routes/loglens.php", "Frontend/sidebar.json", "Frontend/Components/icon.svg", "README.md"]}
 files["LICENSE"] = Path("LICENSE")
 for path in dist.rglob("*"):

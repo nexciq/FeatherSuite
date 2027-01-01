@@ -17,7 +17,24 @@ try {
       path = url.pathname;
     requests.push(url.href);
     if (url.origin !== "https://lab.invalid") return route.abort();
-    if (path.startsWith(prefix)) {
+    if (path === "/api/user/servers")
+      return route.fulfill({
+        json: {
+          data: {
+            servers: [
+              { uuidShort: "abc12345", name: "Lobby" },
+              { uuidShort: "def45678", name: "Proxy" },
+              { uuidShort: "bad12345", name: "Denied" },
+            ],
+          },
+        },
+      });
+    if (path.startsWith("/api/user/servers/bad12345/"))
+      return route.fulfill({ status: 403 });
+    if (
+      path.startsWith(prefix) ||
+      path.startsWith("/api/user/servers/def45678/")
+    ) {
       if (denied) return route.fulfill({ status: 403 });
       const action = path.slice(prefix.length),
         dir = url.searchParams.get("path");
@@ -56,8 +73,12 @@ try {
       path: "addons/loglens/Frontend/Components/loglens/dist/" + file,
     });
   });
+  let connections = 0;
+  let active;
   await page.routeWebSocket("wss://node.invalid/console", (ws) =>
     ws.onMessage((m) => {
+      active = ws;
+      connections++;
       assert.equal(JSON.parse(m).event, "auth");
       ws.send(JSON.stringify({ event: "auth success" }));
       ws.send(
@@ -135,6 +156,25 @@ try {
       "secret123",
     ),
   );
+  await page.click("#servers");
+  await page.check("#choices input[value=def45678]");
+  await page.check("#choices input[value=bad12345]");
+  await page.click("#scanNet");
+  await page.waitForFunction(() =>
+    document.querySelector("#networkResults").innerText.includes("Denied"),
+  );
+  assert.equal(await page.locator("#networkResults button").count(), 2);
+  assert.equal(await page.locator("#networkResults details").count(), 2);
+  assert.match(await page.innerText("#networkResults"), /Shared symptoms/);
+  await page.locator("#networkResults button").last().click();
+  assert.match(await page.innerText("#insights"), /Proxy/);
+  await page.locator("#past button").first().click();
+  assert.match(await page.innerText("#comparison"), /Change in matches/);
+  assert(
+    !(await page.evaluate(() => JSON.stringify(localStorage))).includes(
+      "secret123",
+    ),
+  );
   await page.selectOption("#days", "0");
   assert.equal(await page.locator("#past p").count(), 0);
   await page.click("#live");
@@ -143,7 +183,12 @@ try {
       .querySelector("#list")
       .textContent.includes("UnknownHostException"),
   );
+  assert.equal(await page.locator("#monitor i").count(), 15);
+  active.close();
+  await page.waitForTimeout(2900);
+  assert.equal(connections, 2);
   await page.click("#live");
+  assert(!requests.some((r) => r.includes("/loglens/alert")));
   denied = true;
   await page.goto(url + "&__theme=light");
   await page.getByText(/Cannot read source/).waitFor();

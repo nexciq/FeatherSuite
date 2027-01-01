@@ -1,5 +1,11 @@
 # Boundaries
 
+## 0.2.0 changes to the original design
+
+An optional owner-only POST route sends fixed Discord alert categories and the resolved short server ID. The host rate limit is one per minute. The browser groups critical and error matches in 15 minute buckets and retries broken connections three times. History now uses localStorage. Each network scan checks permissions for every requested server, reads latest.log sequentially and stores summaries according to each server's retention. Time correlations use HH:MM only. Up to 512 timeline entries, 32 trace groups and 128 lines per trace are retained, with 320 characters of excerpt per line. The SDK and CLI share the scanning engine.
+
+## Original 0.1.1 design
+
 Each addon owns its manifest, sidebar metadata, route collection, UI and installer artifact. esbuild bundles TypeScript and dictionaries into one browser script. No runtime dependency on a second extension, CDN, React host version or shared database. Extract common packages only after a second consumer exists. Bundle those imports into every artifact.
 
 1. The native server iframe provides a server hint. The panel session and server middleware remain authoritative. One read-only route returns parsed, public-to-authorized-readers diagnostic settings and a user ID. Rate limit 20/min. Administration uses panel settings, authorization and request protections. The plugin has no mutation route, database schema or migration.

@@ -76,6 +76,16 @@ try {
     $response = $controller($request);
     $data = json_decode($response->getContent(), true, 16, JSON_THROW_ON_ERROR)['data'];
     checkPanel($data['userId'] === '42' && $data['rules'][0]['pattern'] === 'no route', 'rule retrieval');
+    $alert = $routes->get('loglens-owner-alert');
+    checkPanel($alert->getMethods() === ['POST'] && $alert->getDefault('_subuser_permission') === 'websocket.connect', 'alert ACL');
+    $notify = $alert->getDefault('_controller');
+    checkPanel($notify($request)->getStatusCode() === 403, 'non-owner alert blocked');
+    $request->attributes->set('resolved_server', ['owner_id' => 42, 'uuidShort' => 'abc12345']);
+    checkPanel($notify($request)->getStatusCode() === 403, 'cross-site alert blocked');
+    $request->headers->set('Sec-Fetch-Site', 'same-origin');
+    $request->headers->set('X-Requested-With', 'XMLHttpRequest');
+    $request->query->set('kind', 'new');
+    checkPanel($notify($request)->getStatusCode() === 503, 'no webhook configured');
     PluginSettings::setSetting('loglens', 'custom_rules', '{');
     checkPanel($controller($request)->getStatusCode() === 422, 'invalid configuration');
     LogLens::pluginUninstall();

@@ -10,17 +10,23 @@ Independent, free FeatherPanel extensions by **nexciq**. LogLens is the first wo
 
 Actual Chromium capture of the built component with synthetic input and a simulated panel. See [verification status](PROGRESS.md) before installation.
 
+## 0.2.0 preview
+
+Explore the [rule catalog and community packs](docs/RULES.md), [CLI, SDK and sandbox demo](packages/README.md). Compare changes in score and match counts with saved summaries. Inspect likely causes, version clues, plugin conflicts, exception chains and a timeline. Scores describe the matched signatures only. The network overview compares up to eight authorized servers and groups shared signatures and clock minutes. Verify dates and time zones independently.
+
 ## What you can do
 
 - Discover logs and crash reports. Automatically scan /logs/latest.log when available. Choose another listed text file, paste UTF-8 or import a .log or .txt file.
-- Inspect 62 literal signatures, four severity levels, a distribution chart, repeated matches, line numbers, first-match context, plugin clues and remediation. Filter by level or search. One line can match multiple rules.
+- Inspect 168 literal signatures, four severity levels, a distribution chart, repeated matches, line numbers, first-match context, plugin clues and remediation. Filter by level or search. One line can match multiple rules.
 - Detect possible repeated starts with failure markers. Examine Java, proxy, plugin, mod, storage and network symptoms. These are hypotheses, not confirmed causes.
-- Opt in to a rolling Wings console view over WSS. Stop manually. Reconnect manually after expiry. This mode does not request historical output.
+- Opt in to a rolling Wings console view over WSS with bounded reconnects and a 15-minute chart. See [alert settings](addons/loglens/README.md) for optional Discord delivery.
 - Export the full analysis as JSON, TXT or via Print → Save as PDF. Reports exclude excerpts, filenames, plugin clues and custom rule text. The visible details still contain raw log content.
 - Switch English, Polish, German, Spanish and French. The component follows panel light and dark themes. Maintain [custom rules](addons/loglens/README.md) through panel settings.
-- Keep up to 50 time, line and match count summaries per user and server in this tab. Choose 0, 1, 7 or 30 days. Age is checked on access and tab storage may expire sooner. No raw log history.
+- Keep up to 50 summaries per user and server in local browser storage. Choose 0, 1, 7 or 30 days. Age is checked on access. No raw log history.
 
 ## Compatibility
+
+Native panel and Wings results below refer to 0.1.1. The 0.2.0 archive passed host class checks on both versions. See PROGRESS.md for remaining tests.
 
 | Component | Target | Verification |
 |---|---|---|
@@ -37,7 +43,7 @@ Actual Chromium capture of the built component with synthetic input and a simula
 
 1. See [lab setup and upstream research](docs/RESEARCH.md). Use a separate test panel and a disposable node. No panel source edits.
 2. Place the .fpa and SHA256SUMS in one directory and run `sha256sum -c SHA256SUMS`. Verify the expected digest independently.
-3. As a plugin administrator, upload `loglens-0.1.1.fpa` in Admin → Plugins. Check plugin status. Open a server and choose LogLens. Opening the page attempts to read latest.log.
+3. As a plugin administrator, upload the verified `.fpa` in Admin → Plugins. Check plugin status. Open a server and choose LogLens. Opening the page attempts to read latest.log.
 4. Test with file.read and file.read-content. Live mode additionally needs websocket.connect and TLS. Use synthetic data before handling real logs.
 
 **Update** — Back up panel data and custom rules, verify the newer archive, install it over the same identifier using the plugin manager and repeat the acceptance checks. Keep the prior archive. Test rollback in a separate lab.

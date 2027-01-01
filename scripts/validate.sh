@@ -19,5 +19,5 @@ foreach (glob('.github/workflows/*.yml') as $path) {
     Symfony\Component\Yaml\Yaml::parseFile($path);
 }
 PHP
-vendor/bin/phpstan analyse --no-progress --level=max addons/loglens/Support/CustomRules.php
+vendor/bin/phpstan analyse --no-progress --level=max addons/loglens/Support
 npx --no-install eslint addons/loglens/src

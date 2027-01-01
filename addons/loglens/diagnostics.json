@@ -371,6 +371,642 @@
       "description": "Wpis zawiera «This crash report has been saved to».",
       "cause": "Zapisano szczegóły awarii.",
       "solution": "Zaimportuj wskazany raport i sprawdź pierwszy wyjątek."
+    },
+    "velocity-config": {
+      "name": "Nieprawidłowe ustawienia proxy",
+      "description": "W logu wykryto «Your configuration is invalid. Velocity will not start».",
+      "cause": "Niespójne lub nieczytelne ustawienia proxy.",
+      "solution": "Porównaj podaną opcję z domyślną konfiguracją tej wersji proxy."
+    },
+    "velocity-toml": {
+      "name": "Błąd odczytu lub zapisu TOML",
+      "description": "W logu wykryto «Unable to read/load/save your velocity.toml».",
+      "cause": "Niespójne lub nieczytelne ustawienia proxy.",
+      "solution": "Porównaj podaną opcję z domyślną konfiguracją tej wersji proxy."
+    },
+    "velocity-listener": {
+      "name": "Błąd rejestracji nasłuchu",
+      "description": "W logu wykryto «Unable to register plugin listener for».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "velocity-stop": {
+      "name": "Powolne zatrzymywanie proxy",
+      "description": "W logu wykryto «Your plugins took over 10 seconds to shut down.».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "velocity-offline": {
+      "name": "Proxy w trybie offline",
+      "description": "W logu wykryto «The proxy is running in offline mode!».",
+      "cause": "Niespójne lub nieczytelne ustawienia proxy.",
+      "solution": "Porównaj podaną opcję z domyślną konfiguracją tej wersji proxy."
+    },
+    "velocity-empty": {
+      "name": "Brak serwerów docelowych",
+      "description": "W logu wykryto «You don't have any servers configured.».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "velocity-fallback": {
+      "name": "Nieznany serwer awaryjny",
+      "description": "W logu wykryto «is not registered in your configuration!».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "velocity-secret": {
+      "name": "Brak klucza przekazywania",
+      "description": "W logu wykryto «You don't have a forwarding secret set.».",
+      "cause": "Ustawienia przekazywania graczy mogą się różnić.",
+      "solution": "Porównaj tryb i klucz przekazywania na obu serwerach. Nie udostępniaj klucza."
+    },
+    "velocity-secret-empty": {
+      "name": "Pusty plik klucza",
+      "description": "W logu wykryto «The forwarding-secret file must not be empty.».",
+      "cause": "Ustawienia przekazywania graczy mogą się różnić.",
+      "solution": "Porównaj tryb i klucz przekazywania na obu serwerach. Nie udostępniaj klucza."
+    },
+    "velocity-forward": {
+      "name": "Przekazywanie wyłączone",
+      "description": "W logu wykryto «Player info forwarding is disabled!».",
+      "cause": "Ustawienia przekazywania graczy mogą się różnić.",
+      "solution": "Porównaj tryb i klucz przekazywania na obu serwerach. Nie udostępniaj klucza."
+    },
+    "velocity-compression": {
+      "name": "Błędny poziom kompresji",
+      "description": "W logu wykryto «Invalid compression level».",
+      "cause": "Niespójne lub nieczytelne ustawienia proxy.",
+      "solution": "Porównaj podaną opcję z domyślną konfiguracją tej wersji proxy."
+    },
+    "velocity-threshold": {
+      "name": "Błędny próg kompresji",
+      "description": "W logu wykryto «Invalid compression threshold».",
+      "cause": "Niespójne lub nieczytelne ustawienia proxy.",
+      "solution": "Porównaj podaną opcję z domyślną konfiguracją tej wersji proxy."
+    },
+    "velocity-login-limit": {
+      "name": "Błędny limit logowań",
+      "description": "W logu wykryto «Invalid login ratelimit».",
+      "cause": "Niespójne lub nieczytelne ustawienia proxy.",
+      "solution": "Porównaj podaną opcję z domyślną konfiguracją tej wersji proxy."
+    },
+    "velocity-command-limit": {
+      "name": "Błędny limit poleceń",
+      "description": "W logu wykryto «Invalid command rate limit».",
+      "cause": "Niespójne lub nieczytelne ustawienia proxy.",
+      "solution": "Porównaj podaną opcję z domyślną konfiguracją tej wersji proxy."
+    },
+    "velocity-switch": {
+      "name": "Błąd przenoszenia gracza",
+      "description": "W logu wykryto «Unable to switch to new server».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "velocity-message": {
+      "name": "Błąd kanału wtyczki",
+      "description": "W logu wykryto «Exception while handling plugin message».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "bungee-address": {
+      "name": "Nieprawidłowy adres proxy",
+      "description": "W logu wykryto «Invalid host/address:».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "bungee-library": {
+      "name": "Błąd ładowania bibliotek",
+      "description": "W logu wykryto «Could not initialize LibraryLoader».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "bungee-cycle": {
+      "name": "Cykl zależności",
+      "description": "W logu wykryto «Circular dependency detected:».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "bungee-file": {
+      "name": "Odrzucony plik wtyczki",
+      "description": "W logu wykryto «Could not load plugin from file».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "bungee-reconnect-read": {
+      "name": "Błąd odczytu historii połączeń",
+      "description": "W logu wykryto «Could not load reconnect locations».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "bungee-reconnect-save": {
+      "name": "Błąd zapisu historii połączeń",
+      "description": "W logu wykryto «Could not save reconnect locations».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "bungee-native": {
+      "name": "Brak biblioteki natywnej",
+      "description": "W logu wykryto «Could not load native library:».",
+      "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
+      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+    },
+    "paper-new-config": {
+      "name": "Konfiguracja z nowszej wersji",
+      "description": "W logu wykryto «Loading a newer configuration than is supported».",
+      "cause": "Nieobsługiwany format danych lub ustawień.",
+      "solution": "Sprawdź format i zakres wartości oraz kodowanie pliku."
+    },
+    "paper-legacy-world": {
+      "name": "Błąd migracji ustawień świata",
+      "description": "W logu wykryto «Failed to convert legacy world config».",
+      "cause": "Nieobsługiwany format danych lub ustawień.",
+      "solution": "Sprawdź format i zakres wartości oraz kodowanie pliku."
+    },
+    "paper-update-dir": {
+      "name": "Błędny katalog aktualizacji",
+      "description": "W logu wykryto «Misconfigured update directory!».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "paper-reload": {
+      "name": "Nieobsługiwane przeładowanie",
+      "description": "W logu wykryto «Paper plugins do NOT support being reloaded».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "paper-cycle": {
+      "name": "Cykl ładowania wtyczek",
+      "description": "W logu wykryto «Circular plugin loading detected:».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "paper-context": {
+      "name": "Błąd kontekstu wtyczki",
+      "description": "W logu wykryto «Error preparing plugin context:».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "paper-manager": {
+      "name": "Niezgodny menedżer wtyczek",
+      "description": "W logu wykryto «Skipping loading of paper plugin requested from SimplePluginManager».",
+      "cause": "Błąd działania lub ładowania wtyczki.",
+      "solution": "Sprawdź wersję API i zależności wskazanej wtyczki."
+    },
+    "fabric-init": {
+      "name": "Przedwczesny dostęp do loadera",
+      "description": "W logu wykryto «Accessed FabricLoader too early!».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "fabric-extract": {
+      "name": "Błąd rozpakowywania moda",
+      "description": "W logu wykryto «Error extracting mod».",
+      "cause": "Niepełne, niedostępne lub niezgodne dane.",
+      "solution": "Zachowaj oryginał. Sprawdź format i integralność kopii pliku."
+    },
+    "fabric-tweaker": {
+      "name": "Brak pliku classTweaker",
+      "description": "W logu wykryto «Missing classTweaker file».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "fabric-tweaker-read": {
+      "name": "Nieczytelny plik classTweaker",
+      "description": "W logu wykryto «Failed to read classTweaker file from mod».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "fabric-nested": {
+      "name": "Uszkodzone zagnieżdżone archiwum",
+      "description": "W logu wykryto «Error analyzing nested jar».",
+      "cause": "Niepełne, niedostępne lub niezgodne dane.",
+      "solution": "Zachowaj oryginał. Sprawdź format i integralność kopii pliku."
+    },
+    "fabric-discovery": {
+      "name": "Przekroczono czas wykrywania modów",
+      "description": "W logu wykryto «Mod discovery took too long!».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "fabric-builtin": {
+      "name": "Kolizja z wbudowanym modem",
+      "description": "W logu wykryto «Mods share ID with builtin mod».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "fabric-remap": {
+      "name": "Błąd mapowania modów",
+      "description": "W logu wykryto «Failed to remap mods!».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "fabric-classpath": {
+      "name": "Niepełna ścieżka klas mapowania",
+      "description": "W logu wykryto «Failed to populate remap classpath».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "fabric-mixin-dupe": {
+      "name": "Duplikat konfiguracji Mixin",
+      "description": "W logu wykryto «Non-unique Mixin config name».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "fabric-mixin-parse": {
+      "name": "Błąd konfiguracji Mixin",
+      "description": "W logu wykryto «Error parsing or using Mixin config».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "fabric-server": {
+      "name": "Błąd startu Fabric",
+      "description": "W logu wykryto «Failed to setup Fabric server environment!».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "fabric-game": {
+      "name": "Brak archiwum gry",
+      "description": "W logu wykryto «Missing game jar at».",
+      "cause": "Niepełne, niedostępne lub niezgodne dane.",
+      "solution": "Zachowaj oryginał. Sprawdź format i integralność kopii pliku."
+    },
+    "fabric-entry": {
+      "name": "Błąd punktu wejścia moda",
+      "description": "W logu wykryto «Could not execute entrypoint stage».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "mixin-bootstrap": {
+      "name": "Konflikt inicjalizacji Mixin",
+      "description": "W logu wykryto «Environment conflict, mismatched versions».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "mixin-level": {
+      "name": "Błędny poziom zgodności Mixin",
+      "description": "W logu wykryto «Level is not supported by the active JRE or ASM version».",
+      "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
+      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+    },
+    "mixin-delegate": {
+      "name": "Brak konstruktora docelowego",
+      "description": "W logu wykryto «Delegate constructor lookup failed».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "mixin-local": {
+      "name": "Niezgodna zmienna lokalna",
+      "description": "W logu wykryto «Implicit variable modifier injection failed».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "mixin-validation": {
+      "name": "Brak celu wstrzyknięcia",
+      "description": "W logu wykryto «Injection validation failed:».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "mixin-critical": {
+      "name": "Krytyczny błąd wstrzyknięcia",
+      "description": "W logu wykryto «Critical injection failure:».",
+      "cause": "Mod może wymagać innej wersji gry lub loadera.",
+      "solution": "Sprawdź wymagane wersje gry, loadera i zależności moda."
+    },
+    "socket-bind": {
+      "name": "Sieć · BindException",
+      "description": "W logu wykryto «java.net.BindException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-connect": {
+      "name": "Sieć · ConnectException",
+      "description": "W logu wykryto «java.net.ConnectException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-route": {
+      "name": "Sieć · NoRouteToHostException",
+      "description": "W logu wykryto «java.net.NoRouteToHostException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-port": {
+      "name": "Sieć · PortUnreachableException",
+      "description": "W logu wykryto «java.net.PortUnreachableException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-protocol": {
+      "name": "Sieć · ProtocolException",
+      "description": "W logu wykryto «java.net.ProtocolException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-http": {
+      "name": "Sieć · HttpTimeoutException",
+      "description": "W logu wykryto «java.net.http.HttpTimeoutException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-http-connect": {
+      "name": "Sieć · HttpConnectTimeoutException",
+      "description": "W logu wykryto «java.net.http.HttpConnectTimeoutException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-unresolved": {
+      "name": "Sieć · UnresolvedAddressException",
+      "description": "W logu wykryto «java.nio.channels.UnresolvedAddressException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-closed": {
+      "name": "Sieć · ClosedChannelException",
+      "description": "W logu wykryto «java.nio.channels.ClosedChannelException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-pending": {
+      "name": "Sieć · ConnectionPendingException",
+      "description": "W logu wykryto «java.nio.channels.ConnectionPendingException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "socket-type": {
+      "name": "Sieć · UnsupportedAddressTypeException",
+      "description": "W logu wykryto «java.nio.channels.UnsupportedAddressTypeException».",
+      "cause": "Nieprawidłowy adres lub stan połączenia.",
+      "solution": "Zweryfikuj adres, port i dostępność celu z kontenera."
+    },
+    "tls-peer": {
+      "name": "TLS · SSLPeerUnverifiedException",
+      "description": "W logu wykryto «javax.net.ssl.SSLPeerUnverifiedException».",
+      "cause": "Możliwa niezgodność certyfikatu lub protokołu.",
+      "solution": "Sprawdź czas, host i łańcuch certyfikatów. Zachowaj weryfikację TLS."
+    },
+    "tls-protocol": {
+      "name": "TLS · SSLProtocolException",
+      "description": "W logu wykryto «javax.net.ssl.SSLProtocolException».",
+      "cause": "Możliwa niezgodność certyfikatu lub protokołu.",
+      "solution": "Sprawdź czas, host i łańcuch certyfikatów. Zachowaj weryfikację TLS."
+    },
+    "tls-key": {
+      "name": "TLS · SSLKeyException",
+      "description": "W logu wykryto «javax.net.ssl.SSLKeyException».",
+      "cause": "Możliwa niezgodność certyfikatu lub protokołu.",
+      "solution": "Sprawdź czas, host i łańcuch certyfikatów. Zachowaj weryfikację TLS."
+    },
+    "cert-expired": {
+      "name": "TLS · CertificateExpiredException",
+      "description": "W logu wykryto «java.security.cert.CertificateExpiredException».",
+      "cause": "Możliwa niezgodność certyfikatu lub protokołu.",
+      "solution": "Sprawdź czas, host i łańcuch certyfikatów. Zachowaj weryfikację TLS."
+    },
+    "cert-future": {
+      "name": "TLS · CertificateNotYetValidException",
+      "description": "W logu wykryto «java.security.cert.CertificateNotYetValidException».",
+      "cause": "Możliwa niezgodność certyfikatu lub protokołu.",
+      "solution": "Sprawdź czas, host i łańcuch certyfikatów. Zachowaj weryfikację TLS."
+    },
+    "cert-chain": {
+      "name": "TLS · CertPathBuilderException",
+      "description": "W logu wykryto «java.security.cert.CertPathBuilderException».",
+      "cause": "Możliwa niezgodność certyfikatu lub protokołu.",
+      "solution": "Sprawdź czas, host i łańcuch certyfikatów. Zachowaj weryfikację TLS."
+    },
+    "cert-validation": {
+      "name": "TLS · CertPathValidatorException",
+      "description": "W logu wykryto «java.security.cert.CertPathValidatorException».",
+      "cause": "Możliwa niezgodność certyfikatu lub protokołu.",
+      "solution": "Sprawdź czas, host i łańcuch certyfikatów. Zachowaj weryfikację TLS."
+    },
+    "fs-missing": {
+      "name": "Pliki · NoSuchFileException",
+      "description": "W logu wykryto «java.nio.file.NoSuchFileException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-exists": {
+      "name": "Pliki · FileAlreadyExistsException",
+      "description": "W logu wykryto «java.nio.file.FileAlreadyExistsException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-access": {
+      "name": "Pliki · AccessDeniedException",
+      "description": "W logu wykryto «java.nio.file.AccessDeniedException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-directory": {
+      "name": "Pliki · NotDirectoryException",
+      "description": "W logu wykryto «java.nio.file.NotDirectoryException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-loop": {
+      "name": "Pliki · FileSystemLoopException",
+      "description": "W logu wykryto «java.nio.file.FileSystemLoopException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-move": {
+      "name": "Pliki · AtomicMoveNotSupportedException",
+      "description": "W logu wykryto «java.nio.file.AtomicMoveNotSupportedException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-readonly": {
+      "name": "Pliki · ReadOnlyFileSystemException",
+      "description": "W logu wykryto «java.nio.file.ReadOnlyFileSystemException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-path": {
+      "name": "Pliki · InvalidPathException",
+      "description": "W logu wykryto «java.nio.file.InvalidPathException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-watch": {
+      "name": "Pliki · ClosedWatchServiceException",
+      "description": "W logu wykryto «java.nio.file.ClosedWatchServiceException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "fs-lock": {
+      "name": "Pliki · OverlappingFileLockException",
+      "description": "W logu wykryto «java.nio.channels.OverlappingFileLockException».",
+      "cause": "Operacja na pliku nie powiodła się.",
+      "solution": "Sprawdź ścieżkę, uprawnienia i stan woluminu w kontenerze."
+    },
+    "zip-format": {
+      "name": "Odczyt danych · ZipException",
+      "description": "W logu wykryto «java.util.zip.ZipException».",
+      "cause": "Niepełne, niedostępne lub niezgodne dane.",
+      "solution": "Zachowaj oryginał. Sprawdź format i integralność kopii pliku."
+    },
+    "zip-data": {
+      "name": "Odczyt danych · DataFormatException",
+      "description": "W logu wykryto «java.util.zip.DataFormatException».",
+      "cause": "Niepełne, niedostępne lub niezgodne dane.",
+      "solution": "Zachowaj oryginał. Sprawdź format i integralność kopii pliku."
+    },
+    "serialized": {
+      "name": "Odczyt danych · InvalidClassException",
+      "description": "W logu wykryto «java.io.InvalidClassException».",
+      "cause": "Niepełne, niedostępne lub niezgodne dane.",
+      "solution": "Zachowaj oryginał. Sprawdź format i integralność kopii pliku."
+    },
+    "stream-corrupt": {
+      "name": "Odczyt danych · StreamCorruptedException",
+      "description": "W logu wykryto «java.io.StreamCorruptedException».",
+      "cause": "Niepełne, niedostępne lub niezgodne dane.",
+      "solution": "Zachowaj oryginał. Sprawdź format i integralność kopii pliku."
+    },
+    "stream-eof": {
+      "name": "Odczyt danych · EOFException",
+      "description": "W logu wykryto «java.io.EOFException».",
+      "cause": "Niepełne, niedostępne lub niezgodne dane.",
+      "solution": "Zachowaj oryginał. Sprawdź format i integralność kopii pliku."
+    },
+    "config-encoding": {
+      "name": "Konfiguracja · MalformedInputException",
+      "description": "W logu wykryto «java.nio.charset.MalformedInputException».",
+      "cause": "Nieobsługiwany format danych lub ustawień.",
+      "solution": "Sprawdź format i zakres wartości oraz kodowanie pliku."
+    },
+    "config-charset": {
+      "name": "Konfiguracja · UnsupportedCharsetException",
+      "description": "W logu wykryto «java.nio.charset.UnsupportedCharsetException».",
+      "cause": "Nieobsługiwany format danych lub ustawień.",
+      "solution": "Sprawdź format i zakres wartości oraz kodowanie pliku."
+    },
+    "config-number": {
+      "name": "Konfiguracja · NumberFormatException",
+      "description": "W logu wykryto «java.lang.NumberFormatException».",
+      "cause": "Nieobsługiwany format danych lub ustawień.",
+      "solution": "Sprawdź format i zakres wartości oraz kodowanie pliku."
+    },
+    "config-regex": {
+      "name": "Konfiguracja · PatternSyntaxException",
+      "description": "W logu wykryto «java.util.regex.PatternSyntaxException».",
+      "cause": "Nieobsługiwany format danych lub ustawień.",
+      "solution": "Sprawdź format i zakres wartości oraz kodowanie pliku."
+    },
+    "config-url": {
+      "name": "Konfiguracja · MalformedURLException",
+      "description": "W logu wykryto «java.net.MalformedURLException».",
+      "cause": "Nieobsługiwany format danych lub ustawień.",
+      "solution": "Sprawdź format i zakres wartości oraz kodowanie pliku."
+    },
+    "config-time": {
+      "name": "Konfiguracja · DateTimeParseException",
+      "description": "W logu wykryto «java.time.format.DateTimeParseException».",
+      "cause": "Nieobsługiwany format danych lub ustawień.",
+      "solution": "Sprawdź format i zakres wartości oraz kodowanie pliku."
+    },
+    "sql-transient": {
+      "name": "Baza danych · SQLTransientConnectionException",
+      "description": "W logu wykryto «java.sql.SQLTransientConnectionException».",
+      "cause": "Sterownik nie zakończył operacji na bazie danych.",
+      "solution": "Sprawdź kod SQLState i log bazy. Przed ponowieniem sprawdź stan transakcji."
+    },
+    "sql-broken": {
+      "name": "Baza danych · SQLNonTransientConnectionException",
+      "description": "W logu wykryto «java.sql.SQLNonTransientConnectionException».",
+      "cause": "Sterownik nie zakończył operacji na bazie danych.",
+      "solution": "Sprawdź kod SQLState i log bazy. Przed ponowieniem sprawdź stan transakcji."
+    },
+    "sql-auth": {
+      "name": "Baza danych · SQLInvalidAuthorizationSpecException",
+      "description": "W logu wykryto «java.sql.SQLInvalidAuthorizationSpecException».",
+      "cause": "Sterownik nie zakończył operacji na bazie danych.",
+      "solution": "Sprawdź kod SQLState i log bazy. Przed ponowieniem sprawdź stan transakcji."
+    },
+    "sql-integrity": {
+      "name": "Baza danych · SQLIntegrityConstraintViolationException",
+      "description": "W logu wykryto «java.sql.SQLIntegrityConstraintViolationException».",
+      "cause": "Sterownik nie zakończył operacji na bazie danych.",
+      "solution": "Sprawdź kod SQLState i log bazy. Przed ponowieniem sprawdź stan transakcji."
+    },
+    "sql-syntax": {
+      "name": "Baza danych · SQLSyntaxErrorException",
+      "description": "W logu wykryto «java.sql.SQLSyntaxErrorException».",
+      "cause": "Sterownik nie zakończył operacji na bazie danych.",
+      "solution": "Sprawdź kod SQLState i log bazy. Przed ponowieniem sprawdź stan transakcji."
+    },
+    "sql-timeout": {
+      "name": "Baza danych · SQLTimeoutException",
+      "description": "W logu wykryto «java.sql.SQLTimeoutException».",
+      "cause": "Sterownik nie zakończył operacji na bazie danych.",
+      "solution": "Sprawdź kod SQLState i log bazy. Przed ponowieniem sprawdź stan transakcji."
+    },
+    "sql-rollback": {
+      "name": "Baza danych · SQLTransactionRollbackException",
+      "description": "W logu wykryto «java.sql.SQLTransactionRollbackException».",
+      "cause": "Sterownik nie zakończył operacji na bazie danych.",
+      "solution": "Sprawdź kod SQLState i log bazy. Przed ponowieniem sprawdź stan transakcji."
+    },
+    "sql-batch": {
+      "name": "Baza danych · BatchUpdateException",
+      "description": "W logu wykryto «java.sql.BatchUpdateException».",
+      "cause": "Sterownik nie zakończył operacji na bazie danych.",
+      "solution": "Sprawdź kod SQLState i log bazy. Przed ponowieniem sprawdź stan transakcji."
+    },
+    "jvm-verify": {
+      "name": "Środowisko Java · VerifyError",
+      "description": "W logu wykryto «java.lang.VerifyError».",
+      "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
+      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+    },
+    "jvm-format": {
+      "name": "Środowisko Java · ClassFormatError",
+      "description": "W logu wykryto «java.lang.ClassFormatError».",
+      "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
+      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+    },
+    "jvm-init": {
+      "name": "Środowisko Java · ExceptionInInitializerError",
+      "description": "W logu wykryto «java.lang.ExceptionInInitializerError».",
+      "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
+      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+    },
+    "jvm-interface": {
+      "name": "Zgodność · AbstractMethodError",
+      "description": "W logu wykryto «java.lang.AbstractMethodError».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "jvm-change": {
+      "name": "Zgodność · IncompatibleClassChangeError",
+      "description": "W logu wykryto «java.lang.IncompatibleClassChangeError».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "jvm-access": {
+      "name": "Zgodność · IllegalAccessError",
+      "description": "W logu wykryto «java.lang.IllegalAccessError».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "jvm-cast": {
+      "name": "Zgodność · ClassCastException",
+      "description": "W logu wykryto «java.lang.ClassCastException».",
+      "cause": "Możliwy konflikt zależności lub kolejności ładowania.",
+      "solution": "Porównaj wersje składników i ich zależności w środowisku testowym."
+    },
+    "jvm-module": {
+      "name": "Środowisko Java · InaccessibleObjectException",
+      "description": "W logu wykryto «java.lang.reflect.InaccessibleObjectException».",
+      "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
+      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+    },
+    "jvm-service": {
+      "name": "Środowisko Java · ServiceConfigurationError",
+      "description": "W logu wykryto «java.util.ServiceConfigurationError».",
+      "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
+      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
     }
   },
   "de": {
@@ -745,6 +1381,642 @@
       "description": "Eintrag enthält «This crash report has been saved to».",
       "cause": "Absturzdetails gespeichert.",
       "solution": "Importiere den Bericht und prüfe die erste Ausnahme."
+    },
+    "velocity-config": {
+      "name": "Ungültige Proxy-Einstellungen",
+      "description": "Im Protokoll gefunden «Your configuration is invalid. Velocity will not start».",
+      "cause": "Die Proxy-Einstellungen sind ungültig oder unlesbar.",
+      "solution": "Vergleiche die Option mit den Standardwerten dieser Proxy-Version."
+    },
+    "velocity-toml": {
+      "name": "TOML-Zugriffsfehler",
+      "description": "Im Protokoll gefunden «Unable to read/load/save your velocity.toml».",
+      "cause": "Die Proxy-Einstellungen sind ungültig oder unlesbar.",
+      "solution": "Vergleiche die Option mit den Standardwerten dieser Proxy-Version."
+    },
+    "velocity-listener": {
+      "name": "Listener-Registrierung fehlgeschlagen",
+      "description": "Im Protokoll gefunden «Unable to register plugin listener for».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "velocity-stop": {
+      "name": "Langsames Herunterfahren",
+      "description": "Im Protokoll gefunden «Your plugins took over 10 seconds to shut down.».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "velocity-offline": {
+      "name": "Proxy im Offline-Modus",
+      "description": "Im Protokoll gefunden «The proxy is running in offline mode!».",
+      "cause": "Die Proxy-Einstellungen sind ungültig oder unlesbar.",
+      "solution": "Vergleiche die Option mit den Standardwerten dieser Proxy-Version."
+    },
+    "velocity-empty": {
+      "name": "Keine Zielserver",
+      "description": "Im Protokoll gefunden «You don't have any servers configured.».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "velocity-fallback": {
+      "name": "Unbekannter Ausweichserver",
+      "description": "Im Protokoll gefunden «is not registered in your configuration!».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "velocity-secret": {
+      "name": "Fehlender Weiterleitungsschlüssel",
+      "description": "Im Protokoll gefunden «You don't have a forwarding secret set.».",
+      "cause": "Die Weiterleitung ist unvollständig konfiguriert.",
+      "solution": "Vergleiche Modus und Schlüssel auf beiden Seiten. Teile den Schlüssel nicht."
+    },
+    "velocity-secret-empty": {
+      "name": "Leere Schlüsseldatei",
+      "description": "Im Protokoll gefunden «The forwarding-secret file must not be empty.».",
+      "cause": "Die Weiterleitung ist unvollständig konfiguriert.",
+      "solution": "Vergleiche Modus und Schlüssel auf beiden Seiten. Teile den Schlüssel nicht."
+    },
+    "velocity-forward": {
+      "name": "Weiterleitung deaktiviert",
+      "description": "Im Protokoll gefunden «Player info forwarding is disabled!».",
+      "cause": "Die Weiterleitung ist unvollständig konfiguriert.",
+      "solution": "Vergleiche Modus und Schlüssel auf beiden Seiten. Teile den Schlüssel nicht."
+    },
+    "velocity-compression": {
+      "name": "Ungültige Kompressionsstufe",
+      "description": "Im Protokoll gefunden «Invalid compression level».",
+      "cause": "Die Proxy-Einstellungen sind ungültig oder unlesbar.",
+      "solution": "Vergleiche die Option mit den Standardwerten dieser Proxy-Version."
+    },
+    "velocity-threshold": {
+      "name": "Ungültige Kompressionsschwelle",
+      "description": "Im Protokoll gefunden «Invalid compression threshold».",
+      "cause": "Die Proxy-Einstellungen sind ungültig oder unlesbar.",
+      "solution": "Vergleiche die Option mit den Standardwerten dieser Proxy-Version."
+    },
+    "velocity-login-limit": {
+      "name": "Ungültiges Anmeldelimit",
+      "description": "Im Protokoll gefunden «Invalid login ratelimit».",
+      "cause": "Die Proxy-Einstellungen sind ungültig oder unlesbar.",
+      "solution": "Vergleiche die Option mit den Standardwerten dieser Proxy-Version."
+    },
+    "velocity-command-limit": {
+      "name": "Ungültiges Befehlslimit",
+      "description": "Im Protokoll gefunden «Invalid command rate limit».",
+      "cause": "Die Proxy-Einstellungen sind ungültig oder unlesbar.",
+      "solution": "Vergleiche die Option mit den Standardwerten dieser Proxy-Version."
+    },
+    "velocity-switch": {
+      "name": "Serverwechsel fehlgeschlagen",
+      "description": "Im Protokoll gefunden «Unable to switch to new server».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "velocity-message": {
+      "name": "Fehler im Plugin-Kanal",
+      "description": "Im Protokoll gefunden «Exception while handling plugin message».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "bungee-address": {
+      "name": "Ungültige Proxy-Adresse",
+      "description": "Im Protokoll gefunden «Invalid host/address:».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "bungee-library": {
+      "name": "Bibliothekslader fehlgeschlagen",
+      "description": "Im Protokoll gefunden «Could not initialize LibraryLoader».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "bungee-cycle": {
+      "name": "Zyklische Abhängigkeit",
+      "description": "Im Protokoll gefunden «Circular dependency detected:».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "bungee-file": {
+      "name": "Plugin-Datei abgelehnt",
+      "description": "Im Protokoll gefunden «Could not load plugin from file».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "bungee-reconnect-read": {
+      "name": "Verbindungsverlauf unlesbar",
+      "description": "Im Protokoll gefunden «Could not load reconnect locations».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "bungee-reconnect-save": {
+      "name": "Verbindungsverlauf nicht gespeichert",
+      "description": "Im Protokoll gefunden «Could not save reconnect locations».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "bungee-native": {
+      "name": "Native Bibliothek fehlt",
+      "description": "Im Protokoll gefunden «Could not load native library:».",
+      "cause": "Ein Modul ist inkompatibel oder startet nicht.",
+      "solution": "Prüfe Java-Version, Bibliotheken und die erste Ursache im Stacktrace."
+    },
+    "paper-new-config": {
+      "name": "Konfiguration einer neueren Version",
+      "description": "Im Protokoll gefunden «Loading a newer configuration than is supported».",
+      "cause": "Eingabe oder Einstellung hat ein unerwartetes Format.",
+      "solution": "Prüfe Format, Wertebereich und Dateikodierung."
+    },
+    "paper-legacy-world": {
+      "name": "Weltmigration fehlgeschlagen",
+      "description": "Im Protokoll gefunden «Failed to convert legacy world config».",
+      "cause": "Eingabe oder Einstellung hat ein unerwartetes Format.",
+      "solution": "Prüfe Format, Wertebereich und Dateikodierung."
+    },
+    "paper-update-dir": {
+      "name": "Ungültiger Update-Ordner",
+      "description": "Im Protokoll gefunden «Misconfigured update directory!».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "paper-reload": {
+      "name": "Neuladen nicht unterstützt",
+      "description": "Im Protokoll gefunden «Paper plugins do NOT support being reloaded».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "paper-cycle": {
+      "name": "Zyklische Plugin-Ladereihenfolge",
+      "description": "Im Protokoll gefunden «Circular plugin loading detected:».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "paper-context": {
+      "name": "Fehler im Plugin-Kontext",
+      "description": "Im Protokoll gefunden «Error preparing plugin context:».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "paper-manager": {
+      "name": "Inkompatibler Plugin-Manager",
+      "description": "Im Protokoll gefunden «Skipping loading of paper plugin requested from SimplePluginManager».",
+      "cause": "Ein Plugin konnte seine Aufgabe nicht abschließen.",
+      "solution": "Prüfe API-Version und Abhängigkeiten des Plugins."
+    },
+    "fabric-init": {
+      "name": "Verfrühter Loader-Zugriff",
+      "description": "Im Protokoll gefunden «Accessed FabricLoader too early!».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "fabric-extract": {
+      "name": "Entpacken der Mod fehlgeschlagen",
+      "description": "Im Protokoll gefunden «Error extracting mod».",
+      "cause": "Daten sind unvollständig, inkompatibel oder fehlen.",
+      "solution": "Bewahre das Original auf. Prüfe Format und Integrität einer Kopie."
+    },
+    "fabric-tweaker": {
+      "name": "classTweaker-Datei fehlt",
+      "description": "Im Protokoll gefunden «Missing classTweaker file».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "fabric-tweaker-read": {
+      "name": "classTweaker-Datei unlesbar",
+      "description": "Im Protokoll gefunden «Failed to read classTweaker file from mod».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "fabric-nested": {
+      "name": "Verschachteltes Archiv unlesbar",
+      "description": "Im Protokoll gefunden «Error analyzing nested jar».",
+      "cause": "Daten sind unvollständig, inkompatibel oder fehlen.",
+      "solution": "Bewahre das Original auf. Prüfe Format und Integrität einer Kopie."
+    },
+    "fabric-discovery": {
+      "name": "Mod-Suche abgelaufen",
+      "description": "Im Protokoll gefunden «Mod discovery took too long!».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "fabric-builtin": {
+      "name": "Konflikt mit integrierter Mod",
+      "description": "Im Protokoll gefunden «Mods share ID with builtin mod».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "fabric-remap": {
+      "name": "Mod-Zuordnung fehlgeschlagen",
+      "description": "Im Protokoll gefunden «Failed to remap mods!».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "fabric-classpath": {
+      "name": "Unvollständiger Remap-Klassenpfad",
+      "description": "Im Protokoll gefunden «Failed to populate remap classpath».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "fabric-mixin-dupe": {
+      "name": "Doppelte Mixin-Konfiguration",
+      "description": "Im Protokoll gefunden «Non-unique Mixin config name».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "fabric-mixin-parse": {
+      "name": "Fehlerhafte Mixin-Konfiguration",
+      "description": "Im Protokoll gefunden «Error parsing or using Mixin config».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "fabric-server": {
+      "name": "Fabric-Start fehlgeschlagen",
+      "description": "Im Protokoll gefunden «Failed to setup Fabric server environment!».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "fabric-game": {
+      "name": "Spielarchiv fehlt",
+      "description": "Im Protokoll gefunden «Missing game jar at».",
+      "cause": "Daten sind unvollständig, inkompatibel oder fehlen.",
+      "solution": "Bewahre das Original auf. Prüfe Format und Integrität einer Kopie."
+    },
+    "fabric-entry": {
+      "name": "Fehler am Mod-Einstiegspunkt",
+      "description": "Im Protokoll gefunden «Could not execute entrypoint stage».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "mixin-bootstrap": {
+      "name": "Mixin-Startkonflikt",
+      "description": "Im Protokoll gefunden «Environment conflict, mismatched versions».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "mixin-level": {
+      "name": "Ungültige Mixin-Kompatibilitätsstufe",
+      "description": "Im Protokoll gefunden «Level is not supported by the active JRE or ASM version».",
+      "cause": "Ein Modul ist inkompatibel oder startet nicht.",
+      "solution": "Prüfe Java-Version, Bibliotheken und die erste Ursache im Stacktrace."
+    },
+    "mixin-delegate": {
+      "name": "Zielkonstruktor fehlt",
+      "description": "Im Protokoll gefunden «Delegate constructor lookup failed».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "mixin-local": {
+      "name": "Unpassende lokale Variable",
+      "description": "Im Protokoll gefunden «Implicit variable modifier injection failed».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "mixin-validation": {
+      "name": "Injektionsziel fehlt",
+      "description": "Im Protokoll gefunden «Injection validation failed:».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "mixin-critical": {
+      "name": "Kritischer Injektionsfehler",
+      "description": "Im Protokoll gefunden «Critical injection failure:».",
+      "cause": "Die Mod benötigt eventuell einen anderen Loader oder eine andere Spielversion.",
+      "solution": "Prüfe Spiel, Loader und Abhängigkeiten der Mod."
+    },
+    "socket-bind": {
+      "name": "Netzwerk · BindException",
+      "description": "Im Protokoll gefunden «java.net.BindException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-connect": {
+      "name": "Netzwerk · ConnectException",
+      "description": "Im Protokoll gefunden «java.net.ConnectException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-route": {
+      "name": "Netzwerk · NoRouteToHostException",
+      "description": "Im Protokoll gefunden «java.net.NoRouteToHostException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-port": {
+      "name": "Netzwerk · PortUnreachableException",
+      "description": "Im Protokoll gefunden «java.net.PortUnreachableException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-protocol": {
+      "name": "Netzwerk · ProtocolException",
+      "description": "Im Protokoll gefunden «java.net.ProtocolException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-http": {
+      "name": "Netzwerk · HttpTimeoutException",
+      "description": "Im Protokoll gefunden «java.net.http.HttpTimeoutException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-http-connect": {
+      "name": "Netzwerk · HttpConnectTimeoutException",
+      "description": "Im Protokoll gefunden «java.net.http.HttpConnectTimeoutException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-unresolved": {
+      "name": "Netzwerk · UnresolvedAddressException",
+      "description": "Im Protokoll gefunden «java.nio.channels.UnresolvedAddressException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-closed": {
+      "name": "Netzwerk · ClosedChannelException",
+      "description": "Im Protokoll gefunden «java.nio.channels.ClosedChannelException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-pending": {
+      "name": "Netzwerk · ConnectionPendingException",
+      "description": "Im Protokoll gefunden «java.nio.channels.ConnectionPendingException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "socket-type": {
+      "name": "Netzwerk · UnsupportedAddressTypeException",
+      "description": "Im Protokoll gefunden «java.nio.channels.UnsupportedAddressTypeException».",
+      "cause": "Adresse oder Verbindungszustand ist möglicherweise fehlerhaft.",
+      "solution": "Prüfe Adresse, Port und Erreichbarkeit aus dem Container."
+    },
+    "tls-peer": {
+      "name": "TLS · SSLPeerUnverifiedException",
+      "description": "Im Protokoll gefunden «javax.net.ssl.SSLPeerUnverifiedException».",
+      "cause": "Zertifikat oder Protokoll passt möglicherweise nicht.",
+      "solution": "Prüfe Uhrzeit, Host und Zertifikatskette. Lasse die TLS-Prüfung aktiv."
+    },
+    "tls-protocol": {
+      "name": "TLS · SSLProtocolException",
+      "description": "Im Protokoll gefunden «javax.net.ssl.SSLProtocolException».",
+      "cause": "Zertifikat oder Protokoll passt möglicherweise nicht.",
+      "solution": "Prüfe Uhrzeit, Host und Zertifikatskette. Lasse die TLS-Prüfung aktiv."
+    },
+    "tls-key": {
+      "name": "TLS · SSLKeyException",
+      "description": "Im Protokoll gefunden «javax.net.ssl.SSLKeyException».",
+      "cause": "Zertifikat oder Protokoll passt möglicherweise nicht.",
+      "solution": "Prüfe Uhrzeit, Host und Zertifikatskette. Lasse die TLS-Prüfung aktiv."
+    },
+    "cert-expired": {
+      "name": "TLS · CertificateExpiredException",
+      "description": "Im Protokoll gefunden «java.security.cert.CertificateExpiredException».",
+      "cause": "Zertifikat oder Protokoll passt möglicherweise nicht.",
+      "solution": "Prüfe Uhrzeit, Host und Zertifikatskette. Lasse die TLS-Prüfung aktiv."
+    },
+    "cert-future": {
+      "name": "TLS · CertificateNotYetValidException",
+      "description": "Im Protokoll gefunden «java.security.cert.CertificateNotYetValidException».",
+      "cause": "Zertifikat oder Protokoll passt möglicherweise nicht.",
+      "solution": "Prüfe Uhrzeit, Host und Zertifikatskette. Lasse die TLS-Prüfung aktiv."
+    },
+    "cert-chain": {
+      "name": "TLS · CertPathBuilderException",
+      "description": "Im Protokoll gefunden «java.security.cert.CertPathBuilderException».",
+      "cause": "Zertifikat oder Protokoll passt möglicherweise nicht.",
+      "solution": "Prüfe Uhrzeit, Host und Zertifikatskette. Lasse die TLS-Prüfung aktiv."
+    },
+    "cert-validation": {
+      "name": "TLS · CertPathValidatorException",
+      "description": "Im Protokoll gefunden «java.security.cert.CertPathValidatorException».",
+      "cause": "Zertifikat oder Protokoll passt möglicherweise nicht.",
+      "solution": "Prüfe Uhrzeit, Host und Zertifikatskette. Lasse die TLS-Prüfung aktiv."
+    },
+    "fs-missing": {
+      "name": "Dateien · NoSuchFileException",
+      "description": "Im Protokoll gefunden «java.nio.file.NoSuchFileException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-exists": {
+      "name": "Dateien · FileAlreadyExistsException",
+      "description": "Im Protokoll gefunden «java.nio.file.FileAlreadyExistsException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-access": {
+      "name": "Dateien · AccessDeniedException",
+      "description": "Im Protokoll gefunden «java.nio.file.AccessDeniedException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-directory": {
+      "name": "Dateien · NotDirectoryException",
+      "description": "Im Protokoll gefunden «java.nio.file.NotDirectoryException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-loop": {
+      "name": "Dateien · FileSystemLoopException",
+      "description": "Im Protokoll gefunden «java.nio.file.FileSystemLoopException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-move": {
+      "name": "Dateien · AtomicMoveNotSupportedException",
+      "description": "Im Protokoll gefunden «java.nio.file.AtomicMoveNotSupportedException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-readonly": {
+      "name": "Dateien · ReadOnlyFileSystemException",
+      "description": "Im Protokoll gefunden «java.nio.file.ReadOnlyFileSystemException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-path": {
+      "name": "Dateien · InvalidPathException",
+      "description": "Im Protokoll gefunden «java.nio.file.InvalidPathException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-watch": {
+      "name": "Dateien · ClosedWatchServiceException",
+      "description": "Im Protokoll gefunden «java.nio.file.ClosedWatchServiceException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "fs-lock": {
+      "name": "Dateien · OverlappingFileLockException",
+      "description": "Im Protokoll gefunden «java.nio.channels.OverlappingFileLockException».",
+      "cause": "Der Dateizugriff ist fehlgeschlagen.",
+      "solution": "Prüfe Pfad, Rechte und Datenträger im Container."
+    },
+    "zip-format": {
+      "name": "Datenzugriff · ZipException",
+      "description": "Im Protokoll gefunden «java.util.zip.ZipException».",
+      "cause": "Daten sind unvollständig, inkompatibel oder fehlen.",
+      "solution": "Bewahre das Original auf. Prüfe Format und Integrität einer Kopie."
+    },
+    "zip-data": {
+      "name": "Datenzugriff · DataFormatException",
+      "description": "Im Protokoll gefunden «java.util.zip.DataFormatException».",
+      "cause": "Daten sind unvollständig, inkompatibel oder fehlen.",
+      "solution": "Bewahre das Original auf. Prüfe Format und Integrität einer Kopie."
+    },
+    "serialized": {
+      "name": "Datenzugriff · InvalidClassException",
+      "description": "Im Protokoll gefunden «java.io.InvalidClassException».",
+      "cause": "Daten sind unvollständig, inkompatibel oder fehlen.",
+      "solution": "Bewahre das Original auf. Prüfe Format und Integrität einer Kopie."
+    },
+    "stream-corrupt": {
+      "name": "Datenzugriff · StreamCorruptedException",
+      "description": "Im Protokoll gefunden «java.io.StreamCorruptedException».",
+      "cause": "Daten sind unvollständig, inkompatibel oder fehlen.",
+      "solution": "Bewahre das Original auf. Prüfe Format und Integrität einer Kopie."
+    },
+    "stream-eof": {
+      "name": "Datenzugriff · EOFException",
+      "description": "Im Protokoll gefunden «java.io.EOFException».",
+      "cause": "Daten sind unvollständig, inkompatibel oder fehlen.",
+      "solution": "Bewahre das Original auf. Prüfe Format und Integrität einer Kopie."
+    },
+    "config-encoding": {
+      "name": "Konfiguration · MalformedInputException",
+      "description": "Im Protokoll gefunden «java.nio.charset.MalformedInputException».",
+      "cause": "Eingabe oder Einstellung hat ein unerwartetes Format.",
+      "solution": "Prüfe Format, Wertebereich und Dateikodierung."
+    },
+    "config-charset": {
+      "name": "Konfiguration · UnsupportedCharsetException",
+      "description": "Im Protokoll gefunden «java.nio.charset.UnsupportedCharsetException».",
+      "cause": "Eingabe oder Einstellung hat ein unerwartetes Format.",
+      "solution": "Prüfe Format, Wertebereich und Dateikodierung."
+    },
+    "config-number": {
+      "name": "Konfiguration · NumberFormatException",
+      "description": "Im Protokoll gefunden «java.lang.NumberFormatException».",
+      "cause": "Eingabe oder Einstellung hat ein unerwartetes Format.",
+      "solution": "Prüfe Format, Wertebereich und Dateikodierung."
+    },
+    "config-regex": {
+      "name": "Konfiguration · PatternSyntaxException",
+      "description": "Im Protokoll gefunden «java.util.regex.PatternSyntaxException».",
+      "cause": "Eingabe oder Einstellung hat ein unerwartetes Format.",
+      "solution": "Prüfe Format, Wertebereich und Dateikodierung."
+    },
+    "config-url": {
+      "name": "Konfiguration · MalformedURLException",
+      "description": "Im Protokoll gefunden «java.net.MalformedURLException».",
+      "cause": "Eingabe oder Einstellung hat ein unerwartetes Format.",
+      "solution": "Prüfe Format, Wertebereich und Dateikodierung."
+    },
+    "config-time": {
+      "name": "Konfiguration · DateTimeParseException",
+      "description": "Im Protokoll gefunden «java.time.format.DateTimeParseException».",
+      "cause": "Eingabe oder Einstellung hat ein unerwartetes Format.",
+      "solution": "Prüfe Format, Wertebereich und Dateikodierung."
+    },
+    "sql-transient": {
+      "name": "Datenbank · SQLTransientConnectionException",
+      "description": "Im Protokoll gefunden «java.sql.SQLTransientConnectionException».",
+      "cause": "Der Datenbanktreiber konnte die Operation nicht abschließen.",
+      "solution": "Prüfe SQLState, Datenbankprotokoll und Transaktionsstatus vor dem nächsten Versuch."
+    },
+    "sql-broken": {
+      "name": "Datenbank · SQLNonTransientConnectionException",
+      "description": "Im Protokoll gefunden «java.sql.SQLNonTransientConnectionException».",
+      "cause": "Der Datenbanktreiber konnte die Operation nicht abschließen.",
+      "solution": "Prüfe SQLState, Datenbankprotokoll und Transaktionsstatus vor dem nächsten Versuch."
+    },
+    "sql-auth": {
+      "name": "Datenbank · SQLInvalidAuthorizationSpecException",
+      "description": "Im Protokoll gefunden «java.sql.SQLInvalidAuthorizationSpecException».",
+      "cause": "Der Datenbanktreiber konnte die Operation nicht abschließen.",
+      "solution": "Prüfe SQLState, Datenbankprotokoll und Transaktionsstatus vor dem nächsten Versuch."
+    },
+    "sql-integrity": {
+      "name": "Datenbank · SQLIntegrityConstraintViolationException",
+      "description": "Im Protokoll gefunden «java.sql.SQLIntegrityConstraintViolationException».",
+      "cause": "Der Datenbanktreiber konnte die Operation nicht abschließen.",
+      "solution": "Prüfe SQLState, Datenbankprotokoll und Transaktionsstatus vor dem nächsten Versuch."
+    },
+    "sql-syntax": {
+      "name": "Datenbank · SQLSyntaxErrorException",
+      "description": "Im Protokoll gefunden «java.sql.SQLSyntaxErrorException».",
+      "cause": "Der Datenbanktreiber konnte die Operation nicht abschließen.",
+      "solution": "Prüfe SQLState, Datenbankprotokoll und Transaktionsstatus vor dem nächsten Versuch."
+    },
+    "sql-timeout": {
+      "name": "Datenbank · SQLTimeoutException",
+      "description": "Im Protokoll gefunden «java.sql.SQLTimeoutException».",
+      "cause": "Der Datenbanktreiber konnte die Operation nicht abschließen.",
+      "solution": "Prüfe SQLState, Datenbankprotokoll und Transaktionsstatus vor dem nächsten Versuch."
+    },
+    "sql-rollback": {
+      "name": "Datenbank · SQLTransactionRollbackException",
+      "description": "Im Protokoll gefunden «java.sql.SQLTransactionRollbackException».",
+      "cause": "Der Datenbanktreiber konnte die Operation nicht abschließen.",
+      "solution": "Prüfe SQLState, Datenbankprotokoll und Transaktionsstatus vor dem nächsten Versuch."
+    },
+    "sql-batch": {
+      "name": "Datenbank · BatchUpdateException",
+      "description": "Im Protokoll gefunden «java.sql.BatchUpdateException».",
+      "cause": "Der Datenbanktreiber konnte die Operation nicht abschließen.",
+      "solution": "Prüfe SQLState, Datenbankprotokoll und Transaktionsstatus vor dem nächsten Versuch."
+    },
+    "jvm-verify": {
+      "name": "Java-Laufzeit · VerifyError",
+      "description": "Im Protokoll gefunden «java.lang.VerifyError».",
+      "cause": "Ein Modul ist inkompatibel oder startet nicht.",
+      "solution": "Prüfe Java-Version, Bibliotheken und die erste Ursache im Stacktrace."
+    },
+    "jvm-format": {
+      "name": "Java-Laufzeit · ClassFormatError",
+      "description": "Im Protokoll gefunden «java.lang.ClassFormatError».",
+      "cause": "Ein Modul ist inkompatibel oder startet nicht.",
+      "solution": "Prüfe Java-Version, Bibliotheken und die erste Ursache im Stacktrace."
+    },
+    "jvm-init": {
+      "name": "Java-Laufzeit · ExceptionInInitializerError",
+      "description": "Im Protokoll gefunden «java.lang.ExceptionInInitializerError».",
+      "cause": "Ein Modul ist inkompatibel oder startet nicht.",
+      "solution": "Prüfe Java-Version, Bibliotheken und die erste Ursache im Stacktrace."
+    },
+    "jvm-interface": {
+      "name": "Kompatibilität · AbstractMethodError",
+      "description": "Im Protokoll gefunden «java.lang.AbstractMethodError».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "jvm-change": {
+      "name": "Kompatibilität · IncompatibleClassChangeError",
+      "description": "Im Protokoll gefunden «java.lang.IncompatibleClassChangeError».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "jvm-access": {
+      "name": "Kompatibilität · IllegalAccessError",
+      "description": "Im Protokoll gefunden «java.lang.IllegalAccessError».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "jvm-cast": {
+      "name": "Kompatibilität · ClassCastException",
+      "description": "Im Protokoll gefunden «java.lang.ClassCastException».",
+      "cause": "Möglicher Konflikt bei Abhängigkeiten oder Ladereihenfolge.",
+      "solution": "Vergleiche Komponenten und Abhängigkeiten auf einer Testinstanz."
+    },
+    "jvm-module": {
+      "name": "Java-Laufzeit · InaccessibleObjectException",
+      "description": "Im Protokoll gefunden «java.lang.reflect.InaccessibleObjectException».",
+      "cause": "Ein Modul ist inkompatibel oder startet nicht.",
+      "solution": "Prüfe Java-Version, Bibliotheken und die erste Ursache im Stacktrace."
+    },
+    "jvm-service": {
+      "name": "Java-Laufzeit · ServiceConfigurationError",
+      "description": "Im Protokoll gefunden «java.util.ServiceConfigurationError».",
+      "cause": "Ein Modul ist inkompatibel oder startet nicht.",
+      "solution": "Prüfe Java-Version, Bibliotheken und die erste Ursache im Stacktrace."
     }
   },
   "fr": {
@@ -1119,6 +2391,642 @@
       "description": "Le message contient «This crash report has been saved to».",
       "cause": "Détails du plantage enregistrés.",
       "solution": "Importez le rapport et vérifiez la première exception."
+    },
+    "velocity-config": {
+      "name": "Configuration du proxy invalide",
+      "description": "Détecté dans le journal «Your configuration is invalid. Velocity will not start».",
+      "cause": "Les paramètres du proxy sont incohérents ou illisibles.",
+      "solution": "Comparez l’option aux valeurs par défaut de cette version du proxy."
+    },
+    "velocity-toml": {
+      "name": "Erreur d’accès TOML",
+      "description": "Détecté dans le journal «Unable to read/load/save your velocity.toml».",
+      "cause": "Les paramètres du proxy sont incohérents ou illisibles.",
+      "solution": "Comparez l’option aux valeurs par défaut de cette version du proxy."
+    },
+    "velocity-listener": {
+      "name": "Échec d’enregistrement de l’écouteur",
+      "description": "Détecté dans le journal «Unable to register plugin listener for».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "velocity-stop": {
+      "name": "Arrêt lent du proxy",
+      "description": "Détecté dans le journal «Your plugins took over 10 seconds to shut down.».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "velocity-offline": {
+      "name": "Proxy en mode hors ligne",
+      "description": "Détecté dans le journal «The proxy is running in offline mode!».",
+      "cause": "Les paramètres du proxy sont incohérents ou illisibles.",
+      "solution": "Comparez l’option aux valeurs par défaut de cette version du proxy."
+    },
+    "velocity-empty": {
+      "name": "Aucun serveur de destination",
+      "description": "Détecté dans le journal «You don't have any servers configured.».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "velocity-fallback": {
+      "name": "Serveur de secours inconnu",
+      "description": "Détecté dans le journal «is not registered in your configuration!».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "velocity-secret": {
+      "name": "Clé de transfert absente",
+      "description": "Détecté dans le journal «You don't have a forwarding secret set.».",
+      "cause": "Les réglages de transfert peuvent différer.",
+      "solution": "Vérifiez le mode et la clé des deux côtés sans publier la clé."
+    },
+    "velocity-secret-empty": {
+      "name": "Fichier de clé vide",
+      "description": "Détecté dans le journal «The forwarding-secret file must not be empty.».",
+      "cause": "Les réglages de transfert peuvent différer.",
+      "solution": "Vérifiez le mode et la clé des deux côtés sans publier la clé."
+    },
+    "velocity-forward": {
+      "name": "Transfert désactivé",
+      "description": "Détecté dans le journal «Player info forwarding is disabled!».",
+      "cause": "Les réglages de transfert peuvent différer.",
+      "solution": "Vérifiez le mode et la clé des deux côtés sans publier la clé."
+    },
+    "velocity-compression": {
+      "name": "Niveau de compression invalide",
+      "description": "Détecté dans le journal «Invalid compression level».",
+      "cause": "Les paramètres du proxy sont incohérents ou illisibles.",
+      "solution": "Comparez l’option aux valeurs par défaut de cette version du proxy."
+    },
+    "velocity-threshold": {
+      "name": "Seuil de compression invalide",
+      "description": "Détecté dans le journal «Invalid compression threshold».",
+      "cause": "Les paramètres du proxy sont incohérents ou illisibles.",
+      "solution": "Comparez l’option aux valeurs par défaut de cette version du proxy."
+    },
+    "velocity-login-limit": {
+      "name": "Limite de connexion invalide",
+      "description": "Détecté dans le journal «Invalid login ratelimit».",
+      "cause": "Les paramètres du proxy sont incohérents ou illisibles.",
+      "solution": "Comparez l’option aux valeurs par défaut de cette version du proxy."
+    },
+    "velocity-command-limit": {
+      "name": "Limite de commandes invalide",
+      "description": "Détecté dans le journal «Invalid command rate limit».",
+      "cause": "Les paramètres du proxy sont incohérents ou illisibles.",
+      "solution": "Comparez l’option aux valeurs par défaut de cette version du proxy."
+    },
+    "velocity-switch": {
+      "name": "Changement de serveur impossible",
+      "description": "Détecté dans le journal «Unable to switch to new server».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "velocity-message": {
+      "name": "Erreur de canal d’extension",
+      "description": "Détecté dans le journal «Exception while handling plugin message».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "bungee-address": {
+      "name": "Adresse du proxy invalide",
+      "description": "Détecté dans le journal «Invalid host/address:».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "bungee-library": {
+      "name": "Échec du chargement des bibliothèques",
+      "description": "Détecté dans le journal «Could not initialize LibraryLoader».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "bungee-cycle": {
+      "name": "Dépendance circulaire",
+      "description": "Détecté dans le journal «Circular dependency detected:».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "bungee-file": {
+      "name": "Fichier d’extension refusé",
+      "description": "Détecté dans le journal «Could not load plugin from file».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "bungee-reconnect-read": {
+      "name": "Historique de connexion illisible",
+      "description": "Détecté dans le journal «Could not load reconnect locations».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "bungee-reconnect-save": {
+      "name": "Historique de connexion non enregistré",
+      "description": "Détecté dans le journal «Could not save reconnect locations».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "bungee-native": {
+      "name": "Bibliothèque native absente",
+      "description": "Détecté dans le journal «Could not load native library:».",
+      "cause": "Un composant est incompatible ou ne démarre pas.",
+      "solution": "Vérifiez Java, les bibliothèques et la première cause de la trace."
+    },
+    "paper-new-config": {
+      "name": "Configuration d’une version plus récente",
+      "description": "Détecté dans le journal «Loading a newer configuration than is supported».",
+      "cause": "Le format de la donnée ou du paramètre est inattendu.",
+      "solution": "Vérifiez le format, la plage de valeurs et l’encodage du fichier."
+    },
+    "paper-legacy-world": {
+      "name": "Échec de migration du monde",
+      "description": "Détecté dans le journal «Failed to convert legacy world config».",
+      "cause": "Le format de la donnée ou du paramètre est inattendu.",
+      "solution": "Vérifiez le format, la plage de valeurs et l’encodage du fichier."
+    },
+    "paper-update-dir": {
+      "name": "Dossier de mise à jour invalide",
+      "description": "Détecté dans le journal «Misconfigured update directory!».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "paper-reload": {
+      "name": "Rechargement non pris en charge",
+      "description": "Détecté dans le journal «Paper plugins do NOT support being reloaded».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "paper-cycle": {
+      "name": "Chargement circulaire d’extensions",
+      "description": "Détecté dans le journal «Circular plugin loading detected:».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "paper-context": {
+      "name": "Erreur de contexte de l’extension",
+      "description": "Détecté dans le journal «Error preparing plugin context:».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "paper-manager": {
+      "name": "Gestionnaire d’extensions incompatible",
+      "description": "Détecté dans le journal «Skipping loading of paper plugin requested from SimplePluginManager».",
+      "cause": "Une extension a échoué.",
+      "solution": "Vérifiez la version de l’API et les dépendances de l’extension."
+    },
+    "fabric-init": {
+      "name": "Accès prématuré au chargeur",
+      "description": "Détecté dans le journal «Accessed FabricLoader too early!».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "fabric-extract": {
+      "name": "Échec d’extraction du mod",
+      "description": "Détecté dans le journal «Error extracting mod».",
+      "cause": "Les données sont indisponibles ou incomplètes.",
+      "solution": "Conservez l’original. Vérifiez le format et l’intégrité d’une copie."
+    },
+    "fabric-tweaker": {
+      "name": "Fichier classTweaker absent",
+      "description": "Détecté dans le journal «Missing classTweaker file».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "fabric-tweaker-read": {
+      "name": "Fichier classTweaker illisible",
+      "description": "Détecté dans le journal «Failed to read classTweaker file from mod».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "fabric-nested": {
+      "name": "Archive imbriquée illisible",
+      "description": "Détecté dans le journal «Error analyzing nested jar».",
+      "cause": "Les données sont indisponibles ou incomplètes.",
+      "solution": "Conservez l’original. Vérifiez le format et l’intégrité d’une copie."
+    },
+    "fabric-discovery": {
+      "name": "Délai de détection des mods dépassé",
+      "description": "Détecté dans le journal «Mod discovery took too long!».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "fabric-builtin": {
+      "name": "Conflit avec un mod intégré",
+      "description": "Détecté dans le journal «Mods share ID with builtin mod».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "fabric-remap": {
+      "name": "Échec de remappage des mods",
+      "description": "Détecté dans le journal «Failed to remap mods!».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "fabric-classpath": {
+      "name": "Chemin de classes incomplet",
+      "description": "Détecté dans le journal «Failed to populate remap classpath».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "fabric-mixin-dupe": {
+      "name": "Configuration Mixin en double",
+      "description": "Détecté dans le journal «Non-unique Mixin config name».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "fabric-mixin-parse": {
+      "name": "Erreur de configuration Mixin",
+      "description": "Détecté dans le journal «Error parsing or using Mixin config».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "fabric-server": {
+      "name": "Échec du démarrage de Fabric",
+      "description": "Détecté dans le journal «Failed to setup Fabric server environment!».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "fabric-game": {
+      "name": "Archive du jeu absente",
+      "description": "Détecté dans le journal «Missing game jar at».",
+      "cause": "Les données sont indisponibles ou incomplètes.",
+      "solution": "Conservez l’original. Vérifiez le format et l’intégrité d’une copie."
+    },
+    "fabric-entry": {
+      "name": "Erreur du point d’entrée du mod",
+      "description": "Détecté dans le journal «Could not execute entrypoint stage».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "mixin-bootstrap": {
+      "name": "Conflit d’initialisation Mixin",
+      "description": "Détecté dans le journal «Environment conflict, mismatched versions».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "mixin-level": {
+      "name": "Niveau de compatibilité Mixin invalide",
+      "description": "Détecté dans le journal «Level is not supported by the active JRE or ASM version».",
+      "cause": "Un composant est incompatible ou ne démarre pas.",
+      "solution": "Vérifiez Java, les bibliothèques et la première cause de la trace."
+    },
+    "mixin-delegate": {
+      "name": "Constructeur cible absent",
+      "description": "Détecté dans le journal «Delegate constructor lookup failed».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "mixin-local": {
+      "name": "Variable locale incompatible",
+      "description": "Détecté dans le journal «Implicit variable modifier injection failed».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "mixin-validation": {
+      "name": "Cible d’injection absente",
+      "description": "Détecté dans le journal «Injection validation failed:».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "mixin-critical": {
+      "name": "Erreur critique d’injection",
+      "description": "Détecté dans le journal «Critical injection failure:».",
+      "cause": "Le mod peut nécessiter un autre chargeur ou une autre version du jeu.",
+      "solution": "Vérifiez la version du jeu, le chargeur et les dépendances du mod."
+    },
+    "socket-bind": {
+      "name": "Réseau · BindException",
+      "description": "Détecté dans le journal «java.net.BindException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-connect": {
+      "name": "Réseau · ConnectException",
+      "description": "Détecté dans le journal «java.net.ConnectException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-route": {
+      "name": "Réseau · NoRouteToHostException",
+      "description": "Détecté dans le journal «java.net.NoRouteToHostException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-port": {
+      "name": "Réseau · PortUnreachableException",
+      "description": "Détecté dans le journal «java.net.PortUnreachableException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-protocol": {
+      "name": "Réseau · ProtocolException",
+      "description": "Détecté dans le journal «java.net.ProtocolException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-http": {
+      "name": "Réseau · HttpTimeoutException",
+      "description": "Détecté dans le journal «java.net.http.HttpTimeoutException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-http-connect": {
+      "name": "Réseau · HttpConnectTimeoutException",
+      "description": "Détecté dans le journal «java.net.http.HttpConnectTimeoutException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-unresolved": {
+      "name": "Réseau · UnresolvedAddressException",
+      "description": "Détecté dans le journal «java.nio.channels.UnresolvedAddressException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-closed": {
+      "name": "Réseau · ClosedChannelException",
+      "description": "Détecté dans le journal «java.nio.channels.ClosedChannelException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-pending": {
+      "name": "Réseau · ConnectionPendingException",
+      "description": "Détecté dans le journal «java.nio.channels.ConnectionPendingException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "socket-type": {
+      "name": "Réseau · UnsupportedAddressTypeException",
+      "description": "Détecté dans le journal «java.nio.channels.UnsupportedAddressTypeException».",
+      "cause": "L’adresse ou la connexion peut être incorrecte.",
+      "solution": "Vérifiez l’adresse, le port et l’accès depuis le conteneur."
+    },
+    "tls-peer": {
+      "name": "TLS · SSLPeerUnverifiedException",
+      "description": "Détecté dans le journal «javax.net.ssl.SSLPeerUnverifiedException».",
+      "cause": "Le certificat ou le protocole peut être incorrect.",
+      "solution": "Vérifiez l’heure, l’hôte et la chaîne de certificats. Maintenez la validation TLS."
+    },
+    "tls-protocol": {
+      "name": "TLS · SSLProtocolException",
+      "description": "Détecté dans le journal «javax.net.ssl.SSLProtocolException».",
+      "cause": "Le certificat ou le protocole peut être incorrect.",
+      "solution": "Vérifiez l’heure, l’hôte et la chaîne de certificats. Maintenez la validation TLS."
+    },
+    "tls-key": {
+      "name": "TLS · SSLKeyException",
+      "description": "Détecté dans le journal «javax.net.ssl.SSLKeyException».",
+      "cause": "Le certificat ou le protocole peut être incorrect.",
+      "solution": "Vérifiez l’heure, l’hôte et la chaîne de certificats. Maintenez la validation TLS."
+    },
+    "cert-expired": {
+      "name": "TLS · CertificateExpiredException",
+      "description": "Détecté dans le journal «java.security.cert.CertificateExpiredException».",
+      "cause": "Le certificat ou le protocole peut être incorrect.",
+      "solution": "Vérifiez l’heure, l’hôte et la chaîne de certificats. Maintenez la validation TLS."
+    },
+    "cert-future": {
+      "name": "TLS · CertificateNotYetValidException",
+      "description": "Détecté dans le journal «java.security.cert.CertificateNotYetValidException».",
+      "cause": "Le certificat ou le protocole peut être incorrect.",
+      "solution": "Vérifiez l’heure, l’hôte et la chaîne de certificats. Maintenez la validation TLS."
+    },
+    "cert-chain": {
+      "name": "TLS · CertPathBuilderException",
+      "description": "Détecté dans le journal «java.security.cert.CertPathBuilderException».",
+      "cause": "Le certificat ou le protocole peut être incorrect.",
+      "solution": "Vérifiez l’heure, l’hôte et la chaîne de certificats. Maintenez la validation TLS."
+    },
+    "cert-validation": {
+      "name": "TLS · CertPathValidatorException",
+      "description": "Détecté dans le journal «java.security.cert.CertPathValidatorException».",
+      "cause": "Le certificat ou le protocole peut être incorrect.",
+      "solution": "Vérifiez l’heure, l’hôte et la chaîne de certificats. Maintenez la validation TLS."
+    },
+    "fs-missing": {
+      "name": "Fichiers · NoSuchFileException",
+      "description": "Détecté dans le journal «java.nio.file.NoSuchFileException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-exists": {
+      "name": "Fichiers · FileAlreadyExistsException",
+      "description": "Détecté dans le journal «java.nio.file.FileAlreadyExistsException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-access": {
+      "name": "Fichiers · AccessDeniedException",
+      "description": "Détecté dans le journal «java.nio.file.AccessDeniedException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-directory": {
+      "name": "Fichiers · NotDirectoryException",
+      "description": "Détecté dans le journal «java.nio.file.NotDirectoryException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-loop": {
+      "name": "Fichiers · FileSystemLoopException",
+      "description": "Détecté dans le journal «java.nio.file.FileSystemLoopException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-move": {
+      "name": "Fichiers · AtomicMoveNotSupportedException",
+      "description": "Détecté dans le journal «java.nio.file.AtomicMoveNotSupportedException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-readonly": {
+      "name": "Fichiers · ReadOnlyFileSystemException",
+      "description": "Détecté dans le journal «java.nio.file.ReadOnlyFileSystemException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-path": {
+      "name": "Fichiers · InvalidPathException",
+      "description": "Détecté dans le journal «java.nio.file.InvalidPathException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-watch": {
+      "name": "Fichiers · ClosedWatchServiceException",
+      "description": "Détecté dans le journal «java.nio.file.ClosedWatchServiceException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "fs-lock": {
+      "name": "Fichiers · OverlappingFileLockException",
+      "description": "Détecté dans le journal «java.nio.channels.OverlappingFileLockException».",
+      "cause": "Une opération sur les fichiers a échoué.",
+      "solution": "Vérifiez le chemin, les droits et le volume du conteneur."
+    },
+    "zip-format": {
+      "name": "Lecture des données · ZipException",
+      "description": "Détecté dans le journal «java.util.zip.ZipException».",
+      "cause": "Les données sont indisponibles ou incomplètes.",
+      "solution": "Conservez l’original. Vérifiez le format et l’intégrité d’une copie."
+    },
+    "zip-data": {
+      "name": "Lecture des données · DataFormatException",
+      "description": "Détecté dans le journal «java.util.zip.DataFormatException».",
+      "cause": "Les données sont indisponibles ou incomplètes.",
+      "solution": "Conservez l’original. Vérifiez le format et l’intégrité d’une copie."
+    },
+    "serialized": {
+      "name": "Lecture des données · InvalidClassException",
+      "description": "Détecté dans le journal «java.io.InvalidClassException».",
+      "cause": "Les données sont indisponibles ou incomplètes.",
+      "solution": "Conservez l’original. Vérifiez le format et l’intégrité d’une copie."
+    },
+    "stream-corrupt": {
+      "name": "Lecture des données · StreamCorruptedException",
+      "description": "Détecté dans le journal «java.io.StreamCorruptedException».",
+      "cause": "Les données sont indisponibles ou incomplètes.",
+      "solution": "Conservez l’original. Vérifiez le format et l’intégrité d’une copie."
+    },
+    "stream-eof": {
+      "name": "Lecture des données · EOFException",
+      "description": "Détecté dans le journal «java.io.EOFException».",
+      "cause": "Les données sont indisponibles ou incomplètes.",
+      "solution": "Conservez l’original. Vérifiez le format et l’intégrité d’une copie."
+    },
+    "config-encoding": {
+      "name": "Configuration · MalformedInputException",
+      "description": "Détecté dans le journal «java.nio.charset.MalformedInputException».",
+      "cause": "Le format de la donnée ou du paramètre est inattendu.",
+      "solution": "Vérifiez le format, la plage de valeurs et l’encodage du fichier."
+    },
+    "config-charset": {
+      "name": "Configuration · UnsupportedCharsetException",
+      "description": "Détecté dans le journal «java.nio.charset.UnsupportedCharsetException».",
+      "cause": "Le format de la donnée ou du paramètre est inattendu.",
+      "solution": "Vérifiez le format, la plage de valeurs et l’encodage du fichier."
+    },
+    "config-number": {
+      "name": "Configuration · NumberFormatException",
+      "description": "Détecté dans le journal «java.lang.NumberFormatException».",
+      "cause": "Le format de la donnée ou du paramètre est inattendu.",
+      "solution": "Vérifiez le format, la plage de valeurs et l’encodage du fichier."
+    },
+    "config-regex": {
+      "name": "Configuration · PatternSyntaxException",
+      "description": "Détecté dans le journal «java.util.regex.PatternSyntaxException».",
+      "cause": "Le format de la donnée ou du paramètre est inattendu.",
+      "solution": "Vérifiez le format, la plage de valeurs et l’encodage du fichier."
+    },
+    "config-url": {
+      "name": "Configuration · MalformedURLException",
+      "description": "Détecté dans le journal «java.net.MalformedURLException».",
+      "cause": "Le format de la donnée ou du paramètre est inattendu.",
+      "solution": "Vérifiez le format, la plage de valeurs et l’encodage du fichier."
+    },
+    "config-time": {
+      "name": "Configuration · DateTimeParseException",
+      "description": "Détecté dans le journal «java.time.format.DateTimeParseException».",
+      "cause": "Le format de la donnée ou du paramètre est inattendu.",
+      "solution": "Vérifiez le format, la plage de valeurs et l’encodage du fichier."
+    },
+    "sql-transient": {
+      "name": "Base de données · SQLTransientConnectionException",
+      "description": "Détecté dans le journal «java.sql.SQLTransientConnectionException».",
+      "cause": "Le pilote n’a pas terminé une opération.",
+      "solution": "Vérifiez SQLState, le journal et l’état de la transaction avant de réessayer."
+    },
+    "sql-broken": {
+      "name": "Base de données · SQLNonTransientConnectionException",
+      "description": "Détecté dans le journal «java.sql.SQLNonTransientConnectionException».",
+      "cause": "Le pilote n’a pas terminé une opération.",
+      "solution": "Vérifiez SQLState, le journal et l’état de la transaction avant de réessayer."
+    },
+    "sql-auth": {
+      "name": "Base de données · SQLInvalidAuthorizationSpecException",
+      "description": "Détecté dans le journal «java.sql.SQLInvalidAuthorizationSpecException».",
+      "cause": "Le pilote n’a pas terminé une opération.",
+      "solution": "Vérifiez SQLState, le journal et l’état de la transaction avant de réessayer."
+    },
+    "sql-integrity": {
+      "name": "Base de données · SQLIntegrityConstraintViolationException",
+      "description": "Détecté dans le journal «java.sql.SQLIntegrityConstraintViolationException».",
+      "cause": "Le pilote n’a pas terminé une opération.",
+      "solution": "Vérifiez SQLState, le journal et l’état de la transaction avant de réessayer."
+    },
+    "sql-syntax": {
+      "name": "Base de données · SQLSyntaxErrorException",
+      "description": "Détecté dans le journal «java.sql.SQLSyntaxErrorException».",
+      "cause": "Le pilote n’a pas terminé une opération.",
+      "solution": "Vérifiez SQLState, le journal et l’état de la transaction avant de réessayer."
+    },
+    "sql-timeout": {
+      "name": "Base de données · SQLTimeoutException",
+      "description": "Détecté dans le journal «java.sql.SQLTimeoutException».",
+      "cause": "Le pilote n’a pas terminé une opération.",
+      "solution": "Vérifiez SQLState, le journal et l’état de la transaction avant de réessayer."
+    },
+    "sql-rollback": {
+      "name": "Base de données · SQLTransactionRollbackException",
+      "description": "Détecté dans le journal «java.sql.SQLTransactionRollbackException».",
+      "cause": "Le pilote n’a pas terminé une opération.",
+      "solution": "Vérifiez SQLState, le journal et l’état de la transaction avant de réessayer."
+    },
+    "sql-batch": {
+      "name": "Base de données · BatchUpdateException",
+      "description": "Détecté dans le journal «java.sql.BatchUpdateException».",
+      "cause": "Le pilote n’a pas terminé une opération.",
+      "solution": "Vérifiez SQLState, le journal et l’état de la transaction avant de réessayer."
+    },
+    "jvm-verify": {
+      "name": "Environnement Java · VerifyError",
+      "description": "Détecté dans le journal «java.lang.VerifyError».",
+      "cause": "Un composant est incompatible ou ne démarre pas.",
+      "solution": "Vérifiez Java, les bibliothèques et la première cause de la trace."
+    },
+    "jvm-format": {
+      "name": "Environnement Java · ClassFormatError",
+      "description": "Détecté dans le journal «java.lang.ClassFormatError».",
+      "cause": "Un composant est incompatible ou ne démarre pas.",
+      "solution": "Vérifiez Java, les bibliothèques et la première cause de la trace."
+    },
+    "jvm-init": {
+      "name": "Environnement Java · ExceptionInInitializerError",
+      "description": "Détecté dans le journal «java.lang.ExceptionInInitializerError».",
+      "cause": "Un composant est incompatible ou ne démarre pas.",
+      "solution": "Vérifiez Java, les bibliothèques et la première cause de la trace."
+    },
+    "jvm-interface": {
+      "name": "Compatibilité · AbstractMethodError",
+      "description": "Détecté dans le journal «java.lang.AbstractMethodError».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "jvm-change": {
+      "name": "Compatibilité · IncompatibleClassChangeError",
+      "description": "Détecté dans le journal «java.lang.IncompatibleClassChangeError».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "jvm-access": {
+      "name": "Compatibilité · IllegalAccessError",
+      "description": "Détecté dans le journal «java.lang.IllegalAccessError».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "jvm-cast": {
+      "name": "Compatibilité · ClassCastException",
+      "description": "Détecté dans le journal «java.lang.ClassCastException».",
+      "cause": "Conflit possible de dépendances ou d’ordre de chargement.",
+      "solution": "Comparez les composants et dépendances sur une instance de test."
+    },
+    "jvm-module": {
+      "name": "Environnement Java · InaccessibleObjectException",
+      "description": "Détecté dans le journal «java.lang.reflect.InaccessibleObjectException».",
+      "cause": "Un composant est incompatible ou ne démarre pas.",
+      "solution": "Vérifiez Java, les bibliothèques et la première cause de la trace."
+    },
+    "jvm-service": {
+      "name": "Environnement Java · ServiceConfigurationError",
+      "description": "Détecté dans le journal «java.util.ServiceConfigurationError».",
+      "cause": "Un composant est incompatible ou ne démarre pas.",
+      "solution": "Vérifiez Java, les bibliothèques et la première cause de la trace."
     }
   },
   "es": {
@@ -1493,6 +3401,642 @@
       "description": "El mensaje contiene «This crash report has been saved to».",
       "cause": "Detalles del fallo guardados.",
       "solution": "Importa el informe y revisa la primera excepción."
+    },
+    "velocity-config": {
+      "name": "Configuración de proxy inválida",
+      "description": "Se detectó en el registro «Your configuration is invalid. Velocity will not start».",
+      "cause": "La configuración del proxy puede ser inválida o ilegible.",
+      "solution": "Compara la opción con los valores predeterminados de esta versión del proxy."
+    },
+    "velocity-toml": {
+      "name": "Error de acceso a TOML",
+      "description": "Se detectó en el registro «Unable to read/load/save your velocity.toml».",
+      "cause": "La configuración del proxy puede ser inválida o ilegible.",
+      "solution": "Compara la opción con los valores predeterminados de esta versión del proxy."
+    },
+    "velocity-listener": {
+      "name": "Error al registrar un listener",
+      "description": "Se detectó en el registro «Unable to register plugin listener for».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "velocity-stop": {
+      "name": "Apagado lento del proxy",
+      "description": "Se detectó en el registro «Your plugins took over 10 seconds to shut down.».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "velocity-offline": {
+      "name": "Proxy en modo sin conexión",
+      "description": "Se detectó en el registro «The proxy is running in offline mode!».",
+      "cause": "La configuración del proxy puede ser inválida o ilegible.",
+      "solution": "Compara la opción con los valores predeterminados de esta versión del proxy."
+    },
+    "velocity-empty": {
+      "name": "Sin servidores de destino",
+      "description": "Se detectó en el registro «You don't have any servers configured.».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "velocity-fallback": {
+      "name": "Servidor alternativo desconocido",
+      "description": "Se detectó en el registro «is not registered in your configuration!».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "velocity-secret": {
+      "name": "Falta la clave de redirección",
+      "description": "Se detectó en el registro «You don't have a forwarding secret set.».",
+      "cause": "Los ajustes de redirección pueden diferir.",
+      "solution": "Comprueba el modo y la clave en ambos lados sin compartirla."
+    },
+    "velocity-secret-empty": {
+      "name": "Archivo de clave vacío",
+      "description": "Se detectó en el registro «The forwarding-secret file must not be empty.».",
+      "cause": "Los ajustes de redirección pueden diferir.",
+      "solution": "Comprueba el modo y la clave en ambos lados sin compartirla."
+    },
+    "velocity-forward": {
+      "name": "Redirección desactivada",
+      "description": "Se detectó en el registro «Player info forwarding is disabled!».",
+      "cause": "Los ajustes de redirección pueden diferir.",
+      "solution": "Comprueba el modo y la clave en ambos lados sin compartirla."
+    },
+    "velocity-compression": {
+      "name": "Nivel de compresión incorrecto",
+      "description": "Se detectó en el registro «Invalid compression level».",
+      "cause": "La configuración del proxy puede ser inválida o ilegible.",
+      "solution": "Compara la opción con los valores predeterminados de esta versión del proxy."
+    },
+    "velocity-threshold": {
+      "name": "Umbral de compresión incorrecto",
+      "description": "Se detectó en el registro «Invalid compression threshold».",
+      "cause": "La configuración del proxy puede ser inválida o ilegible.",
+      "solution": "Compara la opción con los valores predeterminados de esta versión del proxy."
+    },
+    "velocity-login-limit": {
+      "name": "Límite de inicio inválido",
+      "description": "Se detectó en el registro «Invalid login ratelimit».",
+      "cause": "La configuración del proxy puede ser inválida o ilegible.",
+      "solution": "Compara la opción con los valores predeterminados de esta versión del proxy."
+    },
+    "velocity-command-limit": {
+      "name": "Límite de comandos incorrecto",
+      "description": "Se detectó en el registro «Invalid command rate limit».",
+      "cause": "La configuración del proxy puede ser inválida o ilegible.",
+      "solution": "Compara la opción con los valores predeterminados de esta versión del proxy."
+    },
+    "velocity-switch": {
+      "name": "Cambio de servidor fallido",
+      "description": "Se detectó en el registro «Unable to switch to new server».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "velocity-message": {
+      "name": "Fallo del canal del plugin",
+      "description": "Se detectó en el registro «Exception while handling plugin message».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "bungee-address": {
+      "name": "Dirección de proxy incorrecta",
+      "description": "Se detectó en el registro «Invalid host/address:».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "bungee-library": {
+      "name": "Error al cargar bibliotecas",
+      "description": "Se detectó en el registro «Could not initialize LibraryLoader».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "bungee-cycle": {
+      "name": "Dependencia circular",
+      "description": "Se detectó en el registro «Circular dependency detected:».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "bungee-file": {
+      "name": "Archivo de plugin rechazado",
+      "description": "Se detectó en el registro «Could not load plugin from file».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "bungee-reconnect-read": {
+      "name": "Historial de conexión ilegible",
+      "description": "Se detectó en el registro «Could not load reconnect locations».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "bungee-reconnect-save": {
+      "name": "No se guardó el historial de conexión",
+      "description": "Se detectó en el registro «Could not save reconnect locations».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "bungee-native": {
+      "name": "Biblioteca nativa ausente",
+      "description": "Se detectó en el registro «Could not load native library:».",
+      "cause": "Un componente no es compatible o no se inicia.",
+      "solution": "Comprueba Java, las bibliotecas y la primera causa en la traza."
+    },
+    "paper-new-config": {
+      "name": "Configuración de una versión posterior",
+      "description": "Se detectó en el registro «Loading a newer configuration than is supported».",
+      "cause": "La entrada o la configuración tiene un formato inesperado.",
+      "solution": "Comprueba el formato, el rango y la codificación de los datos."
+    },
+    "paper-legacy-world": {
+      "name": "Falló la migración del mundo",
+      "description": "Se detectó en el registro «Failed to convert legacy world config».",
+      "cause": "La entrada o la configuración tiene un formato inesperado.",
+      "solution": "Comprueba el formato, el rango y la codificación de los datos."
+    },
+    "paper-update-dir": {
+      "name": "Carpeta de actualización incorrecta",
+      "description": "Se detectó en el registro «Misconfigured update directory!».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "paper-reload": {
+      "name": "Recarga no admitida",
+      "description": "Se detectó en el registro «Paper plugins do NOT support being reloaded».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "paper-cycle": {
+      "name": "Carga circular de plugins",
+      "description": "Se detectó en el registro «Circular plugin loading detected:».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "paper-context": {
+      "name": "Error de contexto del plugin",
+      "description": "Se detectó en el registro «Error preparing plugin context:».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "paper-manager": {
+      "name": "Gestor de plugins incompatible",
+      "description": "Se detectó en el registro «Skipping loading of paper plugin requested from SimplePluginManager».",
+      "cause": "El plugin no completó la operación.",
+      "solution": "Revisa la versión de la API y las dependencias del plugin."
+    },
+    "fabric-init": {
+      "name": "Acceso prematuro al cargador",
+      "description": "Se detectó en el registro «Accessed FabricLoader too early!».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "fabric-extract": {
+      "name": "Error al extraer el mod",
+      "description": "Se detectó en el registro «Error extracting mod».",
+      "cause": "Los datos pueden faltar o estar incompletos.",
+      "solution": "Conserva el original. Comprueba el formato y la integridad de una copia."
+    },
+    "fabric-tweaker": {
+      "name": "Falta el archivo classTweaker",
+      "description": "Se detectó en el registro «Missing classTweaker file».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "fabric-tweaker-read": {
+      "name": "Archivo classTweaker ilegible",
+      "description": "Se detectó en el registro «Failed to read classTweaker file from mod».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "fabric-nested": {
+      "name": "Archivo anidado ilegible",
+      "description": "Se detectó en el registro «Error analyzing nested jar».",
+      "cause": "Los datos pueden faltar o estar incompletos.",
+      "solution": "Conserva el original. Comprueba el formato y la integridad de una copia."
+    },
+    "fabric-discovery": {
+      "name": "Tiempo de búsqueda de mods agotado",
+      "description": "Se detectó en el registro «Mod discovery took too long!».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "fabric-builtin": {
+      "name": "Conflicto con mod integrado",
+      "description": "Se detectó en el registro «Mods share ID with builtin mod».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "fabric-remap": {
+      "name": "Error de asignación de mods",
+      "description": "Se detectó en el registro «Failed to remap mods!».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "fabric-classpath": {
+      "name": "Ruta de clases incompleta",
+      "description": "Se detectó en el registro «Failed to populate remap classpath».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "fabric-mixin-dupe": {
+      "name": "Configuración Mixin duplicada",
+      "description": "Se detectó en el registro «Non-unique Mixin config name».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "fabric-mixin-parse": {
+      "name": "Error de configuración de Mixin",
+      "description": "Se detectó en el registro «Error parsing or using Mixin config».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "fabric-server": {
+      "name": "Error al iniciar Fabric",
+      "description": "Se detectó en el registro «Failed to setup Fabric server environment!».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "fabric-game": {
+      "name": "Falta el archivo del juego",
+      "description": "Se detectó en el registro «Missing game jar at».",
+      "cause": "Los datos pueden faltar o estar incompletos.",
+      "solution": "Conserva el original. Comprueba el formato y la integridad de una copia."
+    },
+    "fabric-entry": {
+      "name": "Error del punto de entrada del mod",
+      "description": "Se detectó en el registro «Could not execute entrypoint stage».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "mixin-bootstrap": {
+      "name": "Conflicto al iniciar Mixin",
+      "description": "Se detectó en el registro «Environment conflict, mismatched versions».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "mixin-level": {
+      "name": "Nivel de compatibilidad Mixin incorrecto",
+      "description": "Se detectó en el registro «Level is not supported by the active JRE or ASM version».",
+      "cause": "Un componente no es compatible o no se inicia.",
+      "solution": "Comprueba Java, las bibliotecas y la primera causa en la traza."
+    },
+    "mixin-delegate": {
+      "name": "Falta el constructor de destino",
+      "description": "Se detectó en el registro «Delegate constructor lookup failed».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "mixin-local": {
+      "name": "Variable local incompatible",
+      "description": "Se detectó en el registro «Implicit variable modifier injection failed».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "mixin-validation": {
+      "name": "Falta objetivo de inyección",
+      "description": "Se detectó en el registro «Injection validation failed:».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "mixin-critical": {
+      "name": "Error crítico de inyección",
+      "description": "Se detectó en el registro «Critical injection failure:».",
+      "cause": "El mod puede requerir otro cargador o versión del juego.",
+      "solution": "Comprueba la versión del juego, el cargador y las dependencias del mod."
+    },
+    "socket-bind": {
+      "name": "Red · BindException",
+      "description": "Se detectó en el registro «java.net.BindException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-connect": {
+      "name": "Red · ConnectException",
+      "description": "Se detectó en el registro «java.net.ConnectException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-route": {
+      "name": "Red · NoRouteToHostException",
+      "description": "Se detectó en el registro «java.net.NoRouteToHostException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-port": {
+      "name": "Red · PortUnreachableException",
+      "description": "Se detectó en el registro «java.net.PortUnreachableException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-protocol": {
+      "name": "Red · ProtocolException",
+      "description": "Se detectó en el registro «java.net.ProtocolException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-http": {
+      "name": "Red · HttpTimeoutException",
+      "description": "Se detectó en el registro «java.net.http.HttpTimeoutException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-http-connect": {
+      "name": "Red · HttpConnectTimeoutException",
+      "description": "Se detectó en el registro «java.net.http.HttpConnectTimeoutException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-unresolved": {
+      "name": "Red · UnresolvedAddressException",
+      "description": "Se detectó en el registro «java.nio.channels.UnresolvedAddressException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-closed": {
+      "name": "Red · ClosedChannelException",
+      "description": "Se detectó en el registro «java.nio.channels.ClosedChannelException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-pending": {
+      "name": "Red · ConnectionPendingException",
+      "description": "Se detectó en el registro «java.nio.channels.ConnectionPendingException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "socket-type": {
+      "name": "Red · UnsupportedAddressTypeException",
+      "description": "Se detectó en el registro «java.nio.channels.UnsupportedAddressTypeException».",
+      "cause": "La dirección o la conexión puede ser incorrecta.",
+      "solution": "Comprueba la dirección, el puerto y el acceso desde el contenedor."
+    },
+    "tls-peer": {
+      "name": "TLS · SSLPeerUnverifiedException",
+      "description": "Se detectó en el registro «javax.net.ssl.SSLPeerUnverifiedException».",
+      "cause": "El certificado o protocolo puede ser incorrecto.",
+      "solution": "Comprueba la hora, el host y la cadena de certificados. Mantén activa la validación TLS."
+    },
+    "tls-protocol": {
+      "name": "TLS · SSLProtocolException",
+      "description": "Se detectó en el registro «javax.net.ssl.SSLProtocolException».",
+      "cause": "El certificado o protocolo puede ser incorrecto.",
+      "solution": "Comprueba la hora, el host y la cadena de certificados. Mantén activa la validación TLS."
+    },
+    "tls-key": {
+      "name": "TLS · SSLKeyException",
+      "description": "Se detectó en el registro «javax.net.ssl.SSLKeyException».",
+      "cause": "El certificado o protocolo puede ser incorrecto.",
+      "solution": "Comprueba la hora, el host y la cadena de certificados. Mantén activa la validación TLS."
+    },
+    "cert-expired": {
+      "name": "TLS · CertificateExpiredException",
+      "description": "Se detectó en el registro «java.security.cert.CertificateExpiredException».",
+      "cause": "El certificado o protocolo puede ser incorrecto.",
+      "solution": "Comprueba la hora, el host y la cadena de certificados. Mantén activa la validación TLS."
+    },
+    "cert-future": {
+      "name": "TLS · CertificateNotYetValidException",
+      "description": "Se detectó en el registro «java.security.cert.CertificateNotYetValidException».",
+      "cause": "El certificado o protocolo puede ser incorrecto.",
+      "solution": "Comprueba la hora, el host y la cadena de certificados. Mantén activa la validación TLS."
+    },
+    "cert-chain": {
+      "name": "TLS · CertPathBuilderException",
+      "description": "Se detectó en el registro «java.security.cert.CertPathBuilderException».",
+      "cause": "El certificado o protocolo puede ser incorrecto.",
+      "solution": "Comprueba la hora, el host y la cadena de certificados. Mantén activa la validación TLS."
+    },
+    "cert-validation": {
+      "name": "TLS · CertPathValidatorException",
+      "description": "Se detectó en el registro «java.security.cert.CertPathValidatorException».",
+      "cause": "El certificado o protocolo puede ser incorrecto.",
+      "solution": "Comprueba la hora, el host y la cadena de certificados. Mantén activa la validación TLS."
+    },
+    "fs-missing": {
+      "name": "Archivos · NoSuchFileException",
+      "description": "Se detectó en el registro «java.nio.file.NoSuchFileException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-exists": {
+      "name": "Archivos · FileAlreadyExistsException",
+      "description": "Se detectó en el registro «java.nio.file.FileAlreadyExistsException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-access": {
+      "name": "Archivos · AccessDeniedException",
+      "description": "Se detectó en el registro «java.nio.file.AccessDeniedException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-directory": {
+      "name": "Archivos · NotDirectoryException",
+      "description": "Se detectó en el registro «java.nio.file.NotDirectoryException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-loop": {
+      "name": "Archivos · FileSystemLoopException",
+      "description": "Se detectó en el registro «java.nio.file.FileSystemLoopException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-move": {
+      "name": "Archivos · AtomicMoveNotSupportedException",
+      "description": "Se detectó en el registro «java.nio.file.AtomicMoveNotSupportedException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-readonly": {
+      "name": "Archivos · ReadOnlyFileSystemException",
+      "description": "Se detectó en el registro «java.nio.file.ReadOnlyFileSystemException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-path": {
+      "name": "Archivos · InvalidPathException",
+      "description": "Se detectó en el registro «java.nio.file.InvalidPathException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-watch": {
+      "name": "Archivos · ClosedWatchServiceException",
+      "description": "Se detectó en el registro «java.nio.file.ClosedWatchServiceException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "fs-lock": {
+      "name": "Archivos · OverlappingFileLockException",
+      "description": "Se detectó en el registro «java.nio.channels.OverlappingFileLockException».",
+      "cause": "Falló una operación del sistema de archivos.",
+      "solution": "Comprueba la ruta, los permisos y el volumen del contenedor."
+    },
+    "zip-format": {
+      "name": "Lectura de datos · ZipException",
+      "description": "Se detectó en el registro «java.util.zip.ZipException».",
+      "cause": "Los datos pueden faltar o estar incompletos.",
+      "solution": "Conserva el original. Comprueba el formato y la integridad de una copia."
+    },
+    "zip-data": {
+      "name": "Lectura de datos · DataFormatException",
+      "description": "Se detectó en el registro «java.util.zip.DataFormatException».",
+      "cause": "Los datos pueden faltar o estar incompletos.",
+      "solution": "Conserva el original. Comprueba el formato y la integridad de una copia."
+    },
+    "serialized": {
+      "name": "Lectura de datos · InvalidClassException",
+      "description": "Se detectó en el registro «java.io.InvalidClassException».",
+      "cause": "Los datos pueden faltar o estar incompletos.",
+      "solution": "Conserva el original. Comprueba el formato y la integridad de una copia."
+    },
+    "stream-corrupt": {
+      "name": "Lectura de datos · StreamCorruptedException",
+      "description": "Se detectó en el registro «java.io.StreamCorruptedException».",
+      "cause": "Los datos pueden faltar o estar incompletos.",
+      "solution": "Conserva el original. Comprueba el formato y la integridad de una copia."
+    },
+    "stream-eof": {
+      "name": "Lectura de datos · EOFException",
+      "description": "Se detectó en el registro «java.io.EOFException».",
+      "cause": "Los datos pueden faltar o estar incompletos.",
+      "solution": "Conserva el original. Comprueba el formato y la integridad de una copia."
+    },
+    "config-encoding": {
+      "name": "Configuración · MalformedInputException",
+      "description": "Se detectó en el registro «java.nio.charset.MalformedInputException».",
+      "cause": "La entrada o la configuración tiene un formato inesperado.",
+      "solution": "Comprueba el formato, el rango y la codificación de los datos."
+    },
+    "config-charset": {
+      "name": "Configuración · UnsupportedCharsetException",
+      "description": "Se detectó en el registro «java.nio.charset.UnsupportedCharsetException».",
+      "cause": "La entrada o la configuración tiene un formato inesperado.",
+      "solution": "Comprueba el formato, el rango y la codificación de los datos."
+    },
+    "config-number": {
+      "name": "Configuración · NumberFormatException",
+      "description": "Se detectó en el registro «java.lang.NumberFormatException».",
+      "cause": "La entrada o la configuración tiene un formato inesperado.",
+      "solution": "Comprueba el formato, el rango y la codificación de los datos."
+    },
+    "config-regex": {
+      "name": "Configuración · PatternSyntaxException",
+      "description": "Se detectó en el registro «java.util.regex.PatternSyntaxException».",
+      "cause": "La entrada o la configuración tiene un formato inesperado.",
+      "solution": "Comprueba el formato, el rango y la codificación de los datos."
+    },
+    "config-url": {
+      "name": "Configuración · MalformedURLException",
+      "description": "Se detectó en el registro «java.net.MalformedURLException».",
+      "cause": "La entrada o la configuración tiene un formato inesperado.",
+      "solution": "Comprueba el formato, el rango y la codificación de los datos."
+    },
+    "config-time": {
+      "name": "Configuración · DateTimeParseException",
+      "description": "Se detectó en el registro «java.time.format.DateTimeParseException».",
+      "cause": "La entrada o la configuración tiene un formato inesperado.",
+      "solution": "Comprueba el formato, el rango y la codificación de los datos."
+    },
+    "sql-transient": {
+      "name": "Base de datos · SQLTransientConnectionException",
+      "description": "Se detectó en el registro «java.sql.SQLTransientConnectionException».",
+      "cause": "El controlador no completó una operación.",
+      "solution": "Revisa SQLState, el registro y la transacción antes de reintentar."
+    },
+    "sql-broken": {
+      "name": "Base de datos · SQLNonTransientConnectionException",
+      "description": "Se detectó en el registro «java.sql.SQLNonTransientConnectionException».",
+      "cause": "El controlador no completó una operación.",
+      "solution": "Revisa SQLState, el registro y la transacción antes de reintentar."
+    },
+    "sql-auth": {
+      "name": "Base de datos · SQLInvalidAuthorizationSpecException",
+      "description": "Se detectó en el registro «java.sql.SQLInvalidAuthorizationSpecException».",
+      "cause": "El controlador no completó una operación.",
+      "solution": "Revisa SQLState, el registro y la transacción antes de reintentar."
+    },
+    "sql-integrity": {
+      "name": "Base de datos · SQLIntegrityConstraintViolationException",
+      "description": "Se detectó en el registro «java.sql.SQLIntegrityConstraintViolationException».",
+      "cause": "El controlador no completó una operación.",
+      "solution": "Revisa SQLState, el registro y la transacción antes de reintentar."
+    },
+    "sql-syntax": {
+      "name": "Base de datos · SQLSyntaxErrorException",
+      "description": "Se detectó en el registro «java.sql.SQLSyntaxErrorException».",
+      "cause": "El controlador no completó una operación.",
+      "solution": "Revisa SQLState, el registro y la transacción antes de reintentar."
+    },
+    "sql-timeout": {
+      "name": "Base de datos · SQLTimeoutException",
+      "description": "Se detectó en el registro «java.sql.SQLTimeoutException».",
+      "cause": "El controlador no completó una operación.",
+      "solution": "Revisa SQLState, el registro y la transacción antes de reintentar."
+    },
+    "sql-rollback": {
+      "name": "Base de datos · SQLTransactionRollbackException",
+      "description": "Se detectó en el registro «java.sql.SQLTransactionRollbackException».",
+      "cause": "El controlador no completó una operación.",
+      "solution": "Revisa SQLState, el registro y la transacción antes de reintentar."
+    },
+    "sql-batch": {
+      "name": "Base de datos · BatchUpdateException",
+      "description": "Se detectó en el registro «java.sql.BatchUpdateException».",
+      "cause": "El controlador no completó una operación.",
+      "solution": "Revisa SQLState, el registro y la transacción antes de reintentar."
+    },
+    "jvm-verify": {
+      "name": "Entorno Java · VerifyError",
+      "description": "Se detectó en el registro «java.lang.VerifyError».",
+      "cause": "Un componente no es compatible o no se inicia.",
+      "solution": "Comprueba Java, las bibliotecas y la primera causa en la traza."
+    },
+    "jvm-format": {
+      "name": "Entorno Java · ClassFormatError",
+      "description": "Se detectó en el registro «java.lang.ClassFormatError».",
+      "cause": "Un componente no es compatible o no se inicia.",
+      "solution": "Comprueba Java, las bibliotecas y la primera causa en la traza."
+    },
+    "jvm-init": {
+      "name": "Entorno Java · ExceptionInInitializerError",
+      "description": "Se detectó en el registro «java.lang.ExceptionInInitializerError».",
+      "cause": "Un componente no es compatible o no se inicia.",
+      "solution": "Comprueba Java, las bibliotecas y la primera causa en la traza."
+    },
+    "jvm-interface": {
+      "name": "Compatibilidad · AbstractMethodError",
+      "description": "Se detectó en el registro «java.lang.AbstractMethodError».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "jvm-change": {
+      "name": "Compatibilidad · IncompatibleClassChangeError",
+      "description": "Se detectó en el registro «java.lang.IncompatibleClassChangeError».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "jvm-access": {
+      "name": "Compatibilidad · IllegalAccessError",
+      "description": "Se detectó en el registro «java.lang.IllegalAccessError».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "jvm-cast": {
+      "name": "Compatibilidad · ClassCastException",
+      "description": "Se detectó en el registro «java.lang.ClassCastException».",
+      "cause": "Puede haber un conflicto de dependencias u orden de carga.",
+      "solution": "Compara los componentes y dependencias en un entorno de prueba."
+    },
+    "jvm-module": {
+      "name": "Entorno Java · InaccessibleObjectException",
+      "description": "Se detectó en el registro «java.lang.reflect.InaccessibleObjectException».",
+      "cause": "Un componente no es compatible o no se inicia.",
+      "solution": "Comprueba Java, las bibliotecas y la primera causa en la traza."
+    },
+    "jvm-service": {
+      "name": "Entorno Java · ServiceConfigurationError",
+      "description": "Se detectó en el registro «java.util.ServiceConfigurationError».",
+      "cause": "Un componente no es compatible o no se inicia.",
+      "solution": "Comprueba Java, las bibliotecas y la primera causa en la traza."
     }
   }
 }

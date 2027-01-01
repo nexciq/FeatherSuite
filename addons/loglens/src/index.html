@@ -28,6 +28,15 @@
         ><select id="lang" aria-label="Language"></select>
       </header>
       <section id="input">
+        <div class="row switches">
+          <label
+            ><input id="privacy" type="checkbox" checked />
+            <span data-t="privacy"></span></label
+          ><label id="discordLabel" hidden
+            ><input id="discord" type="checkbox" />
+            <span data-t="discord"></span
+          ></label>
+        </div>
         <div class="row">
           <select id="source" disabled></select
           ><button id="refresh" data-t="refresh"></button
@@ -58,6 +67,8 @@
             id="level"
           ></select>
         </div>
+        <div id="monitor" hidden></div>
+        <div id="insights"></div>
         <div id="summary"></div>
         <div id="list"></div>
         <div class="row" id="pages">
@@ -69,15 +80,29 @@
           ><button id="pdf" data-t="print"></button>
         </div>
       </section>
+      <section id="investigate" hidden></section>
+      <section id="network" hidden>
+        <div class="row">
+          <h2 data-t="network"></h2>
+          <button id="servers" data-t="servers"></button>
+        </div>
+        <div id="picker" hidden>
+          <p data-t="choose"></p>
+          <div id="choices"></div>
+          <button id="scanNet" data-t="scanNet"></button>
+        </div>
+        <div id="networkResults"></div>
+      </section>
       <section id="history" hidden>
         <div class="row">
           <label for="days" data-t="history"></label
           ><select id="days"></select
           ><button id="clear" data-t="clear"></button>
         </div>
+        <div id="comparison" aria-live="polite"></div>
         <div id="past"></div>
       </section>
     </main>
-    <pre id="paper"></pre>
+    <article id="paper"></article>
   </body>
 </html>
