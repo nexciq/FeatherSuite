@@ -1,0 +1,8 @@
+{
+    "require": {
+        "symfony/yaml": "^8.2",
+        "symfony/routing": "^8.2",
+        "symfony/http-foundation": "^8.2",
+        "nikolaposa/rate-limit": "^3.3"
+    }
+}

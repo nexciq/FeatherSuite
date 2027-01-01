@@ -1,0 +1,8 @@
+# Roadmap
+
+1. Validate LogLens on a disposable v1.6.0 panel before adding siblings.
+2. Before a stable release, validate synthetic signatures against licensed real-world samples from all ten platforms, refine translated remedies, check WCAG with assistive technology, measure memory on the target hardware and exercise WSS expiry and recovery.
+3. After LogLens acceptance, reassess native feature overlap for ResourceGuard, SmartRestart and DiscordBridge. Keep automation off by default.
+4. Later candidates in order are BackupVault, PlayerStats, NetworkManager, NodeMonitor, ServerTemplates and UpdateManager. No implementations are shipped for these modules.
+
+Preview milestone reached on v1.5.7 with native upload, two server file reads and live console output. Stable release gates above remain open.

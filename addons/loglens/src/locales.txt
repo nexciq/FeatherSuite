@@ -1,0 +1,35 @@
+lang|English|Polski|Deutsch|Español|Français
+title|Server diagnostics|Diagnostyka serwera|Serverdiagnose|Diagnóstico del servidor|Diagnostic du serveur
+source|Server file|Plik serwera|Serverdatei|Archivo del servidor|Fichier serveur
+refresh|Find logs|Znajdź logi|Logs suchen|Buscar registros|Chercher les journaux
+read|Analyze file|Analizuj plik|Datei prüfen|Analizar archivo|Analyser le fichier
+live|Live console|Konsola na żywo|Live-Konsole|Consola en vivo|Console en direct
+stop|Stop|Zatrzymaj|Stopp|Detener|Arrêter
+paste|Paste UTF-8 logs here|Wklej logi UTF-8|UTF-8-Logs einfügen|Pega registros UTF-8|Coller les journaux UTF-8
+import|Import|Importuj|Importieren|Importar|Importer
+scan|Analyze|Analizuj|Analysieren|Analizar|Analyser
+local|Local analysis · 8 MiB max|Analiza lokalna · maks. 8 MiB|Lokale Analyse · max. 8 MiB|Análisis local · máx. 8 MiB|Analyse locale · 8 Mio max.
+results|Findings|Wyniki|Befunde|Resultados|Résultats
+search|Search findings|Szukaj w wynikach|Befunde suchen|Buscar resultados|Chercher un résultat
+all|All levels|Wszystkie poziomy|Alle Stufen|Todos los niveles|Tous les niveaux
+critical|Critical|Krytyczne|Kritisch|Crítico|Critique
+error|Error|Błąd|Fehler|Error|Erreur
+warning|Warning|Ostrzeżenie|Warnung|Aviso|Avertissement
+information|Information|Informacja|Information|Información|Information
+lines|Lines|Linie|Zeilen|Líneas|Lignes
+count|Matches|Trafienia|Treffer|Coincidencias|Correspondances
+cause|Likely cause|Możliwa przyczyna|Mögliche Ursache|Causa probable|Cause probable
+fix|Next step|Następny krok|Nächster Schritt|Siguiente paso|Étape suivante
+history|History · days in this tab|Historia · dni w tej karcie|Verlauf · Tage im Tab|Historial · días en esta pestaña|Historique · jours dans cet onglet
+clear|Clear history|Wyczyść historię|Verlauf löschen|Borrar historial|Effacer l’historique
+confirm|Remove all saved summaries?|Usunąć zapisane podsumowania?|Alle Berichte entfernen?|¿Eliminar los resúmenes?|Supprimer les résumés ?
+empty|No matching findings|Brak pasujących wyników|Keine Treffer|Sin coincidencias|Aucun résultat
+ready|Choose a file or paste a log to begin.|Wybierz plik lub wklej log.|Datei auswählen oder Log einfügen.|Selecciona un archivo o pega un registro.|Choisissez un fichier ou collez un journal.
+fail|Cannot read source. Check access, connection and UTF-8.|Sprawdź uprawnienia, połączenie i UTF-8.|Zugriff, Verbindung und UTF-8 prüfen.|Revisa permisos, conexión y UTF-8.|Vérifiez les droits, la connexion et UTF-8.
+limit|Limit reached. Split the log into smaller files.|Przekroczono limit. Podziel log.|Limit erreicht. Log aufteilen.|Límite alcanzado. Divide el registro.|Limite atteinte. Divisez le journal.
+loop|Possible crash loop. Check critical findings before restarting.|Możliwa pętla awarii. Sprawdź błędy krytyczne przed restartem.|Mögliche Absturzschleife. Kritische Befunde vor Neustart prüfen.|Posible bucle de fallos. Revisa errores críticos antes de reiniciar.|Boucle de plantage possible. Vérifiez les erreurs critiques avant de redémarrer.
+done|Analysis complete|Analiza zakończona|Analyse abgeschlossen|Análisis terminado|Analyse terminée
+print|Print / Save PDF|Drukuj / Zapisz PDF|Drucken / PDF speichern|Imprimir / Guardar PDF|Imprimer / Enregistrer PDF
+prev|Previous|Poprzednia|Zurück|Anterior|Précédent
+next|Next|Następna|Weiter|Siguiente|Suivant
+plugins|Plugin clues|Ślady wtyczek|Plugin-Hinweise|Indicios de plugins|Indices de plugins

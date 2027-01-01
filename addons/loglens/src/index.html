@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LogLens</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          <svg
+            viewBox="0 0 32 32"
+            width="32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            aria-hidden="true"
+          >
+            <circle cx="13" cy="13" r="10" />
+            <path d="M20 20L30 30M7 13h3l2-5 3 10 2-5h3" />
+          </svg>
+          LogLens
+        </h1>
+        <span data-t="title"></span
+        ><select id="lang" aria-label="Language"></select>
+      </header>
+      <section id="input">
+        <div class="row">
+          <select id="source" disabled></select
+          ><button id="refresh" data-t="refresh"></button
+          ><button id="read" data-t="read" disabled></button
+          ><button id="live" data-t="live"></button>
+        </div>
+        <textarea
+          id="paste"
+          maxlength="8388608"
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+        <div class="row">
+          <small data-t="local"></small
+          ><button id="import" data-t="import"></button
+          ><input id="file" type="file" accept=".txt,.log" hidden /><button
+            class="primary"
+            id="scan"
+            data-t="scan"
+          ></button>
+        </div>
+      </section>
+      <div role="status" id="notice"></div>
+      <section>
+        <div class="row">
+          <h2 data-t="results"></h2>
+          <input id="search" type="search" maxlength="100" /><select
+            id="level"
+          ></select>
+        </div>
+        <div id="summary"></div>
+        <div id="list"></div>
+        <div class="row" id="pages">
+          <button id="prev" data-t="prev"></button><span id="page"></span
+          ><button id="next" data-t="next"></button>
+        </div>
+        <div class="row" id="exports">
+          <button id="json">JSON</button><button id="txt">TXT</button
+          ><button id="pdf" data-t="print"></button>
+        </div>
+      </section>
+      <section id="history" hidden>
+        <div class="row">
+          <label for="days" data-t="history"></label
+          ><select id="days"></select
+          ><button id="clear" data-t="clear"></button>
+        </div>
+        <div id="past"></div>
+      </section>
+    </main>
+    <pre id="paper"></pre>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+services:
+  mysql:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: feathersuite
+      MARIADB_USER: feathersuite
+      MARIADB_PASSWORD: ${FS_DB_PASS:?use scripts/dev.sh}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - db:/var/lib/mysql
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDISCLI_AUTH: ${FS_CACHE_PASS:?use scripts/dev.sh}
+    command: ["redis-server", "--requirepass", "${FS_CACHE_PASS:?use scripts/dev.sh}"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    volumes:
+      - cache:/data
+  backend:
+    image: ghcr.io/mythicalltd/featherpanel-backend:v1.6.0@sha256:1a647735ced220feb5358a8e1b34d2dda874f0c656b09532cfa06ee4ad489991
+    environment:
+      DATABASE_HOST: mysql
+      DATABASE_PORT: "3306"
+      DATABASE_DATABASE: feathersuite
+      DATABASE_USER: feathersuite
+      DATABASE_PASSWORD: ${FS_DB_PASS:?use scripts/dev.sh}
+      DATABASE_ENCRYPTION: xchacha20
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${FS_CACHE_PASS:?use scripts/dev.sh}
+      TRUST_PROXY_HEADERS: "true"
+      PANEL_DOCKER_DEPLOYMENT: "true"
+      FRANKENPHP_WORKER: "true"
+    volumes:
+      - attachments:/var/www/html/public/attachments
+      - config:/var/www/html/storage/config
+      - snapshots:/var/www/html/storage/backups
+      - logs:/var/www/html/storage/logs
+      - translations:/var/www/html/public/translations
+      - addons:/var/www/html/storage/addons
+      - data:/var/www/html/storage/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1/api/system/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 180s
+      retries: 15
+  frontendv2:
+    image: ghcr.io/mythicalltd/featherpanel-frontendv2:v1.6.0@sha256:4b92705904a53b56357c218a52b347a5e41e8439516ba8c5be4d243278e8b253
+    environment:
+      INTERNAL_API_URL: http://backend:80
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FS_PANEL_PORT:-14831}:80"
+volumes:
+  db: {}
+  cache: {}
+  attachments: {}
+  config: {}
+  snapshots: {}
+  logs: {}
+  translations: {}
+  addons: {}
+  data: {}

@@ -1,0 +1,20 @@
+plugin:
+  name: LogLens
+  identifier: loglens
+  description: 'Local Minecraft log and crash report diagnostics'
+  flags: [hasInstallScript, hasRemovalScript, hasUpdateScript]
+  version: '0.1.1'
+  target: v2
+  minimum_panel_version: '1.5.7'
+  author: [nexciq]
+  icon: '/components/loglens/icon.svg'
+  dependencies: ['php=8.5']
+  requiredConfigs: {}
+config:
+  - name: custom_rules
+    display_name: 'Local diagnostic rules'
+    type: textarea
+    description: 'JSON array of up to 20 literal rules. Visible to server users with file content access. Never enter secrets.'
+    required: false
+    validation: {}
+    default: '[]'

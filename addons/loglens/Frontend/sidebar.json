@@ -1,0 +1,11 @@
+{
+  "server": {
+    "/loglens": {
+      "name": "LogLens",
+      "lucideIcon": "file-search",
+      "redirect": "/loglens",
+      "component": "/loglens/dist/index.html",
+      "category": "server"
+    }
+  }
+}

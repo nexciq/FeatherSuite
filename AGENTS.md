@@ -1,0 +1,6 @@
+- Communicate with the owner in Polish. Write code and documentation in English.
+- Verify every host contract against the targeted FeatherPanel tag before changes. Never edit host sources or touch production.
+- Keep addons independently installable. Bundle dependencies at build time. Do not start another addon until LogLens is complete and tested.
+- Keep logs local, enforce server permissions and limits, omit sensitive data from reports. Never enable automated mutations by default.
+- Run scripts/test.sh and update CHANGELOG.md, ROADMAP.md and PROGRESS.md after each milestone. Record untested paths explicitly.
+- Never publish, deploy or create public releases without explicit owner approval.

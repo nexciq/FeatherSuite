@@ -1,0 +1,67 @@
+name: Verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['loglens-v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MythicalLTD/FeatherPanel
+          ref: a9093fbdd5e1fbdf3848eec14bbe2d55c18c25a7
+          path: host
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MythicalLTD/FeatherPanel
+          ref: a29457b1c58ea4eb99912090e24153c99f382345
+          path: host157
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: zip, pdo_sqlite, mbstring, dom
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: scripts/setup.sh
+      - run: npx playwright install-deps chromium
+      - run: npm audit && composer audit && composer audit --working-dir=tests/host
+      - run: scripts/dev.sh config
+      - run: PANEL_ROOT="$PWD/host" scripts/test.sh
+      - run: php scripts/check-panel.php host157 tests/host/vendor/autoload.php releases/loglens-0.1.1.fpa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loglens
+          path: releases/
+  draft:
+    if: vars.ENABLE_RELEASE_DRAFTS == 'true' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/loglens-v')
+    needs: verify
+    environment: release-approval
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: loglens
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          [[ "$GITHUB_REF_NAME" =~ ^loglens-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          file="loglens-${GITHUB_REF_NAME#loglens-v}.fpa"
+          test -f "$file"
+          sha256sum --check SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes "$file" SHA256SUMS

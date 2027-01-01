@@ -1,0 +1,1498 @@
+{
+  "pl": {
+    "oom": {
+      "name": "Brak pamięci",
+      "description": "Wpis zawiera «java.lang.OutOfMemoryError».",
+      "cause": "Limit pamięci lub procesów.",
+      "solution": "Sprawdź stertę, wątki i limity kontenera."
+    },
+    "heap": {
+      "name": "Pełna sterta Javy",
+      "description": "Wpis zawiera «OutOfMemoryError: Java heap space».",
+      "cause": "Limit pamięci lub procesów.",
+      "solution": "Sprawdź stertę, wątki i limity kontenera."
+    },
+    "gc": {
+      "name": "Nadmierny czas odśmiecania",
+      "description": "Wpis zawiera «GC overhead limit exceeded».",
+      "cause": "Limit pamięci lub procesów.",
+      "solution": "Sprawdź stertę, wątki i limity kontenera."
+    },
+    "metaspace": {
+      "name": "Pełny Metaspace",
+      "description": "Wpis zawiera «OutOfMemoryError: Metaspace».",
+      "cause": "Limit pamięci lub procesów.",
+      "solution": "Sprawdź stertę, wątki i limity kontenera."
+    },
+    "threads": {
+      "name": "Nie można utworzyć wątku",
+      "description": "Wpis zawiera «unable to create native thread».",
+      "cause": "Limit pamięci lub procesów.",
+      "solution": "Sprawdź stertę, wątki i limity kontenera."
+    },
+    "reserve": {
+      "name": "Błąd rezerwacji sterty",
+      "description": "Wpis zawiera «Could not reserve enough space for object heap».",
+      "cause": "Limit pamięci lub procesów.",
+      "solution": "Sprawdź stertę, wątki i limity kontenera."
+    },
+    "version": {
+      "name": "Niezgodna wersja Javy",
+      "description": "Wpis zawiera «UnsupportedClassVersionError».",
+      "cause": "Niezgodna konfiguracja JVM.",
+      "solution": "Porównaj wersję Javy, architekturę i parametry startowe z wymaganiami."
+    },
+    "flag": {
+      "name": "Nieznana opcja JVM",
+      "description": "Wpis zawiera «Unrecognized VM option».",
+      "cause": "Niezgodna konfiguracja JVM.",
+      "solution": "Porównaj wersję Javy, architekturę i parametry startowe z wymaganiami."
+    },
+    "main": {
+      "name": "Brak klasy głównej",
+      "description": "Wpis zawiera «Could not find or load main class».",
+      "cause": "Niezgodna konfiguracja JVM.",
+      "solution": "Porównaj wersję Javy, architekturę i parametry startowe z wymaganiami."
+    },
+    "jar": {
+      "name": "Nieprawidłowe archiwum JAR",
+      "description": "Wpis zawiera «Invalid or corrupt jarfile».",
+      "cause": "Błędna ścieżka lub uszkodzony plik.",
+      "solution": "Sprawdź nazwę, uprawnienia i sumę kontrolną JAR."
+    },
+    "jar-path": {
+      "name": "Brak dostępu do pliku JAR",
+      "description": "Wpis zawiera «Unable to access jarfile».",
+      "cause": "Błędna ścieżka lub uszkodzony plik.",
+      "solution": "Sprawdź nazwę, uprawnienia i sumę kontrolną JAR."
+    },
+    "stack": {
+      "name": "Przepełnienie stosu",
+      "description": "Wpis zawiera «java.lang.StackOverflowError».",
+      "cause": "Możliwa rekurencja.",
+      "solution": "Znajdź powtarzające się wywołania w stosie."
+    },
+    "class": {
+      "name": "Brak definicji klasy",
+      "description": "Wpis zawiera «NoClassDefFoundError».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "lookup": {
+      "name": "Nie znaleziono klasy",
+      "description": "Wpis zawiera «ClassNotFoundException».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "method": {
+      "name": "Brak metody",
+      "description": "Wpis zawiera «NoSuchMethodError».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "field": {
+      "name": "Brak pola",
+      "description": "Wpis zawiera «NoSuchFieldError».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "native": {
+      "name": "Błąd biblioteki natywnej",
+      "description": "Wpis zawiera «UnsatisfiedLinkError».",
+      "cause": "Niezgodna konfiguracja JVM.",
+      "solution": "Porównaj wersję Javy, architekturę i parametry startowe z wymaganiami."
+    },
+    "bind": {
+      "name": "Błąd powiązania portu",
+      "description": "Wpis zawiera «FAILED TO BIND TO PORT».",
+      "cause": "Niedostępny adres lub port.",
+      "solution": "Porównaj konfigurację z przydziałem panelu i sprawdź konflikty portów."
+    },
+    "port": {
+      "name": "Port zajęty",
+      "description": "Wpis zawiera «Address already in use».",
+      "cause": "Niedostępny adres lub port.",
+      "solution": "Porównaj konfigurację z przydziałem panelu i sprawdź konflikty portów."
+    },
+    "address": {
+      "name": "Niedostępny adres lokalny",
+      "description": "Wpis zawiera «Cannot assign requested address».",
+      "cause": "Niedostępny adres lub port.",
+      "solution": "Porównaj konfigurację z przydziałem panelu i sprawdź konflikty portów."
+    },
+    "refused": {
+      "name": "Odrzucone połączenie",
+      "description": "Wpis zawiera «Connection refused».",
+      "cause": "Problem z usługą lub siecią.",
+      "solution": "Sprawdź DNS, port, reguły sieciowe i stan usługi docelowej."
+    },
+    "timeout": {
+      "name": "Przekroczono czas łączenia",
+      "description": "Wpis zawiera «Connection timed out».",
+      "cause": "Problem z usługą lub siecią.",
+      "solution": "Sprawdź DNS, port, reguły sieciowe i stan usługi docelowej."
+    },
+    "read": {
+      "name": "Przekroczono czas odczytu",
+      "description": "Wpis zawiera «SocketTimeoutException: Read timed out».",
+      "cause": "Problem z usługą lub siecią.",
+      "solution": "Sprawdź DNS, port, reguły sieciowe i stan usługi docelowej."
+    },
+    "dns": {
+      "name": "Błąd rozpoznawania nazwy",
+      "description": "Wpis zawiera «UnknownHostException».",
+      "cause": "Problem z usługą lub siecią.",
+      "solution": "Sprawdź DNS, port, reguły sieciowe i stan usługi docelowej."
+    },
+    "reset": {
+      "name": "Zerwanie połączenia",
+      "description": "Wpis zawiera «Connection reset by peer».",
+      "cause": "Problem z usługą lub siecią.",
+      "solution": "Sprawdź DNS, port, reguły sieciowe i stan usługi docelowej."
+    },
+    "route": {
+      "name": "Brak trasy do hosta",
+      "description": "Wpis zawiera «No route to host».",
+      "cause": "Problem z usługą lub siecią.",
+      "solution": "Sprawdź DNS, port, reguły sieciowe i stan usługi docelowej."
+    },
+    "tls": {
+      "name": "Błąd negocjacji TLS",
+      "description": "Wpis zawiera «SSLHandshakeException».",
+      "cause": "Niezgodne parametry TLS.",
+      "solution": "Sprawdź łańcuch certyfikatów i zegar systemowy."
+    },
+    "online": {
+      "name": "Konflikt uwierzytelniania",
+      "description": "Wpis zawiera «Backend server is online-mode».",
+      "cause": "Niezgodne ustawienia proxy.",
+      "solution": "Sprawdź tryb przekazywania danych i zgodność sekretów bez ich ujawniania."
+    },
+    "forward": {
+      "name": "Nieudana weryfikacja danych gracza",
+      "description": "Wpis zawiera «Unable to verify player details».",
+      "cause": "Niezgodne ustawienia proxy.",
+      "solution": "Sprawdź tryb przekazywania danych i zgodność sekretów bez ich ujawniania."
+    },
+    "proxy-required": {
+      "name": "Brak danych proxy",
+      "description": "Wpis zawiera «This server requires you to connect with Velocity».",
+      "cause": "Niezgodne ustawienia proxy.",
+      "solution": "Sprawdź tryb przekazywania danych i zgodność sekretów bez ich ujawniania."
+    },
+    "dependency": {
+      "name": "Brak zależności wtyczki",
+      "description": "Wpis zawiera «UnknownDependencyException».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "invalid": {
+      "name": "Odrzucona wtyczka",
+      "description": "Wpis zawiera «InvalidPluginException».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "api": {
+      "name": "Nieobsługiwana wersja API",
+      "description": "Wpis zawiera «Unsupported API version».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "load": {
+      "name": "Błąd ładowania wtyczki",
+      "description": "Wpis zawiera «Could not load 'plugins/».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "enable": {
+      "name": "Błąd włączenia wtyczki",
+      "description": "Wpis zawiera «Error occurred while enabling».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "duplicate": {
+      "name": "Powtórzona nazwa wtyczki",
+      "description": "Wpis zawiera «Ambiguous plugin name».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "libraries": {
+      "name": "Błąd ładowania bibliotek",
+      "description": "Wpis zawiera «Failed to load libraries».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "lag": {
+      "name": "Opóźnienie ticków",
+      "description": "Wpis zawiera «Can't keep up!».",
+      "cause": "Przeciążenie lub zablokowany wątek.",
+      "solution": "Porównaj zrzuty wątków i czas ticków."
+    },
+    "watchdog": {
+      "name": "Zatrzymanie przez watchdog",
+      "description": "Wpis zawiera «Considering it to be crashed, server will forcibly shutdown».",
+      "cause": "Przeciążenie lub zablokowany wątek.",
+      "solution": "Porównaj zrzuty wątków i czas ticków."
+    },
+    "hang": {
+      "name": "Serwer nie odpowiada",
+      "description": "Wpis zawiera «The server has stopped responding!».",
+      "cause": "Przeciążenie lub zablokowany wątek.",
+      "solution": "Porównaj zrzuty wątków i czas ticków."
+    },
+    "chunk": {
+      "name": "Błąd wczytywania chunka",
+      "description": "Wpis zawiera «Failed to load chunk».",
+      "cause": "Uszkodzenie lub blokada świata.",
+      "solution": "Sprawdź inne procesy i wykonaj kopię świata przed naprawą."
+    },
+    "region": {
+      "name": "Nieprawidłowe dane regionu",
+      "description": "Wpis zawiera «Invalid sector count».",
+      "cause": "Uszkodzenie lub blokada świata.",
+      "solution": "Sprawdź inne procesy i wykonaj kopię świata przed naprawą."
+    },
+    "lock": {
+      "name": "Świat już otwarty",
+      "description": "Wpis zawiera «perhaps already locked by other Minecraft instance».",
+      "cause": "Uszkodzenie lub blokada świata.",
+      "solution": "Sprawdź inne procesy i wykonaj kopię świata przed naprawą."
+    },
+    "space": {
+      "name": "Brak miejsca na dysku",
+      "description": "Wpis zawiera «No space left on device».",
+      "cause": "Limit zasobów lub brak dostępu.",
+      "solution": "Sprawdź wolne miejsce, uprawnienia i limity plików."
+    },
+    "denied": {
+      "name": "Odmowa dostępu",
+      "description": "Wpis zawiera «Permission denied».",
+      "cause": "Limit zasobów lub brak dostępu.",
+      "solution": "Sprawdź wolne miejsce, uprawnienia i limity plików."
+    },
+    "readonly": {
+      "name": "System plików tylko do odczytu",
+      "description": "Wpis zawiera «Read-only file system».",
+      "cause": "Limit zasobów lub brak dostępu.",
+      "solution": "Sprawdź wolne miejsce, uprawnienia i limity plików."
+    },
+    "files": {
+      "name": "Limit otwartych plików",
+      "description": "Wpis zawiera «Too many open files».",
+      "cause": "Limit zasobów lub brak dostępu.",
+      "solution": "Sprawdź wolne miejsce, uprawnienia i limity plików."
+    },
+    "mysql": {
+      "name": "Odmowa logowania do bazy",
+      "description": "Wpis zawiera «Access denied for user '».",
+      "cause": "Błędne ustawienia klienta bazy.",
+      "solution": "Sprawdź sterownik, adres i uprawnienia konta bez publikacji danych."
+    },
+    "sql": {
+      "name": "Błąd komunikacji z bazą",
+      "description": "Wpis zawiera «Communications link failure».",
+      "cause": "Problem z usługą lub siecią.",
+      "solution": "Sprawdź DNS, port, reguły sieciowe i stan usługi docelowej."
+    },
+    "redis": {
+      "name": "Błąd połączenia z Redis",
+      "description": "Wpis zawiera «JedisConnectionException».",
+      "cause": "Problem z usługą lub siecią.",
+      "solution": "Sprawdź DNS, port, reguły sieciowe i stan usługi docelowej."
+    },
+    "jdbc": {
+      "name": "Brak sterownika JDBC",
+      "description": "Wpis zawiera «No suitable driver found for jdbc:».",
+      "cause": "Błędne ustawienia klienta bazy.",
+      "solution": "Sprawdź sterownik, adres i uprawnienia konta bez publikacji danych."
+    },
+    "yaml": {
+      "name": "Błąd składni YAML",
+      "description": "Wpis zawiera «org.yaml.snakeyaml.parser.ParserException».",
+      "cause": "Nieprawidłowa struktura konfiguracji.",
+      "solution": "Zweryfikuj lokalnie wcięcia, separatory i wskazane pole."
+    },
+    "json": {
+      "name": "Błąd składni JSON",
+      "description": "Wpis zawiera «JsonSyntaxException».",
+      "cause": "Nieprawidłowa struktura konfiguracji.",
+      "solution": "Zweryfikuj lokalnie wcięcia, separatory i wskazane pole."
+    },
+    "eula": {
+      "name": "Wymagana decyzja dotycząca licencji",
+      "description": "Wpis zawiera «You need to agree to the EULA».",
+      "cause": "Brak potwierdzenia EULA.",
+      "solution": "Przeczytaj licencję Minecraft i potwierdź wyłącznie w razie zgody."
+    },
+    "username": {
+      "name": "Błąd weryfikacji nazwy gracza",
+      "description": "Wpis zawiera «Failed to verify username».",
+      "cause": "Wygasła sesja lub niedostępna usługa.",
+      "solution": "Odśwież sesję gracza i sprawdź stan uwierzytelniania."
+    },
+    "auth": {
+      "name": "Niedostępna usługa uwierzytelniania",
+      "description": "Wpis zawiera «Authentication servers are down».",
+      "cause": "Wygasła sesja lub niedostępna usługa.",
+      "solution": "Odśwież sesję gracza i sprawdź stan uwierzytelniania."
+    },
+    "mods": {
+      "name": "Niezgodne mody",
+      "description": "Wpis zawiera «Incompatible mods found!».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "missing-mod": {
+      "name": "Brak wymaganego moda",
+      "description": "Wpis zawiera «Missing or unsupported mandatory dependencies».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "duplicate-mod": {
+      "name": "Powtórzone identyfikatory modów",
+      "description": "Wpis zawiera «Found duplicate mods».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "mixin": {
+      "name": "Błąd zastosowania Mixin",
+      "description": "Wpis zawiera «Mixin apply failed».",
+      "cause": "Brakujący, powtórzony lub niezgodny komponent.",
+      "solution": "Sprawdź pierwszy wyjątek, wersje zależności i duplikaty JAR."
+    },
+    "startup": {
+      "name": "Zakończono uruchamianie",
+      "description": "Wpis zawiera «For help, type \"help\"».",
+      "cause": "Serwer osiągnął gotowość.",
+      "solution": "Porównaj czas startu i zatrzymania."
+    },
+    "report": {
+      "name": "Lokalizacja raportu awarii",
+      "description": "Wpis zawiera «This crash report has been saved to».",
+      "cause": "Zapisano szczegóły awarii.",
+      "solution": "Zaimportuj wskazany raport i sprawdź pierwszy wyjątek."
+    }
+  },
+  "de": {
+    "oom": {
+      "name": "Speicher erschöpft",
+      "description": "Eintrag enthält «java.lang.OutOfMemoryError».",
+      "cause": "Speicher- oder Prozesslimit.",
+      "solution": "Prüfe Heap, Threads und Containergrenzen."
+    },
+    "heap": {
+      "name": "Java-Heap voll",
+      "description": "Eintrag enthält «OutOfMemoryError: Java heap space».",
+      "cause": "Speicher- oder Prozesslimit.",
+      "solution": "Prüfe Heap, Threads und Containergrenzen."
+    },
+    "gc": {
+      "name": "Zu lange Speicherbereinigung",
+      "description": "Eintrag enthält «GC overhead limit exceeded».",
+      "cause": "Speicher- oder Prozesslimit.",
+      "solution": "Prüfe Heap, Threads und Containergrenzen."
+    },
+    "metaspace": {
+      "name": "Metaspace voll",
+      "description": "Eintrag enthält «OutOfMemoryError: Metaspace».",
+      "cause": "Speicher- oder Prozesslimit.",
+      "solution": "Prüfe Heap, Threads und Containergrenzen."
+    },
+    "threads": {
+      "name": "Thread-Erstellung fehlgeschlagen",
+      "description": "Eintrag enthält «unable to create native thread».",
+      "cause": "Speicher- oder Prozesslimit.",
+      "solution": "Prüfe Heap, Threads und Containergrenzen."
+    },
+    "reserve": {
+      "name": "Heap-Reservierung fehlgeschlagen",
+      "description": "Eintrag enthält «Could not reserve enough space for object heap».",
+      "cause": "Speicher- oder Prozesslimit.",
+      "solution": "Prüfe Heap, Threads und Containergrenzen."
+    },
+    "version": {
+      "name": "Inkompatible Java-Version",
+      "description": "Eintrag enthält «UnsupportedClassVersionError».",
+      "cause": "Unpassende JVM-Konfiguration.",
+      "solution": "Vergleiche Java-Version, Architektur und Startoptionen mit den Anforderungen."
+    },
+    "flag": {
+      "name": "Unbekannte JVM-Option",
+      "description": "Eintrag enthält «Unrecognized VM option».",
+      "cause": "Unpassende JVM-Konfiguration.",
+      "solution": "Vergleiche Java-Version, Architektur und Startoptionen mit den Anforderungen."
+    },
+    "main": {
+      "name": "Hauptklasse fehlt",
+      "description": "Eintrag enthält «Could not find or load main class».",
+      "cause": "Unpassende JVM-Konfiguration.",
+      "solution": "Vergleiche Java-Version, Architektur und Startoptionen mit den Anforderungen."
+    },
+    "jar": {
+      "name": "Ungültiges JAR-Archiv",
+      "description": "Eintrag enthält «Invalid or corrupt jarfile».",
+      "cause": "Falscher Pfad oder beschädigte Datei.",
+      "solution": "Prüfe Namen, Rechte und JAR-Prüfsumme."
+    },
+    "jar-path": {
+      "name": "Kein Zugriff auf JAR-Datei",
+      "description": "Eintrag enthält «Unable to access jarfile».",
+      "cause": "Falscher Pfad oder beschädigte Datei.",
+      "solution": "Prüfe Namen, Rechte und JAR-Prüfsumme."
+    },
+    "stack": {
+      "name": "Stapelüberlauf",
+      "description": "Eintrag enthält «java.lang.StackOverflowError».",
+      "cause": "Mögliche Rekursion.",
+      "solution": "Suche wiederkehrende Aufrufe im Stack."
+    },
+    "class": {
+      "name": "Klassendefinition fehlt",
+      "description": "Eintrag enthält «NoClassDefFoundError».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "lookup": {
+      "name": "Klasse nicht gefunden",
+      "description": "Eintrag enthält «ClassNotFoundException».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "method": {
+      "name": "Methode fehlt",
+      "description": "Eintrag enthält «NoSuchMethodError».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "field": {
+      "name": "Feld fehlt",
+      "description": "Eintrag enthält «NoSuchFieldError».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "native": {
+      "name": "Fehler der nativen Bibliothek",
+      "description": "Eintrag enthält «UnsatisfiedLinkError».",
+      "cause": "Unpassende JVM-Konfiguration.",
+      "solution": "Vergleiche Java-Version, Architektur und Startoptionen mit den Anforderungen."
+    },
+    "bind": {
+      "name": "Portbindung fehlgeschlagen",
+      "description": "Eintrag enthält «FAILED TO BIND TO PORT».",
+      "cause": "Adresse oder Port nicht verfügbar.",
+      "solution": "Vergleiche die Panel-Zuweisung und prüfe Portkonflikte."
+    },
+    "port": {
+      "name": "Port belegt",
+      "description": "Eintrag enthält «Address already in use».",
+      "cause": "Adresse oder Port nicht verfügbar.",
+      "solution": "Vergleiche die Panel-Zuweisung und prüfe Portkonflikte."
+    },
+    "address": {
+      "name": "Lokale Adresse nicht verfügbar",
+      "description": "Eintrag enthält «Cannot assign requested address».",
+      "cause": "Adresse oder Port nicht verfügbar.",
+      "solution": "Vergleiche die Panel-Zuweisung und prüfe Portkonflikte."
+    },
+    "refused": {
+      "name": "Verbindung abgelehnt",
+      "description": "Eintrag enthält «Connection refused».",
+      "cause": "Dienst- oder Netzwerkproblem.",
+      "solution": "Prüfe DNS, Port, Netzwerkregeln und Zieldienst."
+    },
+    "timeout": {
+      "name": "Zeitüberschreitung beim Verbinden",
+      "description": "Eintrag enthält «Connection timed out».",
+      "cause": "Dienst- oder Netzwerkproblem.",
+      "solution": "Prüfe DNS, Port, Netzwerkregeln und Zieldienst."
+    },
+    "read": {
+      "name": "Zeitüberschreitung beim Lesen",
+      "description": "Eintrag enthält «SocketTimeoutException: Read timed out».",
+      "cause": "Dienst- oder Netzwerkproblem.",
+      "solution": "Prüfe DNS, Port, Netzwerkregeln und Zieldienst."
+    },
+    "dns": {
+      "name": "Namensauflösung fehlgeschlagen",
+      "description": "Eintrag enthält «UnknownHostException».",
+      "cause": "Dienst- oder Netzwerkproblem.",
+      "solution": "Prüfe DNS, Port, Netzwerkregeln und Zieldienst."
+    },
+    "reset": {
+      "name": "Verbindung zurückgesetzt",
+      "description": "Eintrag enthält «Connection reset by peer».",
+      "cause": "Dienst- oder Netzwerkproblem.",
+      "solution": "Prüfe DNS, Port, Netzwerkregeln und Zieldienst."
+    },
+    "route": {
+      "name": "Keine Route zum Ziel",
+      "description": "Eintrag enthält «No route to host».",
+      "cause": "Dienst- oder Netzwerkproblem.",
+      "solution": "Prüfe DNS, Port, Netzwerkregeln und Zieldienst."
+    },
+    "tls": {
+      "name": "TLS-Aushandlung fehlgeschlagen",
+      "description": "Eintrag enthält «SSLHandshakeException».",
+      "cause": "Unpassende TLS-Parameter.",
+      "solution": "Prüfe Zertifikatskette und Systemzeit."
+    },
+    "online": {
+      "name": "Authentifizierungskonflikt",
+      "description": "Eintrag enthält «Backend server is online-mode».",
+      "cause": "Abweichende Proxy-Einstellungen.",
+      "solution": "Prüfe Weiterleitungsmodus und Geheimnisse lokal."
+    },
+    "forward": {
+      "name": "Spielerdaten nicht bestätigt",
+      "description": "Eintrag enthält «Unable to verify player details».",
+      "cause": "Abweichende Proxy-Einstellungen.",
+      "solution": "Prüfe Weiterleitungsmodus und Geheimnisse lokal."
+    },
+    "proxy-required": {
+      "name": "Proxy-Daten fehlen",
+      "description": "Eintrag enthält «This server requires you to connect with Velocity».",
+      "cause": "Abweichende Proxy-Einstellungen.",
+      "solution": "Prüfe Weiterleitungsmodus und Geheimnisse lokal."
+    },
+    "dependency": {
+      "name": "Plugin-Abhängigkeit fehlt",
+      "description": "Eintrag enthält «UnknownDependencyException».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "invalid": {
+      "name": "Plugin abgelehnt",
+      "description": "Eintrag enthält «InvalidPluginException».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "api": {
+      "name": "API-Version nicht unterstützt",
+      "description": "Eintrag enthält «Unsupported API version».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "load": {
+      "name": "Plugin konnte nicht geladen werden",
+      "description": "Eintrag enthält «Could not load 'plugins/».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "enable": {
+      "name": "Plugin-Aktivierung fehlgeschlagen",
+      "description": "Eintrag enthält «Error occurred while enabling».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "duplicate": {
+      "name": "Doppelter Plugin-Name",
+      "description": "Eintrag enthält «Ambiguous plugin name».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "libraries": {
+      "name": "Laden der Bibliotheken fehlgeschlagen",
+      "description": "Eintrag enthält «Failed to load libraries».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "lag": {
+      "name": "Tick-Verzögerung",
+      "description": "Eintrag enthält «Can't keep up!».",
+      "cause": "Überlastung oder blockierter Thread.",
+      "solution": "Vergleiche Thread-Dumps und Tick-Zeiten."
+    },
+    "watchdog": {
+      "name": "Abbruch durch Watchdog",
+      "description": "Eintrag enthält «Considering it to be crashed, server will forcibly shutdown».",
+      "cause": "Überlastung oder blockierter Thread.",
+      "solution": "Vergleiche Thread-Dumps und Tick-Zeiten."
+    },
+    "hang": {
+      "name": "Server reagiert nicht",
+      "description": "Eintrag enthält «The server has stopped responding!».",
+      "cause": "Überlastung oder blockierter Thread.",
+      "solution": "Vergleiche Thread-Dumps und Tick-Zeiten."
+    },
+    "chunk": {
+      "name": "Chunk-Ladefehler",
+      "description": "Eintrag enthält «Failed to load chunk».",
+      "cause": "Beschädigte oder gesperrte Welt.",
+      "solution": "Prüfe andere Prozesse und sichere die Welt vor Reparaturen."
+    },
+    "region": {
+      "name": "Ungültige Regionsdaten",
+      "description": "Eintrag enthält «Invalid sector count».",
+      "cause": "Beschädigte oder gesperrte Welt.",
+      "solution": "Prüfe andere Prozesse und sichere die Welt vor Reparaturen."
+    },
+    "lock": {
+      "name": "Welt bereits geöffnet",
+      "description": "Eintrag enthält «perhaps already locked by other Minecraft instance».",
+      "cause": "Beschädigte oder gesperrte Welt.",
+      "solution": "Prüfe andere Prozesse und sichere die Welt vor Reparaturen."
+    },
+    "space": {
+      "name": "Kein Speicherplatz",
+      "description": "Eintrag enthält «No space left on device».",
+      "cause": "Ressourcenlimit oder fehlender Zugriff.",
+      "solution": "Prüfe Speicherplatz, Rechte und Dateigrenzen."
+    },
+    "denied": {
+      "name": "Zugriff verweigert",
+      "description": "Eintrag enthält «Permission denied».",
+      "cause": "Ressourcenlimit oder fehlender Zugriff.",
+      "solution": "Prüfe Speicherplatz, Rechte und Dateigrenzen."
+    },
+    "readonly": {
+      "name": "Schreibgeschütztes Dateisystem",
+      "description": "Eintrag enthält «Read-only file system».",
+      "cause": "Ressourcenlimit oder fehlender Zugriff.",
+      "solution": "Prüfe Speicherplatz, Rechte und Dateigrenzen."
+    },
+    "files": {
+      "name": "Limit offener Dateien erreicht",
+      "description": "Eintrag enthält «Too many open files».",
+      "cause": "Ressourcenlimit oder fehlender Zugriff.",
+      "solution": "Prüfe Speicherplatz, Rechte und Dateigrenzen."
+    },
+    "mysql": {
+      "name": "Datenbankanmeldung abgelehnt",
+      "description": "Eintrag enthält «Access denied for user '».",
+      "cause": "Falsche Datenbankeinstellungen.",
+      "solution": "Prüfe Treiber, Adresse und Benutzerrechte lokal."
+    },
+    "sql": {
+      "name": "Datenbankverbindung gestört",
+      "description": "Eintrag enthält «Communications link failure».",
+      "cause": "Dienst- oder Netzwerkproblem.",
+      "solution": "Prüfe DNS, Port, Netzwerkregeln und Zieldienst."
+    },
+    "redis": {
+      "name": "Redis-Verbindungsfehler",
+      "description": "Eintrag enthält «JedisConnectionException».",
+      "cause": "Dienst- oder Netzwerkproblem.",
+      "solution": "Prüfe DNS, Port, Netzwerkregeln und Zieldienst."
+    },
+    "jdbc": {
+      "name": "JDBC-Treiber fehlt",
+      "description": "Eintrag enthält «No suitable driver found for jdbc:».",
+      "cause": "Falsche Datenbankeinstellungen.",
+      "solution": "Prüfe Treiber, Adresse und Benutzerrechte lokal."
+    },
+    "yaml": {
+      "name": "YAML-Syntaxfehler",
+      "description": "Eintrag enthält «org.yaml.snakeyaml.parser.ParserException».",
+      "cause": "Ungültige Konfigurationsstruktur.",
+      "solution": "Prüfe Einrückung, Trennzeichen und genanntes Feld lokal."
+    },
+    "json": {
+      "name": "JSON-Syntaxfehler",
+      "description": "Eintrag enthält «JsonSyntaxException».",
+      "cause": "Ungültige Konfigurationsstruktur.",
+      "solution": "Prüfe Einrückung, Trennzeichen und genanntes Feld lokal."
+    },
+    "eula": {
+      "name": "Lizenzentscheidung erforderlich",
+      "description": "Eintrag enthält «You need to agree to the EULA».",
+      "cause": "EULA nicht bestätigt.",
+      "solution": "Lies die Minecraft-Lizenz und bestätige sie nur bei Zustimmung."
+    },
+    "username": {
+      "name": "Benutzername nicht bestätigt",
+      "description": "Eintrag enthält «Failed to verify username».",
+      "cause": "Abgelaufene Sitzung oder Dienstausfall.",
+      "solution": "Erneuere die Sitzung und prüfe den Anmeldedienst."
+    },
+    "auth": {
+      "name": "Anmeldedienst nicht verfügbar",
+      "description": "Eintrag enthält «Authentication servers are down».",
+      "cause": "Abgelaufene Sitzung oder Dienstausfall.",
+      "solution": "Erneuere die Sitzung und prüfe den Anmeldedienst."
+    },
+    "mods": {
+      "name": "Inkompatible Mods",
+      "description": "Eintrag enthält «Incompatible mods found!».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "missing-mod": {
+      "name": "Erforderliche Mod fehlt",
+      "description": "Eintrag enthält «Missing or unsupported mandatory dependencies».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "duplicate-mod": {
+      "name": "Doppelte Mod-IDs",
+      "description": "Eintrag enthält «Found duplicate mods».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "mixin": {
+      "name": "Mixin-Anwendung fehlgeschlagen",
+      "description": "Eintrag enthält «Mixin apply failed».",
+      "cause": "Fehlende, doppelte oder inkompatible Komponente.",
+      "solution": "Prüfe erste Ausnahme, Abhängigkeiten und doppelte JARs."
+    },
+    "startup": {
+      "name": "Start abgeschlossen",
+      "description": "Eintrag enthält «For help, type \"help\"».",
+      "cause": "Server ist bereit.",
+      "solution": "Vergleiche Start- und Stoppzeiten."
+    },
+    "report": {
+      "name": "Pfad des Absturzberichts",
+      "description": "Eintrag enthält «This crash report has been saved to».",
+      "cause": "Absturzdetails gespeichert.",
+      "solution": "Importiere den Bericht und prüfe die erste Ausnahme."
+    }
+  },
+  "fr": {
+    "oom": {
+      "name": "Mémoire épuisée",
+      "description": "Le message contient «java.lang.OutOfMemoryError».",
+      "cause": "Limite de mémoire ou de processus.",
+      "solution": "Vérifiez le tas, les threads et les limites du conteneur."
+    },
+    "heap": {
+      "name": "Tas Java saturé",
+      "description": "Le message contient «OutOfMemoryError: Java heap space».",
+      "cause": "Limite de mémoire ou de processus.",
+      "solution": "Vérifiez le tas, les threads et les limites du conteneur."
+    },
+    "gc": {
+      "name": "Nettoyage mémoire trop long",
+      "description": "Le message contient «GC overhead limit exceeded».",
+      "cause": "Limite de mémoire ou de processus.",
+      "solution": "Vérifiez le tas, les threads et les limites du conteneur."
+    },
+    "metaspace": {
+      "name": "Metaspace saturé",
+      "description": "Le message contient «OutOfMemoryError: Metaspace».",
+      "cause": "Limite de mémoire ou de processus.",
+      "solution": "Vérifiez le tas, les threads et les limites du conteneur."
+    },
+    "threads": {
+      "name": "Création de thread impossible",
+      "description": "Le message contient «unable to create native thread».",
+      "cause": "Limite de mémoire ou de processus.",
+      "solution": "Vérifiez le tas, les threads et les limites du conteneur."
+    },
+    "reserve": {
+      "name": "Réservation du tas impossible",
+      "description": "Le message contient «Could not reserve enough space for object heap».",
+      "cause": "Limite de mémoire ou de processus.",
+      "solution": "Vérifiez le tas, les threads et les limites du conteneur."
+    },
+    "version": {
+      "name": "Version Java incompatible",
+      "description": "Le message contient «UnsupportedClassVersionError».",
+      "cause": "Configuration JVM incompatible.",
+      "solution": "Comparez version Java, architecture et options de démarrage aux prérequis."
+    },
+    "flag": {
+      "name": "Option JVM inconnue",
+      "description": "Le message contient «Unrecognized VM option».",
+      "cause": "Configuration JVM incompatible.",
+      "solution": "Comparez version Java, architecture et options de démarrage aux prérequis."
+    },
+    "main": {
+      "name": "Classe principale absente",
+      "description": "Le message contient «Could not find or load main class».",
+      "cause": "Configuration JVM incompatible.",
+      "solution": "Comparez version Java, architecture et options de démarrage aux prérequis."
+    },
+    "jar": {
+      "name": "Archive JAR invalide",
+      "description": "Le message contient «Invalid or corrupt jarfile».",
+      "cause": "Chemin incorrect ou fichier endommagé.",
+      "solution": "Vérifiez le nom, les droits et la somme de contrôle du JAR."
+    },
+    "jar-path": {
+      "name": "Fichier JAR inaccessible",
+      "description": "Le message contient «Unable to access jarfile».",
+      "cause": "Chemin incorrect ou fichier endommagé.",
+      "solution": "Vérifiez le nom, les droits et la somme de contrôle du JAR."
+    },
+    "stack": {
+      "name": "Débordement de pile",
+      "description": "Le message contient «java.lang.StackOverflowError».",
+      "cause": "Récursion possible.",
+      "solution": "Recherchez les appels répétés dans la pile."
+    },
+    "class": {
+      "name": "Définition de classe absente",
+      "description": "Le message contient «NoClassDefFoundError».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "lookup": {
+      "name": "Classe introuvable",
+      "description": "Le message contient «ClassNotFoundException».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "method": {
+      "name": "Méthode absente",
+      "description": "Le message contient «NoSuchMethodError».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "field": {
+      "name": "Champ absent",
+      "description": "Le message contient «NoSuchFieldError».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "native": {
+      "name": "Erreur de bibliothèque native",
+      "description": "Le message contient «UnsatisfiedLinkError».",
+      "cause": "Configuration JVM incompatible.",
+      "solution": "Comparez version Java, architecture et options de démarrage aux prérequis."
+    },
+    "bind": {
+      "name": "Échec de liaison au port",
+      "description": "Le message contient «FAILED TO BIND TO PORT».",
+      "cause": "Adresse ou port indisponible.",
+      "solution": "Comparez les allocations du panneau et recherchez les conflits de ports."
+    },
+    "port": {
+      "name": "Port occupé",
+      "description": "Le message contient «Address already in use».",
+      "cause": "Adresse ou port indisponible.",
+      "solution": "Comparez les allocations du panneau et recherchez les conflits de ports."
+    },
+    "address": {
+      "name": "Adresse locale indisponible",
+      "description": "Le message contient «Cannot assign requested address».",
+      "cause": "Adresse ou port indisponible.",
+      "solution": "Comparez les allocations du panneau et recherchez les conflits de ports."
+    },
+    "refused": {
+      "name": "Connexion refusée",
+      "description": "Le message contient «Connection refused».",
+      "cause": "Problème de service ou de réseau.",
+      "solution": "Vérifiez DNS, port, règles réseau et service cible."
+    },
+    "timeout": {
+      "name": "Délai de connexion dépassé",
+      "description": "Le message contient «Connection timed out».",
+      "cause": "Problème de service ou de réseau.",
+      "solution": "Vérifiez DNS, port, règles réseau et service cible."
+    },
+    "read": {
+      "name": "Délai de lecture dépassé",
+      "description": "Le message contient «SocketTimeoutException: Read timed out».",
+      "cause": "Problème de service ou de réseau.",
+      "solution": "Vérifiez DNS, port, règles réseau et service cible."
+    },
+    "dns": {
+      "name": "Échec de résolution du nom",
+      "description": "Le message contient «UnknownHostException».",
+      "cause": "Problème de service ou de réseau.",
+      "solution": "Vérifiez DNS, port, règles réseau et service cible."
+    },
+    "reset": {
+      "name": "Connexion réinitialisée",
+      "description": "Le message contient «Connection reset by peer».",
+      "cause": "Problème de service ou de réseau.",
+      "solution": "Vérifiez DNS, port, règles réseau et service cible."
+    },
+    "route": {
+      "name": "Aucune route vers la cible",
+      "description": "Le message contient «No route to host».",
+      "cause": "Problème de service ou de réseau.",
+      "solution": "Vérifiez DNS, port, règles réseau et service cible."
+    },
+    "tls": {
+      "name": "Échec de négociation TLS",
+      "description": "Le message contient «SSLHandshakeException».",
+      "cause": "Paramètres TLS incompatibles.",
+      "solution": "Vérifiez la chaîne de certificats et l’horloge."
+    },
+    "online": {
+      "name": "Conflit d’authentification",
+      "description": "Le message contient «Backend server is online-mode».",
+      "cause": "Paramètres proxy incohérents.",
+      "solution": "Vérifiez localement le mode de transfert et les secrets."
+    },
+    "forward": {
+      "name": "Vérification du joueur impossible",
+      "description": "Le message contient «Unable to verify player details».",
+      "cause": "Paramètres proxy incohérents.",
+      "solution": "Vérifiez localement le mode de transfert et les secrets."
+    },
+    "proxy-required": {
+      "name": "Données du proxy absentes",
+      "description": "Le message contient «This server requires you to connect with Velocity».",
+      "cause": "Paramètres proxy incohérents.",
+      "solution": "Vérifiez localement le mode de transfert et les secrets."
+    },
+    "dependency": {
+      "name": "Dépendance du plugin absente",
+      "description": "Le message contient «UnknownDependencyException».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "invalid": {
+      "name": "Plugin rejeté",
+      "description": "Le message contient «InvalidPluginException».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "api": {
+      "name": "Version d’API non prise en charge",
+      "description": "Le message contient «Unsupported API version».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "load": {
+      "name": "Échec du chargement du plugin",
+      "description": "Le message contient «Could not load 'plugins/».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "enable": {
+      "name": "Échec de l’activation du plugin",
+      "description": "Le message contient «Error occurred while enabling».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "duplicate": {
+      "name": "Nom de plugin en double",
+      "description": "Le message contient «Ambiguous plugin name».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "libraries": {
+      "name": "Échec du chargement des bibliothèques",
+      "description": "Le message contient «Failed to load libraries».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "lag": {
+      "name": "Retard des ticks",
+      "description": "Le message contient «Can't keep up!».",
+      "cause": "Surcharge ou thread bloqué.",
+      "solution": "Comparez les traces des threads et la durée des ticks."
+    },
+    "watchdog": {
+      "name": "Arrêt par le watchdog",
+      "description": "Le message contient «Considering it to be crashed, server will forcibly shutdown».",
+      "cause": "Surcharge ou thread bloqué.",
+      "solution": "Comparez les traces des threads et la durée des ticks."
+    },
+    "hang": {
+      "name": "Serveur sans réponse",
+      "description": "Le message contient «The server has stopped responding!».",
+      "cause": "Surcharge ou thread bloqué.",
+      "solution": "Comparez les traces des threads et la durée des ticks."
+    },
+    "chunk": {
+      "name": "Échec du chargement du tronçon",
+      "description": "Le message contient «Failed to load chunk».",
+      "cause": "Monde endommagé ou verrouillé.",
+      "solution": "Vérifiez les autres processus et sauvegardez le monde avant réparation."
+    },
+    "region": {
+      "name": "Données de région invalides",
+      "description": "Le message contient «Invalid sector count».",
+      "cause": "Monde endommagé ou verrouillé.",
+      "solution": "Vérifiez les autres processus et sauvegardez le monde avant réparation."
+    },
+    "lock": {
+      "name": "Monde déjà ouvert",
+      "description": "Le message contient «perhaps already locked by other Minecraft instance».",
+      "cause": "Monde endommagé ou verrouillé.",
+      "solution": "Vérifiez les autres processus et sauvegardez le monde avant réparation."
+    },
+    "space": {
+      "name": "Espace disque épuisé",
+      "description": "Le message contient «No space left on device».",
+      "cause": "Limite de ressources ou accès insuffisant.",
+      "solution": "Vérifiez espace libre, droits et limites de fichiers."
+    },
+    "denied": {
+      "name": "Accès refusé",
+      "description": "Le message contient «Permission denied».",
+      "cause": "Limite de ressources ou accès insuffisant.",
+      "solution": "Vérifiez espace libre, droits et limites de fichiers."
+    },
+    "readonly": {
+      "name": "Système de fichiers en lecture seule",
+      "description": "Le message contient «Read-only file system».",
+      "cause": "Limite de ressources ou accès insuffisant.",
+      "solution": "Vérifiez espace libre, droits et limites de fichiers."
+    },
+    "files": {
+      "name": "Limite de fichiers ouverts atteinte",
+      "description": "Le message contient «Too many open files».",
+      "cause": "Limite de ressources ou accès insuffisant.",
+      "solution": "Vérifiez espace libre, droits et limites de fichiers."
+    },
+    "mysql": {
+      "name": "Connexion à la base refusée",
+      "description": "Le message contient «Access denied for user '».",
+      "cause": "Paramètres de base incorrects.",
+      "solution": "Vérifiez localement pilote, adresse et droits du compte."
+    },
+    "sql": {
+      "name": "Erreur de communication avec la base",
+      "description": "Le message contient «Communications link failure».",
+      "cause": "Problème de service ou de réseau.",
+      "solution": "Vérifiez DNS, port, règles réseau et service cible."
+    },
+    "redis": {
+      "name": "Échec de connexion à Redis",
+      "description": "Le message contient «JedisConnectionException».",
+      "cause": "Problème de service ou de réseau.",
+      "solution": "Vérifiez DNS, port, règles réseau et service cible."
+    },
+    "jdbc": {
+      "name": "Pilote JDBC absent",
+      "description": "Le message contient «No suitable driver found for jdbc:».",
+      "cause": "Paramètres de base incorrects.",
+      "solution": "Vérifiez localement pilote, adresse et droits du compte."
+    },
+    "yaml": {
+      "name": "Erreur de syntaxe YAML",
+      "description": "Le message contient «org.yaml.snakeyaml.parser.ParserException».",
+      "cause": "Structure de configuration invalide.",
+      "solution": "Vérifiez localement indentation, séparateurs et champ indiqué."
+    },
+    "json": {
+      "name": "Erreur de syntaxe JSON",
+      "description": "Le message contient «JsonSyntaxException».",
+      "cause": "Structure de configuration invalide.",
+      "solution": "Vérifiez localement indentation, séparateurs et champ indiqué."
+    },
+    "eula": {
+      "name": "Décision sur la licence requise",
+      "description": "Le message contient «You need to agree to the EULA».",
+      "cause": "EULA non confirmé.",
+      "solution": "Lisez la licence Minecraft et confirmez uniquement si vous acceptez."
+    },
+    "username": {
+      "name": "Nom du joueur non vérifié",
+      "description": "Le message contient «Failed to verify username».",
+      "cause": "Session expirée ou service indisponible.",
+      "solution": "Renouvelez la session et vérifiez le service d’authentification."
+    },
+    "auth": {
+      "name": "Service d’authentification indisponible",
+      "description": "Le message contient «Authentication servers are down».",
+      "cause": "Session expirée ou service indisponible.",
+      "solution": "Renouvelez la session et vérifiez le service d’authentification."
+    },
+    "mods": {
+      "name": "Mods incompatibles",
+      "description": "Le message contient «Incompatible mods found!».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "missing-mod": {
+      "name": "Mod requis absent",
+      "description": "Le message contient «Missing or unsupported mandatory dependencies».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "duplicate-mod": {
+      "name": "Identifiants de mod en double",
+      "description": "Le message contient «Found duplicate mods».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "mixin": {
+      "name": "Échec d’application de Mixin",
+      "description": "Le message contient «Mixin apply failed».",
+      "cause": "Composant absent, dupliqué ou incompatible.",
+      "solution": "Vérifiez la première exception, les dépendances et les doublons JAR."
+    },
+    "startup": {
+      "name": "Démarrage terminé",
+      "description": "Le message contient «For help, type \"help\"».",
+      "cause": "Serveur prêt.",
+      "solution": "Comparez les heures de démarrage et d’arrêt."
+    },
+    "report": {
+      "name": "Emplacement du rapport de plantage",
+      "description": "Le message contient «This crash report has been saved to».",
+      "cause": "Détails du plantage enregistrés.",
+      "solution": "Importez le rapport et vérifiez la première exception."
+    }
+  },
+  "es": {
+    "oom": {
+      "name": "Memoria agotada",
+      "description": "El mensaje contiene «java.lang.OutOfMemoryError».",
+      "cause": "Límite de memoria o procesos.",
+      "solution": "Comprueba el heap, los hilos y los límites del contenedor."
+    },
+    "heap": {
+      "name": "Heap de Java lleno",
+      "description": "El mensaje contiene «OutOfMemoryError: Java heap space».",
+      "cause": "Límite de memoria o procesos.",
+      "solution": "Comprueba el heap, los hilos y los límites del contenedor."
+    },
+    "gc": {
+      "name": "Recolección de basura excesiva",
+      "description": "El mensaje contiene «GC overhead limit exceeded».",
+      "cause": "Límite de memoria o procesos.",
+      "solution": "Comprueba el heap, los hilos y los límites del contenedor."
+    },
+    "metaspace": {
+      "name": "Metaspace lleno",
+      "description": "El mensaje contiene «OutOfMemoryError: Metaspace».",
+      "cause": "Límite de memoria o procesos.",
+      "solution": "Comprueba el heap, los hilos y los límites del contenedor."
+    },
+    "threads": {
+      "name": "Error al crear un hilo",
+      "description": "El mensaje contiene «unable to create native thread».",
+      "cause": "Límite de memoria o procesos.",
+      "solution": "Comprueba el heap, los hilos y los límites del contenedor."
+    },
+    "reserve": {
+      "name": "Error al reservar el heap",
+      "description": "El mensaje contiene «Could not reserve enough space for object heap».",
+      "cause": "Límite de memoria o procesos.",
+      "solution": "Comprueba el heap, los hilos y los límites del contenedor."
+    },
+    "version": {
+      "name": "Versión de Java incompatible",
+      "description": "El mensaje contiene «UnsupportedClassVersionError».",
+      "cause": "Configuración JVM incompatible.",
+      "solution": "Compara la versión de Java, la arquitectura y los parámetros de inicio con los requisitos."
+    },
+    "flag": {
+      "name": "Opción JVM desconocida",
+      "description": "El mensaje contiene «Unrecognized VM option».",
+      "cause": "Configuración JVM incompatible.",
+      "solution": "Compara la versión de Java, la arquitectura y los parámetros de inicio con los requisitos."
+    },
+    "main": {
+      "name": "Falta la clase principal",
+      "description": "El mensaje contiene «Could not find or load main class».",
+      "cause": "Configuración JVM incompatible.",
+      "solution": "Compara la versión de Java, la arquitectura y los parámetros de inicio con los requisitos."
+    },
+    "jar": {
+      "name": "Archivo JAR no válido",
+      "description": "El mensaje contiene «Invalid or corrupt jarfile».",
+      "cause": "Ruta incorrecta o archivo dañado.",
+      "solution": "Comprueba el nombre, los permisos y la suma de verificación del JAR."
+    },
+    "jar-path": {
+      "name": "Archivo JAR inaccesible",
+      "description": "El mensaje contiene «Unable to access jarfile».",
+      "cause": "Ruta incorrecta o archivo dañado.",
+      "solution": "Comprueba el nombre, los permisos y la suma de verificación del JAR."
+    },
+    "stack": {
+      "name": "Desbordamiento de pila",
+      "description": "El mensaje contiene «java.lang.StackOverflowError».",
+      "cause": "Posible recursión.",
+      "solution": "Busca llamadas repetidas en la pila."
+    },
+    "class": {
+      "name": "Falta la definición de clase",
+      "description": "El mensaje contiene «NoClassDefFoundError».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "lookup": {
+      "name": "Clase no encontrada",
+      "description": "El mensaje contiene «ClassNotFoundException».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "method": {
+      "name": "Falta un método",
+      "description": "El mensaje contiene «NoSuchMethodError».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "field": {
+      "name": "Falta un campo",
+      "description": "El mensaje contiene «NoSuchFieldError».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "native": {
+      "name": "Error de biblioteca nativa",
+      "description": "El mensaje contiene «UnsatisfiedLinkError».",
+      "cause": "Configuración JVM incompatible.",
+      "solution": "Compara la versión de Java, la arquitectura y los parámetros de inicio con los requisitos."
+    },
+    "bind": {
+      "name": "Error al vincular el puerto",
+      "description": "El mensaje contiene «FAILED TO BIND TO PORT».",
+      "cause": "Dirección o puerto no disponible.",
+      "solution": "Compara las asignaciones del panel y revisa conflictos de puertos."
+    },
+    "port": {
+      "name": "Puerto ocupado",
+      "description": "El mensaje contiene «Address already in use».",
+      "cause": "Dirección o puerto no disponible.",
+      "solution": "Compara las asignaciones del panel y revisa conflictos de puertos."
+    },
+    "address": {
+      "name": "Dirección local no disponible",
+      "description": "El mensaje contiene «Cannot assign requested address».",
+      "cause": "Dirección o puerto no disponible.",
+      "solution": "Compara las asignaciones del panel y revisa conflictos de puertos."
+    },
+    "refused": {
+      "name": "Conexión rechazada",
+      "description": "El mensaje contiene «Connection refused».",
+      "cause": "Problema de servicio o red.",
+      "solution": "Comprueba DNS, puerto, reglas de red y servicio de destino."
+    },
+    "timeout": {
+      "name": "Tiempo de conexión agotado",
+      "description": "El mensaje contiene «Connection timed out».",
+      "cause": "Problema de servicio o red.",
+      "solution": "Comprueba DNS, puerto, reglas de red y servicio de destino."
+    },
+    "read": {
+      "name": "Tiempo de lectura agotado",
+      "description": "El mensaje contiene «SocketTimeoutException: Read timed out».",
+      "cause": "Problema de servicio o red.",
+      "solution": "Comprueba DNS, puerto, reglas de red y servicio de destino."
+    },
+    "dns": {
+      "name": "Error de resolución de nombre",
+      "description": "El mensaje contiene «UnknownHostException».",
+      "cause": "Problema de servicio o red.",
+      "solution": "Comprueba DNS, puerto, reglas de red y servicio de destino."
+    },
+    "reset": {
+      "name": "Conexión restablecida por el par",
+      "description": "El mensaje contiene «Connection reset by peer».",
+      "cause": "Problema de servicio o red.",
+      "solution": "Comprueba DNS, puerto, reglas de red y servicio de destino."
+    },
+    "route": {
+      "name": "Sin ruta al destino",
+      "description": "El mensaje contiene «No route to host».",
+      "cause": "Problema de servicio o red.",
+      "solution": "Comprueba DNS, puerto, reglas de red y servicio de destino."
+    },
+    "tls": {
+      "name": "Error de negociación TLS",
+      "description": "El mensaje contiene «SSLHandshakeException».",
+      "cause": "Parámetros TLS incompatibles.",
+      "solution": "Comprueba la cadena de certificados y el reloj."
+    },
+    "online": {
+      "name": "Conflicto de autenticación",
+      "description": "El mensaje contiene «Backend server is online-mode».",
+      "cause": "Ajustes de proxy incoherentes.",
+      "solution": "Verifica localmente el modo de reenvío y los secretos."
+    },
+    "forward": {
+      "name": "Verificación del jugador fallida",
+      "description": "El mensaje contiene «Unable to verify player details».",
+      "cause": "Ajustes de proxy incoherentes.",
+      "solution": "Verifica localmente el modo de reenvío y los secretos."
+    },
+    "proxy-required": {
+      "name": "Faltan datos del proxy",
+      "description": "El mensaje contiene «This server requires you to connect with Velocity».",
+      "cause": "Ajustes de proxy incoherentes.",
+      "solution": "Verifica localmente el modo de reenvío y los secretos."
+    },
+    "dependency": {
+      "name": "Falta una dependencia del plugin",
+      "description": "El mensaje contiene «UnknownDependencyException».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "invalid": {
+      "name": "Plugin rechazado",
+      "description": "El mensaje contiene «InvalidPluginException».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "api": {
+      "name": "Versión de API no compatible",
+      "description": "El mensaje contiene «Unsupported API version».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "load": {
+      "name": "Error al cargar el plugin",
+      "description": "El mensaje contiene «Could not load 'plugins/».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "enable": {
+      "name": "Error al activar el plugin",
+      "description": "El mensaje contiene «Error occurred while enabling».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "duplicate": {
+      "name": "Nombre de plugin duplicado",
+      "description": "El mensaje contiene «Ambiguous plugin name».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "libraries": {
+      "name": "Error al cargar bibliotecas",
+      "description": "El mensaje contiene «Failed to load libraries».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "lag": {
+      "name": "Retraso de ticks",
+      "description": "El mensaje contiene «Can't keep up!».",
+      "cause": "Sobrecarga o hilo bloqueado.",
+      "solution": "Compara volcados de hilos y duración de ticks."
+    },
+    "watchdog": {
+      "name": "Parada por watchdog",
+      "description": "El mensaje contiene «Considering it to be crashed, server will forcibly shutdown».",
+      "cause": "Sobrecarga o hilo bloqueado.",
+      "solution": "Compara volcados de hilos y duración de ticks."
+    },
+    "hang": {
+      "name": "El servidor no responde",
+      "description": "El mensaje contiene «The server has stopped responding!».",
+      "cause": "Sobrecarga o hilo bloqueado.",
+      "solution": "Compara volcados de hilos y duración de ticks."
+    },
+    "chunk": {
+      "name": "Error al cargar un chunk",
+      "description": "El mensaje contiene «Failed to load chunk».",
+      "cause": "Mundo dañado o bloqueado.",
+      "solution": "Revisa otros procesos y guarda una copia del mundo antes de reparar."
+    },
+    "region": {
+      "name": "Datos de región no válidos",
+      "description": "El mensaje contiene «Invalid sector count».",
+      "cause": "Mundo dañado o bloqueado.",
+      "solution": "Revisa otros procesos y guarda una copia del mundo antes de reparar."
+    },
+    "lock": {
+      "name": "Mundo ya abierto",
+      "description": "El mensaje contiene «perhaps already locked by other Minecraft instance».",
+      "cause": "Mundo dañado o bloqueado.",
+      "solution": "Revisa otros procesos y guarda una copia del mundo antes de reparar."
+    },
+    "space": {
+      "name": "Disco lleno",
+      "description": "El mensaje contiene «No space left on device».",
+      "cause": "Límite de recursos o acceso insuficiente.",
+      "solution": "Comprueba espacio, permisos y límites de archivos."
+    },
+    "denied": {
+      "name": "Acceso denegado",
+      "description": "El mensaje contiene «Permission denied».",
+      "cause": "Límite de recursos o acceso insuficiente.",
+      "solution": "Comprueba espacio, permisos y límites de archivos."
+    },
+    "readonly": {
+      "name": "Sistema de archivos de solo lectura",
+      "description": "El mensaje contiene «Read-only file system».",
+      "cause": "Límite de recursos o acceso insuficiente.",
+      "solution": "Comprueba espacio, permisos y límites de archivos."
+    },
+    "files": {
+      "name": "Límite de archivos abiertos alcanzado",
+      "description": "El mensaje contiene «Too many open files».",
+      "cause": "Límite de recursos o acceso insuficiente.",
+      "solution": "Comprueba espacio, permisos y límites de archivos."
+    },
+    "mysql": {
+      "name": "Acceso a la base denegado",
+      "description": "El mensaje contiene «Access denied for user '».",
+      "cause": "Ajustes de base incorrectos.",
+      "solution": "Comprueba localmente el controlador, la dirección y los permisos."
+    },
+    "sql": {
+      "name": "Error de comunicación con la base",
+      "description": "El mensaje contiene «Communications link failure».",
+      "cause": "Problema de servicio o red.",
+      "solution": "Comprueba DNS, puerto, reglas de red y servicio de destino."
+    },
+    "redis": {
+      "name": "Error de conexión a Redis",
+      "description": "El mensaje contiene «JedisConnectionException».",
+      "cause": "Problema de servicio o red.",
+      "solution": "Comprueba DNS, puerto, reglas de red y servicio de destino."
+    },
+    "jdbc": {
+      "name": "Falta el controlador JDBC",
+      "description": "El mensaje contiene «No suitable driver found for jdbc:».",
+      "cause": "Ajustes de base incorrectos.",
+      "solution": "Comprueba localmente el controlador, la dirección y los permisos."
+    },
+    "yaml": {
+      "name": "Error de sintaxis YAML",
+      "description": "El mensaje contiene «org.yaml.snakeyaml.parser.ParserException».",
+      "cause": "Estructura de configuración no válida.",
+      "solution": "Revisa localmente sangría, separadores y campo indicado."
+    },
+    "json": {
+      "name": "Error de sintaxis JSON",
+      "description": "El mensaje contiene «JsonSyntaxException».",
+      "cause": "Estructura de configuración no válida.",
+      "solution": "Revisa localmente sangría, separadores y campo indicado."
+    },
+    "eula": {
+      "name": "Decisión de licencia pendiente",
+      "description": "El mensaje contiene «You need to agree to the EULA».",
+      "cause": "EULA sin confirmar.",
+      "solution": "Lee la licencia de Minecraft y confirma solo si aceptas."
+    },
+    "username": {
+      "name": "Nombre de jugador sin verificar",
+      "description": "El mensaje contiene «Failed to verify username».",
+      "cause": "Sesión caducada o servicio no disponible.",
+      "solution": "Renueva la sesión y revisa el servicio de autenticación."
+    },
+    "auth": {
+      "name": "Servicio de autenticación no disponible",
+      "description": "El mensaje contiene «Authentication servers are down».",
+      "cause": "Sesión caducada o servicio no disponible.",
+      "solution": "Renueva la sesión y revisa el servicio de autenticación."
+    },
+    "mods": {
+      "name": "Mods incompatibles",
+      "description": "El mensaje contiene «Incompatible mods found!».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "missing-mod": {
+      "name": "Falta un mod obligatorio",
+      "description": "El mensaje contiene «Missing or unsupported mandatory dependencies».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "duplicate-mod": {
+      "name": "Identificadores de mod duplicados",
+      "description": "El mensaje contiene «Found duplicate mods».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "mixin": {
+      "name": "Error al aplicar Mixin",
+      "description": "El mensaje contiene «Mixin apply failed».",
+      "cause": "Componente ausente, duplicado o incompatible.",
+      "solution": "Revisa la primera excepción, las dependencias y los JAR duplicados."
+    },
+    "startup": {
+      "name": "Inicio completado",
+      "description": "El mensaje contiene «For help, type \"help\"».",
+      "cause": "Servidor listo.",
+      "solution": "Compara las horas de inicio y parada."
+    },
+    "report": {
+      "name": "Ubicación del informe de fallo",
+      "description": "El mensaje contiene «This crash report has been saved to».",
+      "cause": "Detalles del fallo guardados.",
+      "solution": "Importa el informe y revisa la primera excepción."
+    }
+  }
+}
