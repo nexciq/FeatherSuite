@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; frame-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>FeatherSuite • LogLens for Minecraft</title>
+    <meta
+      name="description"
+      content="Analyze Minecraft log signatures locally in your browser and explore the open FeatherSuite diagnostics catalog."
+    />
+    <link rel="icon" href="brand.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --text: #edf5ff;
+        --muted: #a9bdd6;
+        --line: #263c59;
+        --mint: #8bf5df;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 6vw;
+        max-width: 1390px;
+        background:
+          radial-gradient(ellipse at 92% 10%, #142b46 0, transparent 33%),
+          #0a1422;
+        color: var(--text);
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      nav,
+      footer,
+      .links,
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 1.35rem;
+        flex-wrap: wrap;
+      }
+      nav,
+      footer {
+        padding: 1.3rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 5px;
+        text-decoration-color: #6082aa;
+      }
+      a:hover {
+        color: var(--mint);
+      }
+      a:focus-visible {
+        outline: 3px solid var(--mint);
+        outline-offset: 5px;
+      }
+      .logo {
+        margin-right: auto;
+        gap: 0.7rem;
+        letter-spacing: -0.7px;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+      header {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 6%;
+        align-items: center;
+        padding: clamp(2rem, 6vw, 6rem) 0;
+      }
+      h1 {
+        font-size: clamp(2.6rem, 5.25vw, 5.3rem);
+        line-height: 1.03;
+        letter-spacing: -0.062em;
+        margin: 0.9rem 0 1.4rem;
+      }
+      h1 span,
+      .eyebrow,
+      b {
+        color: var(--mint);
+      }
+      .eyebrow {
+        font:
+          600 0.76rem ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+      }
+      p,
+      footer {
+        color: var(--muted);
+        max-width: 62ch;
+      }
+      p {
+        margin: 0 0 1.4rem;
+      }
+      .button {
+        padding: 0.75rem 1.15rem;
+        border-radius: 0.65rem;
+        background: var(--mint);
+        color: #08241f;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .button:hover {
+        background: #b1fff0;
+        color: #092a28;
+      }
+      aside {
+        background: #0b1524;
+        border: 1px solid #335478;
+        border-radius: 20px;
+        box-shadow: 0 25px 55px #03081652;
+        min-width: 0;
+      }
+      aside > * {
+        padding: 1rem 1.45rem;
+        margin: 0;
+      }
+      .stamp {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.875rem;
+      }
+      pre {
+        color: #c3d6ef;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.9;
+        font-size: clamp(0.75rem, 1.08vw, 0.98rem);
+      }
+      pre strong {
+        color: #ffabb2;
+      }
+      aside p {
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+        line-height: 1.18;
+        letter-spacing: -0.045em;
+        margin: 0.55rem 0 1rem;
+      }
+      iframe {
+        width: 100%;
+        height: min(84vh, 1000px);
+        min-height: 520px;
+        display: block;
+        border: 1px solid #37526e;
+        border-radius: 18px;
+        background: #0e1118;
+      }
+      section {
+        padding: 2rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .guides {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+      h3 {
+        margin: 0 0 0.45rem;
+      }
+      footer {
+        max-width: none;
+        border-bottom: 0;
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+      footer span {
+        margin-right: auto;
+      }
+      @media (max-width: 820px) {
+        header,
+        .guides {
+          grid-template-columns: 1fr;
+          gap: 1.8rem;
+        }
+        nav {
+          gap: 1rem;
+        }
+        .logo {
+          width: 100%;
+        }
+        body {
+          padding: 0 5vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Project">
+      <span class="logo"
+        ><img alt="" width="42" height="42" src="brand.svg" />FeatherSuite</span
+      >
+      <a href="rules.html">Rule catalog</a
+      ><a href="https://github.com/nexciq/FeatherSuite">GitHub ↗</a>
+    </nav>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">LogLens / Minecraft diagnostics</div>
+          <h1>Trace the crash.<br /><span>Keep logs local.</span></h1>
+          <p>
+            Find recurring errors, inspect nearby lines and decide what to check
+            next. Run LogLens in FeatherPanel, in your terminal or here in the
+            browser.
+          </p>
+          <div class="links">
+            <a class="button" href="#analyze">Try LogLens ↓</a
+            ><a href="https://github.com/nexciq/FeatherSuite/releases"
+              >Get the plugin ↗</a
+            >
+          </div>
+        </div>
+        <aside aria-label="Example finding">
+          <div class="stamp"><code>latest.log</code><b>Example</b></div>
+          <pre>01  Starting Minecraft server
+<strong>02  java.lang.OutOfMemoryError:
+    Java heap space</strong>
+03  Stopping server</pre>
+          <p>
+            <b>Next check</b><br />Compare the Java heap setting with the
+            container memory limit. Leave room for memory outside the heap.
+          </p>
+        </aside>
+      </header>
+      <section id="analyze">
+        <span class="eyebrow">Interactive demo</span>
+        <h2>Inspect a log in this tab</h2>
+        <p>
+          Start with the included synthetic example, paste text or import a
+          UTF-8 file up to 8 MiB. This sandbox blocks outgoing connections. File
+          discovery and live monitoring require the plugin. Review excerpts
+          before sharing your screen.
+        </p>
+        <iframe
+          title="Local LogLens analyzer"
+          sandbox="allow-scripts allow-downloads allow-modals"
+          loading="lazy"
+          src="demo/index.html?__theme=dark"
+        ></iframe>
+      </section>
+      <section class="guides" aria-label="Guides">
+        <div>
+          <h3>Install in FeatherPanel</h3>
+          <p>
+            Check compatibility and verify the checksum before uploading an
+            extension.
+          </p>
+          <a
+            href="https://github.com/nexciq/FeatherSuite#installation-in-a-disposable-lab"
+            >Installation guide ↗</a
+          >
+        </div>
+        <div>
+          <h3>Analyze offline</h3>
+          <p>
+            Read a local file or pipe UTF-8 logs into a script using the CLI and
+            SDK.
+          </p>
+          <a
+            href="https://github.com/nexciq/FeatherSuite/blob/main/packages/README.md"
+            >Developer guide ↗</a
+          >
+        </div>
+        <div>
+          <h3>Improve a diagnosis</h3>
+          <p>
+            Explore the catalog and submit a synthetic counterexample or a
+            translation.
+          </p>
+          <a
+            href="https://github.com/nexciq/FeatherSuite/blob/main/CONTRIBUTING.md"
+            >Contribute ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>FeatherSuite by nexciq · Apache 2.0</span
+      ><a href="https://github.com/nexciq/FeatherSuite/discussions"
+        >Discussions ↗</a
+      ><a href="https://github.com/nexciq/FeatherSuite/security/policy"
+        >Security ↗</a
+      >
+    </footer>
+  </body>
+</html>

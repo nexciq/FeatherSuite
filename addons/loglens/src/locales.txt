@@ -20,7 +20,6 @@ lines|Lines|Linie|Zeilen|Líneas|Lignes
 count|Matches|Trafienia|Treffer|Coincidencias|Correspondances
 cause|Likely cause|Możliwa przyczyna|Mögliche Ursache|Causa probable|Cause probable
 fix|Next step|Następny krok|Nächster Schritt|Siguiente paso|Étape suivante
-history|History · days in this tab|Historia · dni w tej karcie|Verlauf · Tage im Tab|Historial · días en esta pestaña|Historique · jours dans cet onglet
 clear|Clear history|Wyczyść historię|Verlauf löschen|Borrar historial|Effacer l’historique
 confirm|Remove all saved summaries?|Usunąć zapisane podsumowania?|Alle Berichte entfernen?|¿Eliminar los resúmenes?|Supprimer les résumés ?
 empty|No matching findings|Brak pasujących wyników|Keine Treffer|Sin coincidencias|Aucun résultat
@@ -33,3 +32,30 @@ print|Print / Save PDF|Drukuj / Zapisz PDF|Drucken / PDF speichern|Imprimir / Gu
 prev|Previous|Poprzednia|Zurück|Anterior|Précédent
 next|Next|Następna|Weiter|Siguiente|Suivant
 plugins|Plugin clues|Ślady wtyczek|Plugin-Hinweise|Indicios de plugins|Indices de plugins
+history|History · days on this device|Historia · dni na tym urządzeniu|Verlauf · Tage auf diesem Gerät|Historial · días en este dispositivo|Historique · jours sur cet appareil
+privacy|Mask sensitive data|Maskuj dane wrażliwe|Sensible Daten maskieren|Ocultar datos sensibles|Masquer les données sensibles
+health|Log health|Ocena logu|Logbewertung|Salud del registro|Santé du journal
+root|Likely origin|Możliwe źródło|Vermuteter Ursprung|Origen probable|Origine probable
+evidence|Evidence score|Waga przesłanek|Indizienwert|Peso de indicios|Poids des indices
+timeline|Incident timeline|Oś czasu zdarzeń|Ereignisverlauf|Cronología|Chronologie
+trace|Exception chains|Łańcuchy wyjątków|Ausnahmeketten|Cadenas de excepciones|Chaînes d’exceptions
+conflict|Possible conflict|Możliwy konflikt|Möglicher Konflikt|Posible conflicto|Conflit possible
+compare|Compare with current|Porównaj z bieżącą|Mit aktueller vergleichen|Comparar con el actual|Comparer à l’analyse actuelle
+change|Change in matches|Zmiana liczby trafień|Änderung der Treffer|Cambio de coincidencias|Variation des résultats
+network|Network overview|Przegląd sieci|Netzwerkübersicht|Vista de red|Vue du réseau
+servers|Load my servers|Wczytaj moje serwery|Meine Server laden|Cargar mis servidores|Charger mes serveurs
+scanNet|Scan selected logs|Analizuj wybrane logi|Auswahl analysieren|Analizar selección|Analyser la sélection
+choose|Select 1–8 servers · latest.log|Wybierz 1–8 serwerów · latest.log|1–8 Server auswählen · latest.log|Selecciona 1–8 servidores · latest.log|Sélectionner 1 à 8 serveurs · latest.log
+common|Shared symptoms|Wspólne objawy|Gemeinsame Symptome|Síntomas comunes|Symptômes communs
+rate|Error matches per minute · 15 min|Trafienia błędów na minutę · 15 min|Fehlertreffer pro Minute · 15 Min.|Errores por minuto · 15 min|Erreurs par minute · 15 min
+spike|Error rate spike|Skok liczby błędów|Fehlerspitze|Pico de errores|Pic d’erreurs
+new|New error signature|Nowa sygnatura błędu|Neue Fehlersignatur|Nuevo tipo de error|Nouvelle signature d’erreur
+retry|Reconnecting…|Ponowne łączenie…|Verbindungsaufbau…|Reconectando…|Reconnexion…
+discord|Send live alerts to Discord · server ID and category only|Wysyłaj alerty na Discord · tylko ID serwera i kategoria|Discord-Alarme · nur Server-ID und Kategorie|Alertas de Discord · solo ID y categoría|Alertes Discord · identifiant et catégorie uniquement
+delivery|Discord delivery failed|Nie wysłano alertu Discord|Discord-Versand fehlgeschlagen|Error al enviar a Discord|Échec de l’envoi Discord
+inspect|Inspect|Sprawdź|Prüfen|Inspeccionar|Examiner
+deduct|Deductions|Odjęte punkty|Abzüge|Deducciones|Déductions
+noData|No observations yet|Brak obserwacji|Noch keine Daten|Sin datos|Aucune observation
+loopShort|Restart loop|Pętla restartów|Neustartschleife|Bucle de reinicio|Boucle de redémarrage
+near|Same minute of day · check dates and time zones|Ta sama minuta dnia · sprawdź daty i strefy|Gleiche Tagesminute · Datum und Zeitzone prüfen|Mismo minuto del día · verifica fecha y zona horaria|Même minute de la journée · vérifier dates et fuseaux
+link|Proxy and backend clues|Sygnały proxy i serwera docelowego|Proxy- und Backend-Hinweise|Indicios de proxy y backend|Indices du proxy et du serveur

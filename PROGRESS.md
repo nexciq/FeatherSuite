@@ -1,4 +1,8 @@
 # Handoff
+
+## 0.2.0 preview
+
+Local checks passed: PHP lint, scoped static analysis, TypeScript, ESLint, 14 PHPUnit tests (26 assertions), four catalog tests, 168 positive and negative pairs, monitor, CLI, SDK and mocked Chromium flows including two readable servers, one denied server, local comparisons and reconnect. Engine-only Node coverage: lines 100%, branches 92.67%, functions 90.48%. The FPA passed 14 host checks each on 1.5.7 and 1.6.0. Native upgrade, live permissions, Discord delivery, rollback and marketplace review remain separate gates. Earlier notes below describe prior releases.
 1. Pinned FeatherPanel v1.6.0 a9093fb. Reviewed plugin loading, server iframe, files and Wings JWT flow. PHP 8.5 and Node 22 available via local runtime. Docker unavailable. Catalog fixture tests are offline only.
 2. LogLens preview implemented. 13 PHPUnit tests (17 assertions), three Python catalog tests, 62 positive and negative TypeScript pairs and engine boundary tests passed. Chromium passed using mock HTTP and WSS. Fixed a double slash in root discovery found by that test. Screenshot uses synthetic data. PHP lint, scoped PHPStan max (CustomRules), ESLint, TypeScript and npm and both Composer audits passed. Static PHP cannot load optional PHPStan Turbo acceleration.
 3. FPA creation and SHA256 verification passed. Ten checks against pinned host classes passed, including extraction, entry, component path, lifecycle hooks, authorization metadata and settings. The harness uses an isolated SQLite table and an unbooted App instance. It does not exercise the HTTP middleware chain. Compose v2 configuration checked, no running Docker daemon here. GitHub workflows have not run remotely. No publication or deployment.

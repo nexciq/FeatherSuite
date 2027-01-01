@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — preview
+
+- Expand to 168 signatures. Rank likely causes and show score deductions, plugin conflicts, versions, traces and event chronology.
+- Add local history comparisons, display masking, formatted print reports and multi-server correlation.
+- Add reconnects, live chart, alert cooldown and optional owner-triggered Discord notifications.
+- Add offline CLI and SDK, interactive demo, searchable catalog, community packs and engine coverage workflow. Group dependency updates and defer TypeScript 7.
+
 ## 0.1.1 — preview
 
 - Add FeatherPanel v1.5.7 support and retain v1.6.0 contract checks.

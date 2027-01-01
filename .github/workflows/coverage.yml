@@ -1,0 +1,42 @@
+name: Diagnostic engine coverage
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node packages/build.mjs && node tests/cli.mjs
+      - name: Record TypeScript engine coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types --test --experimental-test-coverage \
+            --test-coverage-include 'addons/loglens/src/engine.ts' \
+            --test-reporter spec --test-reporter-destination stdout \
+            --test-reporter lcov --test-reporter-destination coverage.lcov \
+            tests/engine.mjs | tee coverage.txt
+          grep -q '^SF:.*engine.ts' coverage.lcov
+          {
+            echo '### Diagnostic engine coverage'
+            echo '~~~text'
+            sed -n '/start of coverage report/,$p' coverage.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-coverage
+          path: |
+            coverage.lcov
+            coverage.txt

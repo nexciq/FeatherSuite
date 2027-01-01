@@ -1,4 +1,14 @@
-import { scan, report, levels, limit, type Rule, type Result } from "./engine";
+import { Monitor, concurrent } from "./monitor";
+import {
+  mask,
+  correlate,
+  scan,
+  report,
+  levels,
+  limit,
+  type Rule,
+  type Result,
+} from "./engine";
 import builtin from "../rules.json";
 import translations from "../diagnostics.json";
 import words from "./locales.txt";
@@ -14,7 +24,7 @@ const q = new URLSearchParams(location.search),
       return "";
     }
   })();
-const base = "/api/user/servers/" + encodeURIComponent(server);
+
 const el = (id: string) => document.getElementById(id)!;
 const select = (id: string) => el(id) as HTMLSelectElement;
 const field = (id: string) => el(id) as HTMLInputElement;
@@ -63,6 +73,10 @@ function render() {
   const list = el("list"),
     summary = el("summary");
   list.replaceChildren();
+  el("insights").replaceChildren();
+  el("investigate").hidden = true;
+  el("investigate").replaceChildren();
+  el("comparison").replaceChildren();
   summary.replaceChildren();
   el("exports").hidden = !result;
   el("pages").hidden = true;
@@ -70,6 +84,8 @@ function render() {
     list.textContent = t("ready");
     return;
   }
+  overview(result);
+  if (inspected) el("insights").prepend(node("b", display(inspected)));
   const { hits, total, loop } = result;
   const bar = node("div", "", "meter");
   summary.append(node("b", t("lines") + " · " + total), bar);
@@ -86,7 +102,11 @@ function render() {
   const matches = hits.filter(
     (h) =>
       (!select("level").value || select("level").value === h.rule.severity) &&
-      [...Object.values(local(h.rule)), ...h.plugins, ...h.context]
+      [
+        ...Object.values(local(h.rule)),
+        ...h.plugins.map(display),
+        ...h.context.map(display),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(field("search").value.toLowerCase()),
@@ -116,7 +136,9 @@ function render() {
       node("p", r.solution),
     );
     if (hit.plugins.length)
-      card.append(node("p", t("plugins") + " · " + hit.plugins.join(", ")));
+      card.append(
+        node("p", t("plugins") + " · " + display(hit.plugins.join(", "))),
+      );
     card.append(
       node(
         "small",
@@ -125,7 +147,7 @@ function render() {
           hit.lines.join(", ") +
           (hit.count > 100 ? " …" : ""),
       ),
-      node("pre", hit.context.join("\n")),
+      node("pre", display(hit.context.join("\n"))),
     );
     list.append(card);
   }
@@ -150,56 +172,21 @@ function translate() {
   el("live").textContent = t(socket ? "stop" : "live");
   render();
   historyList();
+  renderNet();
 }
-function historyList(save = false) {
-  if (!key) return;
-  try {
-    const days = Number(select("days").value);
-    sessionStorage.setItem(key + "-days", String(days));
-    const rows: [number, number, number][] = JSON.parse(
-      sessionStorage.getItem(key) || "[]",
-    );
-    if (save && result && days)
-      rows.unshift([
-        Date.now(),
-        result.total,
-        result.hits.reduce((sum, h) => sum + h.count, 0),
-      ]);
-    const recent = rows
-      .filter(([stamp]) => stamp > Date.now() - days * 86400000)
-      .slice(0, 50);
-    sessionStorage.setItem(key, JSON.stringify(recent));
-    el("past").replaceChildren(
-      ...recent.map(([stamp, total, count]) =>
-        node(
-          "p",
-          new Date(stamp).toLocaleString(languages[lang]) +
-            " · " +
-            t("lines") +
-            " " +
-            total +
-            " · " +
-            t("count") +
-            " " +
-            count,
-        ),
-      ),
-    );
-    el("history").hidden = false;
-  } catch {
-    el("history").hidden = true;
-  }
-}
-async function request(path: string, method = "GET") {
-  if (!/^[a-z0-9-]{1,64}$/i.test(server)) throw Error();
-  const res = await fetch(base + path, {
-    method,
-    signal: AbortSignal.timeout(15000),
-    cache: "no-store",
-    redirect: "error",
-    mode: "same-origin",
-    headers: { "X-Requested-With": "XMLHttpRequest" },
-  });
+async function request(path: string, method = "GET", target = server) {
+  if (!/^[a-z0-9-]{1,64}$/i.test(target)) throw Error();
+  const res = await fetch(
+    "/api/user/servers/" + encodeURIComponent(target) + path,
+    {
+      method,
+      signal: AbortSignal.timeout(15000),
+      cache: "no-store",
+      redirect: "error",
+      mode: "same-origin",
+      headers: { "X-Requested-With": "XMLHttpRequest" },
+    },
+  );
   if (!res.ok) throw Error();
   return res;
 }
@@ -207,15 +194,21 @@ async function rules() {
   const { data } = await (await request("/loglens/rules")).json();
   if (!/^\d+$/.test(data.userId) || !Array.isArray(data.rules)) throw Error();
   catalog = [...builtin, ...data.rules];
-  const next = "loglens:" + server + ":" + data.userId;
+  el("network").hidden = false;
+  el("discordLabel").hidden = !data.alerts;
+  if (!data.alerts) field("discord").checked = false;
+  const next = "loglens:v2:" + server + ":" + data.userId;
   if (next !== key) {
+    networkRows = [];
+    renderNet();
+    el("choices").replaceChildren();
     key = next;
     result = undefined;
     render();
     try {
-      select("days").value = sessionStorage.getItem(key + "-days") || "1";
+      select("days").value = localStorage.getItem(key + "-days") || "1";
     } catch {
-      key = "";
+      el("history").hidden = true;
     }
     historyList();
   }
@@ -235,6 +228,7 @@ async function run(fn: () => Promise<void>) {
 }
 async function analyze(stream: ReadableStream<Uint8Array>, save = true) {
   result = await scan(stream, catalog);
+  inspected = "";
   page = 0;
   field("search").value = "";
   select("level").value = "";
@@ -244,9 +238,9 @@ async function analyze(stream: ReadableStream<Uint8Array>, save = true) {
     notice("done");
   }
 }
-async function listing(dir: string) {
+async function listing(dir: string, target = server) {
   const { data } = await (
-    await request("/files?path=" + encodeURIComponent(dir))
+    await request("/files?path=" + encodeURIComponent(dir), "GET", target)
   ).json();
   return (data.contents as { name: string; size: number; type: string }[])
     .filter(
@@ -264,7 +258,9 @@ async function discover() {
   select("source").replaceChildren();
   await rules();
   const files = (
-    await Promise.allSettled(["/logs", "/crash-reports", "/"].map(listing))
+    await Promise.allSettled(
+      ["/logs", "/crash-reports", "/"].map((dir) => listing(dir)),
+    )
   )
     .flatMap((r) => (r.status === "fulfilled" ? r.value : []))
     .filter((p) => !/^\/[^/]+$/.test(p) || /^\/server\.log(\.txt)?$/i.test(p));
@@ -289,8 +285,39 @@ async function read() {
     throw Error("limit");
   await analyze(res.body);
 }
-let socket: WebSocket | undefined;
+let socket: WebSocket | undefined,
+  retries = 0,
+  retryTimer = 0,
+  liveEpoch = 0;
+function reconnect() {
+  if (!socket) return;
+  const epoch = liveEpoch;
+  const closed = socket;
+  closed.onclose = null;
+  closed.onmessage = null;
+  closed.close();
+  if (retries >= 3) {
+    stop();
+    notice("fail");
+    return;
+  }
+  notice("retry");
+  retryTimer = window.setTimeout(
+    () => {
+      if (epoch !== liveEpoch) return;
+      void live().catch(() => {
+        if (epoch === liveEpoch) reconnect();
+      });
+    },
+    2000 * 2 ** retries++,
+  );
+}
 function stop() {
+  liveEpoch++;
+  clearTimeout(retryTimer);
+  retries = 0;
+  el("monitor").hidden = true;
+  monitor.reset();
   if (!socket) return;
   const ws = socket;
   socket = undefined;
@@ -301,33 +328,50 @@ function stop() {
     field(id).disabled = id === "read" && !select("source").value;
 }
 async function live() {
+  const epoch = liveEpoch;
   await rules();
   const { data } = await (await request("/jwt", "POST")).json();
+  if (epoch !== liveEpoch) return;
   if (new URL(data.connection_string).protocol !== "wss:" || !data.token)
     throw Error();
   const ws = (socket = new WebSocket(data.connection_string));
   let buffer = "",
+    delta = "",
     dirty = false,
     authenticated = false;
   const clock = setInterval(() => {
-    if (socket !== ws) {
+    if (socket !== ws || ws.readyState >= 2) {
       clearInterval(clock);
       return;
     }
+    chart();
     if (!dirty || busy) return;
     dirty = false;
     void run(async () => {
-      const update = await scan(new Blob([buffer]).stream(), catalog);
+      const incoming = delta;
+      delta = "";
+      const snapshot = buffer;
+      const update = await scan(new Blob([snapshot]).stream(), catalog);
+      const batch = await scan(new Blob([incoming]).stream(), catalog);
       if (socket === ws) {
+        const alert = monitor.record(batch, update.loop, Date.now());
+        chart();
+        if (alert) {
+          notice(alert);
+          if (field("discord").checked && !el("discordLabel").hidden)
+            void request("/loglens/alert?kind=" + alert, "POST").catch(() =>
+              notice("delivery"),
+            );
+        }
+        inspected = "";
         result = update;
         render();
       }
     });
   }, 1500);
   setTimeout(() => {
-    if (!authenticated && socket === ws) {
-      stop();
-      notice("fail");
+    if (!authenticated && socket === ws && ws.readyState < 2) {
+      reconnect();
     }
   }, 10000);
   for (const id of ["scan", "import", "refresh", "read"])
@@ -338,8 +382,7 @@ async function live() {
     ws.send(JSON.stringify({ event: "auth", args: [data.token] }));
   ws.onclose = () => {
     if (socket === ws) {
-      stop();
-      notice("fail");
+      reconnect();
     }
   };
   ws.onmessage = (e) => {
@@ -348,8 +391,15 @@ async function live() {
       const msg = JSON.parse(e.data);
       if (msg.event === "auth success") {
         authenticated = true;
+        setTimeout(() => {
+          if (socket === ws && ws.readyState === 1) retries = 0;
+        }, 30000);
         result = undefined;
         render();
+      }
+      if (msg.event === "token expired" || msg.event === "token expiring") {
+        reconnect();
+        return;
       }
       if (
         [
@@ -366,6 +416,7 @@ async function live() {
         typeof msg.args?.[0] === "string"
       ) {
         buffer = (buffer + msg.args[0].slice(-8192) + "\n").slice(-131072);
+        delta = (delta + msg.args[0].slice(-8192) + "\n").slice(-131072);
         dirty = true;
       }
     } catch {
@@ -392,7 +443,37 @@ function output(format: string) {
     ),
   ].join("\n\n");
   if (format === "pdf") {
-    el("paper").textContent = text;
+    const paper = el("paper");
+    paper.replaceChildren(
+      node("h1", "LogLens · " + safe.score + "/100"),
+      node(
+        "p",
+        t("lines") +
+          " " +
+          safe.lines +
+          " · " +
+          new Date().toLocaleDateString(languages[lang]),
+      ),
+    );
+    if (safe.possibleLoop) paper.append(node("b", t("loop")));
+    for (const f of safe.findings) {
+      const section = node("section");
+      const rule = builtin.find((r) => r.id === f.id);
+      section.append(
+        node(
+          "h2",
+          t(f.severity) +
+            " · " +
+            (rule ? local(rule).name : f.id) +
+            " × " +
+            f.count,
+        ),
+        node("p", t("lines") + " " + f.lines.join(", ")),
+      );
+      if (rule)
+        section.append(node("b", t("fix")), node("p", local(rule).solution));
+      paper.append(section);
+    }
     window.print();
     return;
   }
@@ -413,11 +494,16 @@ select("days").replaceChildren(
   ...[0, 1, 7, 30].map((day) => new Option(String(day), String(day))),
 );
 select("lang").onchange = translate;
-select("days").onchange = () => historyList();
+function refreshRetention() {
+  historyList();
+  networkRows = [];
+  renderNet();
+}
+select("days").onchange = refreshRetention;
 el("clear").onclick = () => {
   if (confirm(t("confirm"))) {
-    sessionStorage.removeItem(key);
-    historyList();
+    localStorage.removeItem(key);
+    refreshRetention();
   }
 };
 el("refresh").onclick = () => run(discover);
@@ -452,6 +538,378 @@ el("next").onclick = () => {
   page++;
   render();
 };
-translate();
-if (server) void run(discover);
-else for (const id of ["live", "refresh"]) field(id).disabled = true;
+function initialize() {
+  translate();
+  if (server) void run(discover);
+  else for (const id of ["live", "refresh"]) field(id).disabled = true;
+}
+function display(value: string) {
+  return field("privacy").checked ? mask(value) : value;
+}
+function label(id: string) {
+  const r = catalog.find((rule) => rule.id === id);
+  return r ? local(r).name : id;
+}
+function overview(res: Result) {
+  const { health, root, versions, plugins, timeline, traces } = res;
+  const add = (name: string, value: string, sub: string) => {
+    const tile = node("div", "", "tile");
+    tile.append(node("b", name), node("strong", value), node("small", sub));
+    el("insights").append(tile);
+  };
+  const losses = Object.entries(health.deductions)
+    .filter(([, n]) => n > 0)
+    .map(([id, n]) => t(id === "loop" ? "loopShort" : id) + " −" + n);
+  add(
+    t("health"),
+    res.total ? health.score + " / 100" : "—",
+    losses.length
+      ? t("deduct") + " · " + losses.join(" · ")
+      : t("lines") + " · " + res.total,
+  );
+  const version = [
+    versions.engine,
+    versions.minecraft ? "Minecraft " + versions.minecraft : "",
+    versions.java ? "Java " + versions.java : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  add(
+    t("root"),
+    root ? local(root.rule).name : t("empty"),
+    [root ? t("evidence") + " " + root.evidence : "", display(version)]
+      .filter(Boolean)
+      .join(" · "),
+  );
+  const pane = el("investigate");
+  function block(name: string, rows: string[]) {
+    if (rows.length) {
+      pane.hidden = false;
+      pane.append(node("h2", t(name)), node("pre", rows.join("\n")));
+    }
+  }
+  block(
+    "plugins",
+    plugins.map(
+      (p) =>
+        display(p.name) +
+        " · " +
+        (p.conflict ? t("conflict") + " · " : "") +
+        p.issues.map(label).join(", "),
+    ),
+  );
+  block(
+    "trace",
+    traces.map(
+      (tr) =>
+        "#" +
+        tr.line +
+        " × " +
+        tr.count +
+        " " +
+        display(tr.cause) +
+        "\n" +
+        display(tr.frames.join("\n")),
+    ),
+  );
+  block(
+    "timeline",
+    timeline.map(
+      (e) => "#" + e.line + "  " + display(e.time) + "  " + label(e.id),
+    ),
+  );
+}
+type Snapshot = {
+  time: number;
+  lines: number;
+  score: number;
+  counts: Record<string, number>;
+};
+function snapshot(res: Result): Snapshot {
+  const counts: Record<string, number> = {};
+  for (const f of report(res, builtin).findings)
+    counts[f.id] = (counts[f.id] ?? 0) + f.count;
+  return {
+    time: Date.now(),
+    lines: res.total,
+    score: res.health.score,
+    counts,
+  };
+}
+function historyList(save = false) {
+  if (!key) return;
+  try {
+    const days = Number(select("days").value);
+    localStorage.setItem(key + "-days", String(days));
+    const rows: Snapshot[] = JSON.parse(localStorage.getItem(key) || "[]");
+    if (save && result && days) rows.unshift(snapshot(result));
+    const recent = rows
+      .filter((s) => s.time > Date.now() - days * 86400000)
+      .slice(0, 50);
+    localStorage.setItem(key, JSON.stringify(recent));
+    el("comparison").replaceChildren();
+    el("past").replaceChildren(
+      ...recent.map((s) => {
+        const row = node(
+          "p",
+          new Date(s.time).toLocaleString(languages[lang]) +
+            " · " +
+            t("lines") +
+            " " +
+            s.lines +
+            " · " +
+            s.score +
+            "/100",
+          "row",
+        );
+        const compare = node("button", t("compare")) as HTMLButtonElement;
+        compare.onclick = () => {
+          if (!result) {
+            notice("ready");
+            return;
+          }
+          const current = snapshot(result);
+          const delta = [
+            ...new Set([
+              ...Object.keys(current.counts),
+              ...Object.keys(s.counts),
+            ]),
+          ].flatMap((id) => {
+            const change = (current.counts[id] ?? 0) - (s.counts[id] ?? 0);
+            return change
+              ? [label(id) + " " + (change > 0 ? "+" : "") + change]
+              : [];
+          });
+          el("comparison").textContent =
+            t("health") +
+            " " +
+            s.score +
+            " → " +
+            current.score +
+            " · " +
+            t("change") +
+            " · " +
+            (delta.join(" / ") || "0");
+        };
+        row.append(compare);
+        return row;
+      }),
+    );
+    el("history").hidden = false;
+  } catch {
+    el("history").hidden = true;
+  }
+}
+const monitor = new Monitor();
+function chart() {
+  const values = monitor.values(Date.now()),
+    max = Math.max(...values, 1);
+  const bar = node("div", "", "chart");
+  for (const n of values) {
+    const b = node("i");
+    b.style.height = (n / max) * 100 + "%";
+    b.title = String(n);
+    bar.append(b);
+  }
+  el("monitor").replaceChildren(
+    node("b", t("rate")),
+    bar,
+    node("small", values.join(" · ")),
+  );
+  el("monitor").hidden = false;
+}
+async function loadServers() {
+  const response = await fetch("/api/user/servers?limit=100", {
+    signal: AbortSignal.timeout(10000),
+    cache: "no-store",
+    redirect: "error",
+    mode: "same-origin",
+  });
+  if (!response.ok) throw Error();
+  const { data } = await response.json();
+  const choices = el("choices");
+  choices.replaceChildren();
+  for (const s of data.servers.slice(0, 100)) {
+    if (!/^[a-z0-9-]{1,64}$/i.test(s.uuidShort)) continue;
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.value = s.uuidShort;
+    box.checked = box.value === server;
+    const name = node("label");
+    name.append(box, document.createTextNode(" " + s.name));
+    choices.append(name);
+  }
+  el("picker").hidden = false;
+}
+let inspected = "";
+let networkRows: { server: string; result?: Result; history?: Snapshot[] }[] =
+  [];
+function renderNet() {
+  const box = el("networkResults");
+  box.replaceChildren();
+  const success: { server: string; result: Result }[] = [];
+  for (const item of networkRows) {
+    const res = item.result;
+    const row = node(
+      "p",
+      display(item.server) +
+        " · " +
+        (res
+          ? res.health.score +
+            "/100 · " +
+            (res.root ? local(res.root.rule).name : t("empty"))
+          : t("fail")),
+      "row",
+    );
+    if (res) {
+      success.push({ server: item.server, result: res });
+      const inspect = node("button", t("inspect"));
+      inspect.onclick = () => {
+        stop();
+        inspected = item.server;
+        result = res;
+        page = 0;
+        select("level").value = "";
+        field("search").value = "";
+        render();
+
+        el("insights").scrollIntoView();
+      };
+      row.append(inspect);
+    }
+    box.append(row);
+    if (item.history?.length) {
+      const previous = node("details");
+      previous.append(
+        node("summary", t("history") + " · " + item.history.length),
+      );
+      for (const entry of item.history) {
+        previous.append(
+          node(
+            "p",
+            [
+              new Date(entry.time).toLocaleString(languages[lang]),
+              entry.score + "/100",
+              ...Object.entries(entry.counts).map(
+                ([id, n]) => label(id) + " × " + n,
+              ),
+            ].join(" · "),
+          ),
+        );
+      }
+      box.append(previous);
+    }
+  }
+  if (success.length > 1) {
+    const related = success.flatMap(({ server, result }) =>
+      result.hits
+        .filter((h) =>
+          /^(velocity-|bungee-|proxy-|forward$|online$|refused$|timeout$|dns$|route$|redis$|sql$|jdbc$|mysql$)/.test(
+            h.rule.id,
+          ),
+        )
+        .map(
+          (h) => display(server) + " · " + local(h.rule).name + " × " + h.count,
+        ),
+    );
+    if (related.length) {
+      box.append(node("b", t("link")), node("pre", related.join("\n")));
+    }
+    const same = concurrent(success);
+    if (same.length) {
+      box.append(
+        node("b", t("near")),
+        node(
+          "pre",
+          same
+            .map(
+              ([minute, servers]) =>
+                minute +
+                " · " +
+                [...servers]
+                  .map(
+                    ([name, ids]) =>
+                      display(name) + " — " + [...ids].map(label).join(", "),
+                  )
+                  .join(" / "),
+            )
+            .join("\n"),
+        ),
+      );
+    }
+    box.append(node("b", t("common")));
+    const groups = correlate(success);
+    if (!groups.length) box.append(node("p", t("empty")));
+    for (const group of groups)
+      box.append(
+        node(
+          "p",
+          label(group.id) +
+            " × " +
+            group.count +
+            " · " +
+            display(group.servers.join(", ")),
+        ),
+      );
+  }
+}
+async function networkScan() {
+  const selected = Array.from(
+    document.querySelectorAll<HTMLInputElement>("#choices input:checked"),
+  );
+  if (!selected.length || selected.length > 8) {
+    notice("choose");
+    return;
+  }
+  stop();
+  networkRows = [];
+  renderNet();
+  for (const box of selected) {
+    const id = box.value;
+    if (!/^[a-z0-9-]{1,64}$/i.test(id)) throw Error();
+    const server =
+      (box.parentElement?.textContent?.trim() || "") + " [" + id + "]";
+    try {
+      const context = await (await request("/loglens/rules", "GET", id)).json();
+      if (!key.endsWith(":" + context.data.userId)) throw Error();
+      const files = await listing("/logs", id);
+      if (!files.includes("/logs/latest.log")) throw Error();
+      const res = await request("/file?path=%2Flogs%2Flatest.log", "GET", id);
+      if (!res.body || Number(res.headers.get("content-length")) > limit)
+        throw Error();
+      const value = await scan(res.body, catalog);
+      const item: (typeof networkRows)[number] = { server, result: value };
+      networkRows.push(item);
+      const targetKey = "loglens:v2:" + id + ":" + context.data.userId;
+      {
+        try {
+          const days = Number(localStorage.getItem(targetKey + "-days") ?? 1);
+          if ([1, 7, 30].includes(days)) {
+            const rows: Snapshot[] = JSON.parse(
+              localStorage.getItem(targetKey) || "[]",
+            );
+            item.history = [
+              snapshot(value),
+              ...rows.filter((r) => r.time > Date.now() - days * 86400000),
+            ].slice(0, 50);
+            localStorage.setItem(targetKey, JSON.stringify(item.history));
+            if (targetKey === key) historyList();
+          }
+        } catch {
+          /* Storage is optional. */
+        }
+      }
+    } catch {
+      networkRows.push({ server });
+    }
+    renderNet();
+  }
+}
+el("servers").onclick = () => run(loadServers);
+el("scanNet").onclick = () => run(networkScan);
+field("privacy").onchange = () => {
+  render();
+  renderNet();
+};
+
+initialize();

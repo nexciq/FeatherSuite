@@ -1,14 +1,29 @@
 version: 2
 updates:
   - package-ecosystem: npm
+    groups:
+      npm-updates:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: typescript
+        versions: [">=7.0.0 <8.0.0"]
     directory: /
     schedule: {interval: weekly}
   - package-ecosystem: composer
+    groups:
+      composer-updates:
+        patterns: ["*"]
     directories: ["/", "/tests/host"]
     schedule: {interval: weekly}
   - package-ecosystem: github-actions
+    groups:
+      github-actions-updates:
+        patterns: ["*"]
     directory: /
     schedule: {interval: weekly}
   - package-ecosystem: docker-compose
+    groups:
+      docker-compose-updates:
+        patterns: ["*"]
     directory: /docker
     schedule: {interval: weekly}

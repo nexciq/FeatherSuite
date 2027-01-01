@@ -3,7 +3,7 @@ plugin:
   identifier: loglens
   description: 'Local Minecraft log and crash report diagnostics'
   flags: [hasInstallScript, hasRemovalScript, hasUpdateScript]
-  version: '0.1.1'
+  version: '0.2.0'
   target: v2
   minimum_panel_version: '1.5.7'
   author: [nexciq]
@@ -18,3 +18,10 @@ config:
     required: false
     validation: {}
     default: '[]'
+  - name: discord_hook
+    display_name: 'Discord webhook (optional)'
+    type: password
+    description: 'Leave blank to disable. Owners must also enable alerts during live monitoring. Sends a category and server short ID, never log lines.'
+    required: false
+    validation: {}
+    default: ''

@@ -248,3 +248,111 @@ details[open] summary:before {
     color: black;
   }
 }
+.switches {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.switches input,
+#choices input {
+  accent-color: var(--accent);
+  vertical-align: middle;
+}
+#insights {
+  display: grid;
+  grid-template-columns: minmax(112px, auto) 1fr;
+  gap: 12px;
+}
+#insights:not(:empty),
+#monitor {
+  margin-top: 16px;
+}
+.tile {
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tile strong,
+.tile small {
+  display: block;
+}
+.tile strong {
+  font-size: clamp(16px, 2.1vw, 22px);
+  margin: 4px 0;
+}
+.tile small {
+  color: var(--muted);
+}
+#choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+  max-height: 210px;
+  overflow: auto;
+}
+#choices label,
+#networkResults p,
+#comparison {
+  overflow-wrap: anywhere;
+}
+#servers,
+#networkResults button,
+#past button {
+  margin-left: auto;
+}
+#past button,
+#networkResults button {
+  font-size: 12px;
+}
+#investigate pre {
+  max-height: 340px;
+  overflow: auto;
+}
+.chart {
+  height: 84px;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  border-bottom: 1px solid var(--edge);
+}
+.chart i {
+  flex: 1;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  min-height: 1px;
+}
+#comparison:not(:empty) {
+  padding: 12px 0;
+  font-weight: 600;
+}
+@media (max-width: 580px) {
+  #insights {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  @page {
+    margin: 18mm;
+  }
+  #paper {
+    font: 11pt/1.5 system-ui;
+    overflow-wrap: anywhere;
+  }
+  #paper h1 {
+    font-size: 26pt;
+    border-bottom: 3px solid #1855aa;
+  }
+  #paper section {
+    break-inside: avoid;
+    color: black;
+    background: white;
+    margin: 10pt 0;
+    padding: 10pt;
+  }
+  #paper p {
+    color: #222;
+  }
+}
