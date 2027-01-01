@@ -1,5 +1,9 @@
 # Handoff
 
+## 0.3.0
+
+Native 0.2.1 upgrade, two-server scans, comparisons and live output worked on 1.5.7. The new shortcut targets `/dashboard/preferences?section=language` on both supported tags. Check language selection with an unlocked panel and both locale files. Live subuser isolation, restore and Discord delivery remain unverified. Treat Discord as experimental.
+
 ## 0.2.1 cache correction
 
 Native 0.2.0 upgrade preserved custom rules on 1.5.7. The new HTML referenced an older cached app.js. A versioned request returned the expected bundle. Check the loaded asset URLs and API response after deploying an update. Discord remains unavailable when the running rules endpoint omits the alerts field.

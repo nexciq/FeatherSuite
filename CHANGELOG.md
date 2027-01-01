@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Add Account → Language, support the saved panel locale and provide optional Polish interface translations.
+- #11: synthetic `Player info forwarding is enabled!` must produce no Velocity forwarding warning. The disabled warning still matches.
+- #12: distinguish bytecode verification, malformed classes and static initialization in Polish Java guidance.
+
 ## 0.2.1 — preview
 
 - Version JavaScript and CSS URLs from the plugin manifest to avoid stale assets after an upgrade. Check both requests in Chromium.

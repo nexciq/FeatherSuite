@@ -958,19 +958,19 @@
       "name": "Środowisko Java · VerifyError",
       "description": "W logu wykryto «java.lang.VerifyError».",
       "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
-      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+      "solution": "Znajdź nazwę klasy w sekcji Location. Sprawdź zgodność jej pluginu z wersją Javy i silnika. Jeśli używasz agenta modyfikującego kod, porównaj wynik bez niego na serwerze testowym."
     },
     "jvm-format": {
       "name": "Środowisko Java · ClassFormatError",
       "description": "W logu wykryto «java.lang.ClassFormatError».",
       "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
-      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+      "solution": "Ustal, z którego pliku JAR pochodzi wskazana klasa. Porównaj sumę kontrolną z podaną przez wydawcę i sprawdź na kopii serwera oryginalny plik JAR z zaufanego źródła."
     },
     "jvm-init": {
       "name": "Środowisko Java · ExceptionInInitializerError",
       "description": "W logu wykryto «java.lang.ExceptionInInitializerError».",
       "cause": "Problem ze zgodnością lub uruchomieniem składnika.",
-      "solution": "Sprawdź wersję Javy, biblioteki i pierwszą przyczynę w śladzie stosu."
+      "solution": "Odszukaj ostatnie „Caused by” w tym śladzie stosu. Wpis <clinit> wskazuje klasę, której inicjalizacja się nie powiodła. Sprawdź wymienione w przyczynie pliki konfiguracyjne lub zależności."
     },
     "jvm-interface": {
       "name": "Zgodność · AbstractMethodError",

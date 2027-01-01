@@ -54,6 +54,8 @@ try {
     $sidebar = json_decode(file_get_contents("$dir/Frontend/sidebar.json"), true, 16, JSON_THROW_ON_ERROR);
     $component = $sidebar['server']['/loglens']['component'];
     checkPanel(is_file("$dir/Frontend/Components$component"), 'server component');
+    $language = $sidebar['client']['/language'];
+    checkPanel($language['group'] === 'account' && $language['redirect'] === '/preferences?section=language', 'account language shortcut');
     LogLens::pluginInstall();
     checkPanel(PluginSettings::getSetting('loglens', 'custom_rules') === '[]', 'install hook');
     $rules = '[{"name":"Network","severity":"error","pattern":"no route","cause":"Offline","solution":"Check LAN"}]';
