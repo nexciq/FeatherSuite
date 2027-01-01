@@ -10,16 +10,16 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: MythicalLTD/FeatherPanel
           ref: a9093fbdd5e1fbdf3848eec14bbe2d55c18c25a7
           path: host
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: MythicalLTD/FeatherPanel
           ref: a29457b1c58ea4eb99912090e24153c99f382345
@@ -30,7 +30,7 @@ jobs:
           php-version: '8.5'
           extensions: zip, pdo_sqlite, mbstring, dom
           tools: composer:v2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -40,7 +40,7 @@ jobs:
       - run: scripts/dev.sh config
       - run: PANEL_ROOT="$PWD/host" scripts/test.sh
       - run: php scripts/check-panel.php host157 tests/host/vendor/autoload.php releases/loglens-0.3.0.fpa
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: loglens
           path: releases/
@@ -52,7 +52,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: loglens
       - env:
